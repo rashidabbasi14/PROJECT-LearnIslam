@@ -1,0 +1,54 @@
+{
+  "num": 19,
+  "dateEra": "c. 9th Century BCE",
+  "eraGroup": "ISRAELITE_KINGS",
+  "name": "Ilyas",
+  "age": "Not specified in sources",
+  "book": "None (followed Tawrat)",
+  "bookGroup": "NONE",
+  "location": "Samaria (Nablus), Palestine / Baalbek, Lebanon",
+  "references": "1–2 Kings (Elijah); Malachi; New Testament",
+  "familySummary": "Wives & Children: Not specified in sources",
+  "wives": [
+    "Not specified in Quranic or Biblical sources."
+  ],
+  "children": [
+    "Not specified in Quranic or Biblical sources."
+  ],
+  "characteristics": [
+    "Zealous (passionate and eager), fearless, and uncompromising against idol worship."
+  ],
+  "achievements": [
+    "Challenged the worship of Ba'al among the northern Israelites."
+  ],
+  "keyDetails": [
+    "Confronted royal backing (support) of idolatry in the northern kingdom."
+  ],
+  "alignmentNote": "Both the Quran and 1–2 Kings depict Ilyas/Elijah as a fearless prophet sent to the northern Kingdom of Israel to confront the state-sponsored (government-backed) worship of the Phoenician idol Ba'al.",
+  "detailedStories": [
+    {
+      "source": "Quran (6:85, 37:123–132)",
+      "category": "QURAN",
+      "title": "Challenging the Worship of Ba'al & Peace Upon Ilyasin",
+      "text": "Sent as a messenger to the northern Israelites, Ilyas confronted them directly: 'Will you not fear God? Do you call upon Ba'al and leave the Best of Creators—God, your Lord and the Lord of your forefathers?' Though most rejected him, God preserved his honorable legacy across all later generations."
+    },
+    {
+      "source": "Tafsir Ibn Kathir & Qisas al-Anbiya",
+      "category": "HADITH_TAFSIR",
+      "title": "Confronting King Ahab & Mentoring Al-Yasa",
+      "text": "Classical commentators connect Ilyas's mission with the region of Baalbek (named after the idol Ba'al) and Samaria under King Ahab and Jezebel, noting how Ilyas sheltered in a mountain cave where young Al-Yasa became his devoted disciple (student/follower)."
+    },
+    {
+      "source": "Hebrew Bible / 1 Kings (Chapters 17–19) & 2 Kings (Chapters 1–2)",
+      "category": "HEBREW_BIBLE",
+      "title": "Drought, Contest on Mount Carmel & Whirlwind Ascension",
+      "text": "1–2 Kings narrate Elijah announcing a severe drought (long period of little or no rain) in Israel, being fed by ravens at the Kerith Ravine, defeating 450 prophets of Ba'al in a fire-from-heaven contest on Mount Carmel, hearing God's gentle whisper at Mount Horeb, and passing his mantle (cloak/role of leadership) to Elisha."
+    },
+    {
+      "source": "New Testament / Luke 9 & James 5",
+      "category": "NEW_TESTAMENT",
+      "title": "Model of Earnest Prayer & Prophetic Witness",
+      "text": "The New Testament cites Elijah as an example of earnest (sincere and intense), effective prayer and places him alongside Moses as a central witness of the Law and the Prophets."
+    }
+  ]
+}

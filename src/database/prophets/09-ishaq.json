@@ -1,0 +1,48 @@
+{
+  "num": 9,
+  "dateEra": "c. 1900 – 1720 BCE",
+  "eraGroup": "PATRIARCHAL",
+  "name": "Ishaq",
+  "age": "~180 years",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Hebron (Al-Khalil), Palestine",
+  "references": "Genesis (Isaac); Book of Jubilees",
+  "familySummary": "Wife: Rebecca (Rafqa) • Sons: Yaqub (Jacob) and Al-'Is (Esau)",
+  "wives": [
+    "Rebecca (Rafqa) — daughter of Bethuel in Genesis."
+  ],
+  "children": [
+    "Twin sons: Yaqub (Jacob / Israel) and Al-'Is (Esau)."
+  ],
+  "characteristics": [
+    "Blessed, righteous, and a pillar (main support) of the Israelite lineage (family ancestry)."
+  ],
+  "achievements": [
+    "Continued monotheistic leadership in Canaan and fathered Yaqub."
+  ],
+  "keyDetails": [
+    "Born to Ibrahim and Sarah in old age after angels brought glad tidings (good news)."
+  ],
+  "alignmentNote": "Both the Quran and Genesis highlight the miraculous announcement of Ishaq/Isaac's birth to Ibrahim and Sarah in advanced old age, causing Sarah to laugh in astonishment (great surprise), and trace the Israelite prophets through his son Yaqub.",
+  "detailedStories": [
+    {
+      "source": "Quran (11:69–73, 15:51–56, 37:112–113)",
+      "category": "QURAN",
+      "title": "Glad Tidings from Angelic Guests & Prophetic Blessing",
+      "text": "Angels visiting Ibrahim on their way to Sodom gave glad tidings of a knowledgeable son, Ishaq, and after him Yaqub. Sarah exclaimed in amazement at bearing a child in extreme old age, and the angels reminded her of God's mercy and blessings upon the household. God blessed both Ibrahim and Ishaq as a prophet among the righteous."
+    },
+    {
+      "source": "Sahih al-Bukhari & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "The Noble Lineage (Al-Karim ibn al-Karim)",
+      "text": "Prophet Muhammad honored Ishaq's lineage by describing Yusuf as 'the noble one, son of the noble one [Yaqub], son of the noble one [Ishaq], son of the Friend of God [Ibrahim].' Traditional sources note Ishaq resided in Canaan and was buried in Hebron."
+    },
+    {
+      "source": "Torah / Genesis (Chapters 17–18, 21–27, 35)",
+      "category": "TORAH",
+      "title": "Birth of Isaac, Marriage to Rebekah & Life in Gerar and Beersheba",
+      "text": "Genesis recounts Isaac's birth when Abraham was 100 and Sarah 90, his marriage to Rebekah, his peaceful digging of wells in Gerar and Beersheba without quarreling with neighbors, his twin sons Esau and Jacob, and his death at age 180."
+    }
+  ]
+}

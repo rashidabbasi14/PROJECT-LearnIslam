@@ -1,0 +1,48 @@
+{
+  "num": 13,
+  "dateEra": "c. 1500 – 1300 BCE",
+  "eraGroup": "PATRIARCHAL",
+  "name": "Shu'ayb",
+  "age": "~240+ years",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Al-Bad' (Midian), Saudi Arabia",
+  "references": "Exodus (Jethro / Reuel in Hebrew Bible)",
+  "familySummary": "Wife: Not named in sources • Children: Daughters (including Safura / Zipporah, wife of Musa)",
+  "wives": [
+    "Not named in Quranic or classical sources."
+  ],
+  "children": [
+    "Daughters (names not given in the Quran; in tradition and Exodus, a daughter—Safura / Zipporah—married Musa)."
+  ],
+  "characteristics": [
+    "Eloquent (fluent and persuasive) speaker, fair-minded, and firm against economic fraud (cheating/deception)."
+  ],
+  "achievements": [
+    "Preached against cheating in weights and measures and idolatry in Midian."
+  ],
+  "keyDetails": [
+    "Hosted Musa for years after Musa left Egypt and gave him one of his daughters in marriage."
+  ],
+  "alignmentNote": "Islamic tradition remembers Shu'ayb primarily as the prophet sent to Midian and the People of the Thicket (Aykah) against economic corruption, while Exodus focuses on Jethro/Reuel as the priest of Midian who sheltered Moses and advised him on judicial (legal/court) administration.",
+  "detailedStories": [
+    {
+      "source": "Quran (7:85–93, 11:84–95, 26:176–191, 28:22–28)",
+      "category": "QURAN",
+      "title": "Khatib al-Anbiya (Orator of the Prophets) & Justice in Trade",
+      "text": "Sent to the prosperous (wealthy/thriving) trade hub of Madyan (Midian) and the People of the Thicket (Ashab al-Aykah, dense woodland), Shu'ayb commanded them to worship God alone, give full measure and weight, and stop shortchanging (cheating by giving less) people or lurking (waiting hidden) on roads to intimidate (frighten) travelers. Mocked for linking prayer to economic ethics ('Does your prayer command you that we leave what our fathers worship, or that we do not do with our wealth what we will?'), the arrogant deniers were destroyed by an earthquake and a Day of Shadow (Yawm al-Zullah)."
+    },
+    {
+      "source": "Tafsir Ibn Kathir & Qisas al-Anbiya",
+      "category": "HADITH_TAFSIR",
+      "title": "Eloquence & Sanctuary Offered to Musa",
+      "text": "Early scholars dubbed Shu'ayb 'Khatib al-Anbiya' (the Orator [public speaker] of the Prophets) for the clarity and persuasiveness of his arguments. Many classical commentators identify him as the elderly father in Madyan (Quran 28:23–28) whose daughters Musa helped water their flocks, and who employed Musa for eight to ten years before marrying his daughter Safura (Zipporah) to him."
+    },
+    {
+      "source": "Torah / Exodus (Chapters 2–4, 18)",
+      "category": "TORAH",
+      "title": "Jethro (Reuel), Father-in-Law of Moses & Judicial Counsel",
+      "text": "Exodus describes Reuel/Jethro, priest of Midian, welcoming Moses at a well, giving him his daughter Zipporah in marriage, employing him as a shepherd near Mount Horeb, and later advising Moses to delegate (assign) legal disputes among capable judges."
+    }
+  ]
+}

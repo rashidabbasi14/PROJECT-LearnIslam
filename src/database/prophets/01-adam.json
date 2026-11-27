@@ -1,0 +1,54 @@
+{
+  "num": 1,
+  "dateEra": "Pre-history",
+  "eraGroup": "PREHISTORY",
+  "name": "Adam",
+  "age": "~930 – 1,000 years",
+  "book": "Scrolls (Suhuf)",
+  "bookGroup": "SUHUF",
+  "location": "Mecca / Arafat, Saudi Arabia (traditional)",
+  "references": "Genesis (Torah/Bible); Book of Jubilees; Life of Adam and Eve",
+  "familySummary": "Wife: Hawwa (Eve) • Children: Qabil (Cain), Habil (Abel), Shith (Seth), and others",
+  "wives": [
+    "Hawwa (Eve) — created as Adam's companion and spouse."
+  ],
+  "children": [
+    "Qabil (Cain), Habil (Abel), and Shith (Seth), along with other sons and daughters (names of daughters not specified in the Quran)."
+  ],
+  "characteristics": [
+    "First human and prophet; created from clay; endowed (gifted) with intellect (reasoning mind) and free will (choice)."
+  ],
+  "achievements": [
+    "Taught the names of all things by God; accepted repentance (turning back to God in regret) and established human worship on Earth."
+  ],
+  "keyDetails": [
+    "Lived in Paradise before eating from the forbidden tree; angels prostrated (bowed down to the ground) in honor rather than worship upon his creation."
+  ],
+  "alignmentNote": "Both the Quran and Genesis affirm (confirm) Adam's creation from earth, life in the Garden, and fall via the forbidden tree. Unlike Genesis, the Quran emphasizes that Adam and Hawwa (Eve) repented sincerely (honestly) and were fully forgiven without hereditary (passed down by birth) 'original sin.'",
+  "detailedStories": [
+    {
+      "source": "Quran (2:30–37, 7:11–25, 20:115–123)",
+      "category": "QURAN",
+      "title": "Creation, Knowledge of Names & Prostration of the Angels",
+      "text": "God announced to the angels the appointment of a vicegerent (khalifah, earthly steward or ruler) on Earth, fashioned Adam from clay, breathed His spirit into him, and taught him the names of all things—demonstrating human capacity (ability) for knowledge. All angels prostrated (bowed down to the ground) in honor except Iblis (Satan), who refused out of pride."
+    },
+    {
+      "source": "Sahih al-Bukhari & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "Stature, Covenant of Posterity & Descent to Earth",
+      "text": "Prophetic (relating to a prophet) traditions describe Adam being created at sixty cubits (an ancient length unit) in height, receiving God's greeting of peace (As-Salamu Alaykum), and witnessing the souls of all his descendants (future family members) drawn forth to testify (bear witness) to God's Lordship (Al-Mithaq, solemn covenant or agreement). After descending (moving down) to Earth, he met Hawwa at Arafat and taught his children agriculture (farming), metalcraft, and worship."
+    },
+    {
+      "source": "Torah / Genesis (Chapters 1–5)",
+      "category": "TORAH",
+      "title": "Eden, Naming the Creatures & Early Generations",
+      "text": "Genesis records God forming Adam from the dust of the ground, placing him in the Garden of Eden to tend (care for) it, bringing animals for him to name, creating Eve from his rib, and chronicling (recording in order) their sons Cain (Qabil), Abel (Habil), and Seth (Shith), with Adam living 930 years."
+    },
+    {
+      "source": "Book of Jubilees & Life of Adam and Eve",
+      "category": "EXTRA_BIBLICAL",
+      "title": "Early Rituals, Burial & Penitence Traditions",
+      "text": "Second Temple Jewish apocryphal (non-canonical ancient religious) writings expand on Adam and Eve's grief (deep sorrow) outside Eden, their offering of incense (fragrant smoke) and thanksgiving, and the burial of Adam by angels after his passing."
+    }
+  ]
+}

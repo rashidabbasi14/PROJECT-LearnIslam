@@ -1,0 +1,48 @@
+{
+  "num": 4,
+  "dateEra": "c. 2500 – 2000 BCE",
+  "eraGroup": "ANCIENT_ARABIA",
+  "name": "Hud",
+  "age": "~150 – 464 years",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Al-Ahqaf (Hadramaut), Yemen / Oman",
+  "references": "Pre-Islamic Arabian oral tradition; sometimes compared to Eber in Genesis",
+  "familySummary": "Wives & Children: Not specified in sources",
+  "wives": [
+    "Not specified in Quranic or classical sources."
+  ],
+  "children": [
+    "Not specified in Quranic or classical sources."
+  ],
+  "characteristics": [
+    "Sincere, courageous (brave), and steadfast (firm and loyal) against an arrogant (proud and overbearing) people."
+  ],
+  "achievements": [
+    "Warned the mighty tribe of ‘Ad against idolatry (worship of idols) and oppression (cruel or unjust rule)."
+  ],
+  "keyDetails": [
+    "The ‘Ad were renowned (famous) for towering structures and physical strength before a fierce wind destroyed them."
+  ],
+  "alignmentNote": "Hud belongs distinctively to the Arabian prophetic (relating to a prophet) heritage preserved in the Quran and Arabian history, with no direct parallel narrative (story) in the Hebrew Bible.",
+  "detailedStories": [
+    {
+      "source": "Quran (7:65–72, 11:50–60, 26:123–140, 46:21–26)",
+      "category": "QURAN",
+      "title": "Warning the Giants of ‘Ad & the Seven-Night Windstorm",
+      "text": "Sent to his kinsmen (relatives/clan) of ‘Ad in Al-Ahqaf (the wind-curved sandhills), Hud urged them to abandon idolatry, cease building vain (pointless/boastful) monuments on every high place, and end their tyranny (cruel dictatorship). When they boasted, 'Who is stronger than us in might?' God sent a dense cloud they mistook for rain, unleashing a howling, barren (lifeless/unproductive) wind for seven nights and eight days that toppled them like hollow palm trunks."
+    },
+    {
+      "source": "Tafsir Ibn Kathir & Qisas al-Anbiya",
+      "category": "HADITH_TAFSIR",
+      "title": "Iram of the Pillars & Survival of the Believers",
+      "text": "Classical historians identify ‘Ad with the legendary civilization of Iram of the Pillars, known for lush gardens, springs, and colossal (huge) architecture. Hud and the small band of believers withdrew to a sheltered enclosure untouched by the gale (strong wind), later settling in Hadramaut."
+    },
+    {
+      "source": "Pre-Islamic Arabian Oral Tradition & Genealogies",
+      "category": "EXTRA_BIBLICAL",
+      "title": "Memory of Al-Arab al-Ba'idah (Extinct Ancient Arabs)",
+      "text": "Early Arabian poetry and genealogical (family-tree) chronicles (historical records) preserve the memory of ‘Ad as the prototypical (first/model) ancient Arab empire whose hubris (excessive pride) brought ruin, with traditional shrines in Hadramaut (Qabr Hud) commemorating (honoring the memory of) his legacy."
+    }
+  ]
+}

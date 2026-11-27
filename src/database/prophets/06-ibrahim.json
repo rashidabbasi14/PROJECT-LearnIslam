@@ -1,0 +1,54 @@
+{
+  "num": 6,
+  "dateEra": "c. 2000 – 1800 BCE",
+  "eraGroup": "PATRIARCHAL",
+  "name": "Ibrahim",
+  "age": "~175 – 200 years",
+  "book": "Scrolls of Ibrahim (Suhuf)",
+  "bookGroup": "SUHUF",
+  "location": "Ur, Iraq; Hebron, Palestine; Mecca, Saudi Arabia",
+  "references": "Genesis (Abraham); Book of Jubilees; Apocalypse of Abraham",
+  "familySummary": "Wives: Sarah and Hajar (Hagar) • Sons: Ismail (Ishmael) and Ishaq (Isaac)",
+  "wives": [
+    "Sarah (mother of Ishaq) and Hajar / Hagar (mother of Ismail)."
+  ],
+  "children": [
+    "Ismail (Ishmael) and Ishaq (Isaac); later descendants in Genesis also include sons with Keturah (such as Midian)."
+  ],
+  "characteristics": [
+    "Khalilullah (Friend of God), deeply monotheistic (believing in one God), gentle yet resolute (firm and determined), and one of the five Ulul Azm."
+  ],
+  "achievements": [
+    "Dismantled (took apart/destroyed) idols, survived Nimrod's fire, and rebuilt the Kaaba in Mecca with Ismail."
+  ],
+  "keyDetails": [
+    "Migrated (moved from one region to another) from Ur to Canaan and Arabia; father of both the Ishmaelite and Israelite prophetic lines (family branches)."
+  ],
+  "alignmentNote": "Both the Quran and Genesis honor Ibrahim/Abraham as the patriarch (male head of a family or lineage) of monotheism who migrated from Mesopotamia to Canaan. Islamic sources add his confrontation (face-to-face challenge) with King Nimrod's fire, his journey to Mecca, and his rebuilding of the Kaaba with Ismail.",
+  "detailedStories": [
+    {
+      "source": "Quran (2:124–129, 6:74–83, 21:51–71, 37:83–113)",
+      "category": "QURAN",
+      "title": "Debate with Nimrod, Survival in the Fire & Rebuilding the Kaaba",
+      "text": "Ibrahim reasoned against star, moon, and sun worship, smashed his people's idols leaving the axe on the largest idol to expose their helplessness, and debated a tyrannical (cruel and oppressive) king (Nimrod). Cast into a blazing furnace, God commanded the fire: 'O fire, be coolness and peace upon Ibrahim.' Later, he raised the foundations of the Kaaba in Mecca with Ismail and prayed for a messenger from among their descendants."
+    },
+    {
+      "source": "Sahih al-Bukhari & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "The Station of Ibrahim (Maqam Ibrahim) & Hospitality",
+      "text": "Authentic traditions recount Ibrahim's unsurpassed hospitality (generous welcoming of guests, earning him the title Abu al-Difan, Father of Guests), the footprint stone (Maqam Ibrahim) on which he stood while building the Kaaba's upper walls, and his leadership of the prophets in Jerusalem during the Night Journey."
+    },
+    {
+      "source": "Torah / Genesis (Chapters 11–25)",
+      "category": "TORAH",
+      "title": "Call from Ur, Covenant in Canaan & Burial in Machpelah",
+      "text": "Genesis records Abram's departure from Ur and Haran to Canaan, his rescue of Lot, God's covenant (solemn agreement) promises, the circumcision covenant, hosting three angelic visitors, interceding (pleading on behalf of others) for Sodom, and his burial beside Sarah in the Cave of Machpelah in Hebron."
+    },
+    {
+      "source": "Book of Jubilees & Apocalypse of Abraham",
+      "category": "EXTRA_BIBLICAL",
+      "title": "Early Rejection of Idolatry in Terah's Workshop",
+      "text": "Ancient Jewish texts narrate how young Abraham rejected the idols crafted in his father Terah's workshop and burned the idol temple before departing Chaldea—closely paralleling Quranic and Tafsir accounts."
+    }
+  ]
+}

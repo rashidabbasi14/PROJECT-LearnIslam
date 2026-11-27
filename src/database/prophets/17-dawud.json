@@ -1,0 +1,48 @@
+{
+  "num": 17,
+  "dateEra": "c. 1040 – 970 BCE",
+  "eraGroup": "ISRAELITE_KINGS",
+  "name": "Dawud",
+  "age": "~70 – 100 years",
+  "book": "Zabur (Psalms)",
+  "bookGroup": "ZABUR",
+  "location": "Bethlehem & Jerusalem, Palestine",
+  "references": "1–2 Samuel, 1 Kings, Book of Psalms (Hebrew Bible); New Testament",
+  "familySummary": "Wives: Multiple wives in tradition/Samuel (including Bathsheba) • Sons: Sulayman (Solomon), Absalom, Amnon, Adonijah, and others; daughter Tamar",
+  "wives": [
+    "Not individually named in the Quran; the Books of Samuel record multiple wives including Michal, Abigail, and Bathsheba."
+  ],
+  "children": [
+    "Sulayman (Solomon) is named in the Quran; Samuel also records other sons including Amnon, Absalom, Adonijah, and a daughter, Tamar."
+  ],
+  "characteristics": [
+    "Devout worshipper, repentant (turning back to God in regret), and just ruler."
+  ],
+  "achievements": [
+    "Defeated Jalut (Goliath), established a unified (joined into one) kingdom, and received the Zabur."
+  ],
+  "keyDetails": [
+    "Known for night prayer, fasting every other day, and ironworking/craftsmanship."
+  ],
+  "alignmentNote": "Both the Quran and the Hebrew Bible celebrate Dawud/David's victory over Goliath, his kingship over Israel, and his sacred hymns (Zabur/Psalms). Islamic tradition emphasizes his complete prophetic integrity (moral uprightness) and strict adherence (sticking closely) to justice.",
+  "detailedStories": [
+    {
+      "source": "Quran (2:251, 21:78–80, 34:10–11, 38:17–26)",
+      "category": "QURAN",
+      "title": "Defeating Jalut, Glorifying Mountains & Softening Iron",
+      "text": "As a youth in Talut's (Saul's) army, Dawud slew (killed) the towering warrior Jalut (Goliath) and was granted kingship, wisdom, and the Zabur. God made the mountains and birds join him in glorifying (praising/honoring) God morning and evening, softened iron in his hands so he could craft finely woven coats of mail (metal armor), and reminded him to judge between people strictly with truth."
+    },
+    {
+      "source": "Sahih al-Bukhari & Sahih Muslim",
+      "category": "HADITH_TAFSIR",
+      "title": "The Best Fasting, Night Prayer & Eating from His Own Labor",
+      "text": "Prophet Muhammad praised Dawud's devotion as the most beloved to God: he slept half the night, stood in prayer a third, and slept the final sixth, and he fasted every alternate (every other) day. Hadith also highlight that Dawud ate only from the earnings of his own hands by crafting and selling armor."
+    },
+    {
+      "source": "Hebrew Bible / 1–2 Samuel, 1 Kings & Book of Psalms",
+      "category": "HEBREW_BIBLE",
+      "title": "Shepherd of Bethlehem, Goliath, Jerusalem & Psalms",
+      "text": "The Books of Samuel and Psalms record David's anointing (ceremonial blessing with oil) as a shepherd in Bethlehem, his sling-stone victory over Goliath in the Valley of Elah, his deep friendship with Jonathan, his establishment of Jerusalem as capital, and his composition of devotional psalms."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "num": 8,
+  "dateEra": "c. 1900 – 1750 BCE",
+  "eraGroup": "PATRIARCHAL",
+  "name": "Ismail",
+  "age": "~137 years",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Mecca, Saudi Arabia",
+  "references": "Genesis (Ishmael); Book of Jubilees",
+  "familySummary": "Wives: Not named in Quran; Nebayoth's mother / early Meccan wives in tradition • Sons: Twelve sons in Genesis (including Nebayoth / Nabit)",
+  "wives": [
+    "Not named in the Quran; in Hadith and Genesis traditions he married in Mecca (including a daughter of Jurhum / Nebayoth's mother)."
+  ],
+  "children": [
+    "Genesis lists twelve sons (including Nebayoth, Kedar, Adbeel, Mibsam, Mishma, Dumah, Massa, Hadad, Tema, Jetur, Naphish, Kedemah) and a daughter Mahalath; Quranic/Hadith texts highlight his role as ancestor of the Northern Arabs."
+  ],
+  "characteristics": [
+    "Forbearing (patient and self-controlled), dutiful to parents, and faithful to his promises."
+  ],
+  "achievements": [
+    "Co-built the Kaaba with Ibrahim and established the foundational (basic/starting) rites (religious ceremonies) of Hajj in Mecca."
+  ],
+  "keyDetails": [
+    "As an infant (baby) in the desert with Hajar, the Zamzam well emerged; willingly submitted to the test of sacrifice."
+  ],
+  "alignmentNote": "Both traditions affirm Ismail/Ishmael as Ibrahim's firstborn son by Hajar who was blessed in the wilderness and fathered twelve tribal princes. In Islamic tradition, Ismail is the willing son in the test of sacrifice (Eid al-Adha) and co-builder of the Kaaba.",
+  "detailedStories": [
+    {
+      "source": "Quran (2:125–129, 14:37, 19:54–55, 37:100–107)",
+      "category": "QURAN",
+      "title": "The Trial of Sacrifice, Truthful to Promises & Raising the Kaaba",
+      "text": "In response to Ibrahim's prayer for a righteous son, God gave him tidings (good news) of a forbearing (patient and self-controlled) boy (ghulam halim). When Ibrahim saw in a vision that he was sacrificing him, Ismail replied: 'O my father, do as you are commanded; you will find me, if God wills, of the steadfast (firm and loyal).' God ransomed (freed/saved by payment or substitute) him with a great sacrifice. The Quran also praises Ismail as true to his promise (sadiq al-wa'd) and dedicated to prayer and charity."
+    },
+    {
+      "source": "Sahih al-Bukhari (Hadith of Ibn Abbas)",
+      "category": "HADITH_TAFSIR",
+      "title": "Hajar's Sa'i Between Safa and Marwah & the Spring of Zamzam",
+      "text": "Prophet Muhammad narrated (told in story form) in detail how Ibrahim left Hajar and infant Ismail near the site of the Kaaba with a bag of dates and waterskin. When the water ran out, Hajar ran seven times between the hills of Safa and Marwah seeking help, until Angel Jibril struck the earth and the Zamzam spring gushed forth. The Jurhum tribe later settled there, and Ismail learned pure Arabic from them."
+    },
+    {
+      "source": "Torah / Genesis (Chapters 16, 17, 21, 25)",
+      "category": "TORAH",
+      "title": "Birth to Hagar, Well in the Wilderness & Twelve Princes",
+      "text": "Genesis records Hagar's flight and angelic comfort at Beer-lahai-roi, God hearing the boy's cry in the wilderness of Beersheba and opening Hagar's eyes to a well of water, Ishmael becoming a skilled archer in Paran, fathering twelve tribal rulers, and joining Isaac to bury Abraham."
+    }
+  ]
+}

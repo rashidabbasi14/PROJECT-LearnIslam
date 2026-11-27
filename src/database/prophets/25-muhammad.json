@@ -1,0 +1,54 @@
+{
+  "num": 25,
+  "dateEra": "570 – 632 CE",
+  "eraGroup": "FINAL_ERA",
+  "name": "Muhammad",
+  "age": "63 years",
+  "book": "Quran",
+  "bookGroup": "QURAN",
+  "location": "Mecca & Medina, Saudi Arabia",
+  "references": "Hadith & Sirah literature; pre-Islamic & early Islamic historical chronicles",
+  "familySummary": "Wives: Khadijah bint Khuwaylid, Aisha bint Abi Bakr, Hafsah, Umm Salamah, Zainab, and others • Sons: Qasim, Abdullah, Ibrahim • Daughters: Zainab, Ruqayyah, Umm Kulthum, Fatimah",
+  "wives": [
+    "Khadijah bint Khuwaylid (first wife, mother of his children except Ibrahim), Sawdah bint Zam'ah, Aisha bint Abi Bakr, Hafsah bint Umar, Zainab bint Khuzaymah, Umm Salamah (Hind), Zainab bint Jahsh, Juwayriyah bint al-Harith, Safiyyah bint Huyayy, Umm Habibah (Ramlah), and Rayhanah/Maria al-Qibtiyyah (mother of Ibrahim) in traditional accounts."
+  ],
+  "children": [
+    "Sons (all died young): Qasim, Abdullah (Tayyib/Tahir), and Ibrahim (born to Maria al-Qibtiyyah). Daughters: Zainab, Ruqayyah, Umm Kulthum, and Fatimah (Az-Zahra)."
+  ],
+  "characteristics": [
+    "Al-Amin (The Trustworthy), merciful to all creation, just, and one of the five Ulul Azm."
+  ],
+  "achievements": [
+    "Received the Quran over 23 years, established a monotheistic community in Medina, and completed prophethood."
+  ],
+  "keyDetails": [
+    "Seal of the Prophets (Khatam an-Nabiyyin, final prophet); final messenger sent to all humanity."
+  ],
+  "alignmentNote": "Muhammad's life is documented in full historical daylight across the Quran, authenticated (verified as reliable) Hadith collections, early biographies (Sirah), and contemporary (living at the same time) seventh-century Near Eastern chronicles.",
+  "detailedStories": [
+    {
+      "source": "Quran (17:1, 21:107, 33:40, 48:1–29, 96:1–5)",
+      "category": "QURAN",
+      "title": "First Revelation at Hira, Mercy to the Worlds & Seal of the Prophets",
+      "text": "Sent as a mercy to all worlds (Rahmatan lil-'Alamin) and the final Seal of the Prophets (Khatam an-Nabiyyin), Muhammad received the Quran over 23 years—beginning with 'Read in the name of your Lord who created'—confirming the core monotheistic message of all earlier prophets and completing the faith."
+    },
+    {
+      "source": "Sahih al-Bukhari & Sahih Muslim",
+      "category": "HADITH_TAFSIR",
+      "title": "Cave Hira, Al-Isra' wal-Mi'raj, Hijrah & Farewell Pilgrimage",
+      "text": "Sahih collections detail his reputation in Mecca as As-Sadiq Al-Amin (the Truthful, the Trustworthy), the first revelation in Cave Hira in 610 CE, thirteen years of patient perseverance in Mecca, the Night Journey to Jerusalem and ascension (rising upward) through the heavens, the Hijrah (migration to Medina) in 622 CE, the peaceful Conquest of Mecca, and his Farewell Sermon affirming (confirming) human equality and dignity."
+    },
+    {
+      "source": "Sirah Ibn Hisham & Al-Tabari's History",
+      "category": "HADITH_TAFSIR",
+      "title": "Hilf al-Fudul, Constitution of Medina & Transformation of Arabia",
+      "text": "Early historical biographies record his youthful participation in the Hilf al-Fudul (League of the Virtuous) to defend the oppressed, his marriage to Khadijah bint Khuwaylid, drafting the pluralistic (including multiple groups/faiths) Constitution of Medina, and unifying (bringing together) the Arabian Peninsula under ethical monotheism before his passing in Medina in 632 CE."
+    },
+    {
+      "source": "7th-Century Near Eastern Historical Chronicles",
+      "category": "EXTRA_BIBLICAL",
+      "title": "Contemporary Non-Muslim Historical Attestations",
+      "text": "Seventh-century Syriac, Armenian, and Byzantine sources (such as the Doctrina Jacobi, Thomas the Presbyter, and Sebeos) provide near-contemporary (around the same time) historical corroboration (supporting proof) of Prophet Muhammad's leadership, monotheistic preaching, and the emergence (rising/appearance) of the early Muslim community."
+    }
+  ]
+}

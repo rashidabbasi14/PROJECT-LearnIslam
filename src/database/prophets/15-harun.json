@@ -1,0 +1,48 @@
+{
+  "num": 15,
+  "dateEra": "c. 1300 – 1200 BCE",
+  "eraGroup": "PATRIARCHAL",
+  "name": "Harun",
+  "age": "~122 – 123 years",
+  "book": "None (followed Tawrat)",
+  "bookGroup": "NONE",
+  "location": "Cairo & Sinai, Egypt; Mount Hor, Jordan",
+  "references": "Exodus, Leviticus, Numbers, Deuteronomy (Aaron)",
+  "familySummary": "Wife: Elisheba (in Torah tradition) • Sons: Nadab, Abihu, Eleazar, and Ithamar (in Torah tradition)",
+  "wives": [
+    "Not named in the Quran; Exodus names his wife Elisheba."
+  ],
+  "children": [
+    "Not named in the Quran; Exodus names four sons: Nadab, Abihu, Eleazar, and Ithamar."
+  ],
+  "characteristics": [
+    "Gentle, eloquent (fluent and persuasive), and loyal to Musa and divine law."
+  ],
+  "achievements": [
+    "Assisted Musa in confronting Pharaoh and served as an early leader/priest among the Israelites."
+  ],
+  "keyDetails": [
+    "Worked hard to restrain (hold back) the Israelites from worshipping the golden calf during Musa's absence."
+  ],
+  "alignmentNote": "In the Quran, Harun is completely innocent of crafting the golden calf—which was fashioned by As-Samiri while Harun warned the people against it—whereas Exodus attributes (credits/assigns) the casting of the calf to Aaron under popular pressure.",
+  "detailedStories": [
+    {
+      "source": "Quran (7:142, 7:150, 20:29–36, 20:90–94)",
+      "category": "QURAN",
+      "title": "Co-Prophet by Musa's Prayer & Warning Against the Golden Calf",
+      "text": "Musa prayed to God: 'Appoint for me a minister (helper/advisor) from my family—Harun, my brother; increase through him my strength and share him in my task.' God granted Harun prophethood alongside Musa. When Musa went to Mount Sinai for forty nights and As-Samiri misled the people with a golden calf, Harun warned them forcefully and stayed behind only to prevent bloodshed and division among the tribes."
+    },
+    {
+      "source": "Sahih al-Bukhari & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "Greeting in the Fifth Heaven & Passing at Mount Hor",
+      "text": "During the Night Journey (Mi'raj), Prophet Muhammad met Harun in the fifth heaven, noting his striking beard half-white and half-dark and his gentle, beloved demeanor (manner/behavior) among his people. Classical historians place his burial at Jabal Harun (Mount Hor) near Petra, Jordan."
+    },
+    {
+      "source": "Torah / Exodus, Leviticus, Numbers (Numbers 20:22–29)",
+      "category": "TORAH",
+      "title": "Spokesman Before Pharaoh, Budding Staff & High Priesthood",
+      "text": "The Torah records Aaron serving as Moses's spokesman before Pharaoh, holding up his staff during signs in Egypt, being consecrated (set apart as sacred) as Israel's first High Priest, his almond-blossoming rod confirming his leadership, and his passing on Mount Hor at age 123."
+    }
+  ]
+}

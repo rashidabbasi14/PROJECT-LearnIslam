@@ -1,0 +1,48 @@
+{
+  "num": 18,
+  "dateEra": "c. 990 – 931 BCE",
+  "eraGroup": "ISRAELITE_KINGS",
+  "name": "Sulayman",
+  "age": "~52 – 53 years",
+  "book": "None (followed Tawrat/Zabur)",
+  "bookGroup": "NONE",
+  "location": "Jerusalem, Palestine",
+  "references": "1 Kings, 2 Chronicles, Proverbs, Ecclesiastes, Song of Songs (Solomon)",
+  "familySummary": "Wives: Multiple wives in tradition/1 Kings (including a daughter of Pharaoh; traditional accounts of Bilqis) • Son: Rehoboam (in 1 Kings)",
+  "wives": [
+    "Not individually named in the Quran (which recounts his marriage/bond with Queen Bilqis in tradition); 1 Kings notes many wives and concubines (secondary wives/partners in ancient households), including a daughter of Pharaoh."
+  ],
+  "children": [
+    "Not named in the Quran; 1 Kings records his successor son Rehoboam."
+  ],
+  "characteristics": [
+    "Grateful, discerning (able to judge wisely), and gifted with deep wisdom."
+  ],
+  "achievements": [
+    "Ruled a prosperous (wealthy/successful) realm with command over wind, jinn (unseen beings made of smokeless fire), and animal speech; built the Temple."
+  ],
+  "keyDetails": [
+    "Corresponded (exchanged messages/letters) with the Queen of Sheba (Bilqis), who submitted (surrendered willingly) to monotheism."
+  ],
+  "alignmentNote": "Both traditions celebrate Sulayman/Solomon's unmatched wisdom, building of the Temple in Jerusalem, and visit from the Queen of Sheba. The Quran explicitly clears Sulayman of ever practicing magic or idolatry (Quran 2:102).",
+  "detailedStories": [
+    {
+      "source": "Quran (21:78–82, 27:15–44, 34:12–14, 38:30–40)",
+      "category": "QURAN",
+      "title": "Speech of Birds and Ants, the Hoopoe & Queen Bilqis of Sheba",
+      "text": "Sulayman inherited prophethood and kingship from Dawud and prayed for a kingdom unmatched after him. God subjected (brought under control) the wind, molten (melted) copper, and jinn to his command, and taught him the language of birds and ants—smiling in gratitude when an ant warned its colony of his approaching army. Through his scout bird (the Hoopoe), he summoned Queen Bilqis of Sheba (Yemen), whose throne was miraculously brought before him and who embraced pure monotheism."
+    },
+    {
+      "source": "Sahih al-Bukhari & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "Judgment of the Two Mothers & Rebuilding Bayt al-Maqdis",
+      "text": "Sahih al-Bukhari narrates Sulayman's famous wisdom when two women claimed the same surviving infant: by proposing to divide the child, he immediately identified the true mother who begged to spare the baby's life. Hadith also record his prayer upon completing the sacred sanctuary (Bayt al-Maqdis) in Jerusalem."
+    },
+    {
+      "source": "Hebrew Bible / 1 Kings (Chapters 1–11) & 2 Chronicles",
+      "category": "HEBREW_BIBLE",
+      "title": "Prayer for Wisdom, Construction of the Temple & Queen of Sheba",
+      "text": "1 Kings recounts Solomon asking God for an understanding heart to govern justly, constructing the grand Temple and royal complex in Jerusalem, trading across the Red Sea, and hosting the Queen of Sheba who tested him with hard questions."
+    }
+  ]
+}

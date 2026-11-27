@@ -1,0 +1,48 @@
+{
+  "num": 5,
+  "dateEra": "c. 2200 – 1900 BCE",
+  "eraGroup": "ANCIENT_ARABIA",
+  "name": "Salih",
+  "age": "~58 – 280 years",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Al-Ula (Madain Salih), Saudi Arabia",
+  "references": "Pre-Islamic Arabian tradition; Nabataean/Thamudic inscriptions",
+  "familySummary": "Wives & Children: Not specified in sources",
+  "wives": [
+    "Not specified in Quranic or classical sources."
+  ],
+  "children": [
+    "Not specified in Quranic or classical sources."
+  ],
+  "characteristics": [
+    "Trustworthy, patient, and clear in conveying (communicating) divine warnings."
+  ],
+  "achievements": [
+    "Presented a miraculous she-camel from rock as a test for the Thamud."
+  ],
+  "keyDetails": [
+    "Thamud carved homes into cliffs; after they hamstrung (disabled by cutting a leg tendon) the she-camel, a devastating blast destroyed them."
+  ],
+  "alignmentNote": "Salih and the people of Thamud are rooted in northwestern Arabian history and archaeological (relating to the study of ancient human remains/artifacts) sites (Al-Hijr / Madain Salih), rather than Biblical scripture.",
+  "detailedStories": [
+    {
+      "source": "Quran (7:73–79, 11:61–68, 26:141–159, 91:11–15)",
+      "category": "QURAN",
+      "title": "The Miraculous She-Camel & the Three-Day Warning",
+      "text": "Thamud, successors (those who follow in office or line) to ‘Ad who carved grand dwellings into sandstone mountains, demanded a tangible (touchable/clear) miracle from Salih. God brought forth a unique she-camel that shared the town's water supply on alternate days. Led by Qudar ibn Salif, the chiefs hamstrung (disabled by cutting a leg tendon) and killed her. Salih warned them they had three days left before an overwhelming seismic (earthquake-like) blast (As-Sayhah) struck them."
+    },
+    {
+      "source": "Sahih al-Bukhari & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "Passing Through Al-Hijr on the Expedition to Tabuk",
+      "text": "When Prophet Muhammad passed through the ruins of Al-Hijr (Madain Salih) in 630 CE, he instructed his companions not to enter the dwellings of those who wronged themselves except in awe and weeping, lest a similar affliction (suffering or trouble) befall them."
+    },
+    {
+      "source": "Assyrian Annals & Thamudic Inscriptions",
+      "category": "EXTRA_BIBLICAL",
+      "title": "Historical Attestation of the Thamud Tribe",
+      "text": "Ancient inscriptions (carved or written words)—including records of Assyrian King Sargon II (8th century BCE) and rock graffiti across northwestern Arabia—confirm the historical existence of the Thamud confederation (alliance/group) in the Hijaz."
+    }
+  ]
+}

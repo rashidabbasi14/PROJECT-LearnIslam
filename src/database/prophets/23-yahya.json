@@ -1,0 +1,54 @@
+{
+  "num": 23,
+  "dateEra": "c. 1st Century BCE – 30 CE",
+  "eraGroup": "FINAL_ERA",
+  "name": "Yahya",
+  "age": "~30 – 35 years",
+  "book": "None (followed Tawrat)",
+  "bookGroup": "NONE",
+  "location": "Jerusalem & Judea, Palestine / Jordan",
+  "references": "Gospel of Luke, Matthew, Mark, John (John the Baptist)",
+  "familySummary": "Wives & Children: None / Unmarried in tradition",
+  "wives": [
+    "None / unmarried in Islamic and Gospel accounts."
+  ],
+  "children": [
+    "None."
+  ],
+  "characteristics": [
+    "Compassionate (caring and merciful), devout, noble, and pure in conduct (behavior)."
+  ],
+  "achievements": [
+    "Preached repentance and affirmed (confirmed) the truth of God's word and Isa."
+  ],
+  "keyDetails": [
+    "Granted wisdom from youth and honored his parents."
+  ],
+  "alignmentNote": "Both the Quran and the Gospels depict Yahya/John the Baptist as an ascetic (living a simple, self-disciplined life avoiding luxury) preacher of repentance, moral courage, and witness to Isa/Jesus, who was martyred (killed for one's faith) by an unjust ruler.",
+  "detailedStories": [
+    {
+      "source": "Quran (3:39, 19:12–15)",
+      "category": "QURAN",
+      "title": "Wisdom in Childhood, Purity & Confirming the Word of God",
+      "text": "Given a name never bestowed (given) before, Yahya was commanded: 'O Yahya, take the Scripture with determination.' God granted him wisdom while still a child, tenderness (hanan, warm compassion), purity (zakah), deep piety (reverence for God), and dutifulness to his parents—never arrogant or rebellious. Peace was invoked (called down in prayer) upon him on the day he was born, the day he died, and the day he is raised alive."
+    },
+    {
+      "source": "Jami' at-Tirmidhi & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "Five Commandments at Bayt al-Maqdis & Martyrdom",
+      "text": "Hadith narrate that God commanded Yahya with five directives (instructions) to convey to Bani Isra'il in Jerusalem: pure monotheism, prayer, fasting, charity, and constant remembrance of God. Classical historians record that Yahya was martyred (killed for his faith) for refusing to endorse (approve/support) King Herod Antipas's unlawful marriage."
+    },
+    {
+      "source": "New Testament / Gospels of Matthew, Mark, Luke & John",
+      "category": "NEW_TESTAMENT",
+      "title": "Voice in the Wilderness, Baptism in the Jordan & Confronting Herod",
+      "text": "The four Gospels describe John preaching repentance in the Judean wilderness wearing camel's hair, baptizing (ritually washing with water) people in the Jordan River, urging tax collectors and soldiers to act fairly, announcing the coming of Jesus, and being imprisoned and executed by Herod Antipas."
+    },
+    {
+      "source": "Josephus / Antiquities of the Jews (Book 18)",
+      "category": "EXTRA_BIBLICAL",
+      "title": "Independent First-Century Historical Record",
+      "text": "The first-century Jewish-Roman historian Flavius Josephus independently documents John the Baptist as a virtuous preacher who exhorted (strongly urged) people to righteousness and piety before being executed by Herod Antipas at Machaerus."
+    }
+  ]
+}

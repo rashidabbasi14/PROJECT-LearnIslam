@@ -1,0 +1,48 @@
+{
+  "num": 16,
+  "dateEra": "c. 1500 or 600 BCE",
+  "eraGroup": "ISRAELITE_KINGS",
+  "name": "Dhul-Kifl",
+  "age": "~75 – 95 years",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Damascus, Syria / Al-Kifl, Iraq",
+  "references": "Often linked to Ezekiel (Book of Ezekiel) or Isaiah",
+  "familySummary": "Wives & Children: Not specified in Quranic sources (Ezekiel's wife is mentioned without name in Ezekiel 24)",
+  "wives": [
+    "Not named in the Quran; if linked to Ezekiel, Ezekiel 24 mentions his wife without naming her."
+  ],
+  "children": [
+    "Not specified in Quranic or primary sources."
+  ],
+  "characteristics": [
+    "Patient, self-restrained, and faithful to commitments (promises/obligations)."
+  ],
+  "achievements": [
+    "Upheld justice and fulfilled pledges (promises) consistently."
+  ],
+  "keyDetails": [
+    "Scholars differ on his exact timeline and identity, with Ezekiel and Isaiah among the main traditional associations."
+  ],
+  "alignmentNote": "Islamic scholars note two main historical placements for Dhul-Kifl: either an Israelite judge/prophet succeeding (following after) Al-Yasa, or the prophet Ezekiel (Hizqil) during the Babylonian exile (forced stay away from one's homeland).",
+  "detailedStories": [
+    {
+      "source": "Quran (21:85–86, 38:48)",
+      "category": "QURAN",
+      "title": "Steadfastness, Mercy & Company of the Best",
+      "text": "The Quran mentions Dhul-Kifl twice: alongside Ismail and Idris among the steadfast (firm and loyal) whom God admitted into His mercy, and alongside Ismail and Al-Yasa among 'the best of men' (min al-akhyar)."
+    },
+    {
+      "source": "Tafsir Ibn Kathir & Tafsir al-Tabari",
+      "category": "HADITH_TAFSIR",
+      "title": "Origin of the Title 'Dhul-Kifl' (Possessor of a Double Portion / Guarantee)",
+      "text": "Exegetes explain that an aging prophet sought a successor who would fast by day, pray by night, and never lose his temper while judging people. A young man pledged (promised) to uphold all three conditions and fulfilled them despite relentless (continuous/unyielding) tests of his patience, earning the title Dhul-Kifl. Other scholars identify him with Prophet Ezekiel (Hizqil) in Iraq."
+    },
+    {
+      "source": "Hebrew Bible / Book of Ezekiel",
+      "category": "HEBREW_BIBLE",
+      "title": "Prophet of the Exile & Vision of the Valley of Dry Bones",
+      "text": "If identified with Ezekiel, the Book of Ezekiel chronicles his prophetic ministry among Jewish exiles by the Kebar River in Babylon (6th century BCE), calling for personal moral responsibility and witnessing the vision of dry bones restored to life."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "num": 12,
+  "dateEra": "c. 1600 – 1500 BCE",
+  "eraGroup": "PATRIARCHAL",
+  "name": "Ayyub",
+  "age": "~93 – 140 years",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Hauran / Bosra, Syria & Jordan",
+  "references": "Book of Job (Hebrew Bible); Testament of Job",
+  "familySummary": "Wife: Rahmah (in Islamic tradition) • Children: Sons and daughters restored (names not specified)",
+  "wives": [
+    "Not named in the Quran; Islamic tradition names his faithful wife Rahmah (mercy)."
+  ],
+  "children": [
+    "Sons and daughters in the Quran and Book of Job (individual names not specified)."
+  ],
+  "characteristics": [
+    "Exemplar (outstanding model/example) of patience (Sabr), humility (modesty/lowliness before God), and constant reliance (dependence) on God."
+  ],
+  "achievements": [
+    "Endured (suffered through) severe physical illness and loss of wealth and children without losing faith."
+  ],
+  "keyDetails": [
+    "Supplicated (prayed earnestly) to God in distress; restored (brought back) with health, wealth, and family."
+  ],
+  "alignmentNote": "Both the Quran and the Book of Job celebrate Ayyub/Job's steadfast (firm and loyal) integrity (honesty and moral wholeness) amid total loss and his ultimate restoration. In the Quran, Ayyub never questions God's justice, addressing God with utmost courtesy (politeness) and humility.",
+  "detailedStories": [
+    {
+      "source": "Quran (21:83–84, 38:41–44)",
+      "category": "QURAN",
+      "title": "Humble Supplication, Healing Spring & Doubling of Blessings",
+      "text": "Stripped of wealth, children, and health, Ayyub called upon his Lord with refined (polite/well-mannered) humility: 'Indeed, adversity (severe hardship) has touched me, and You are the Most Merciful of the merciful.' God instructed him to strike the ground with his foot, bringing forth a cool spring to bathe in and drink from, curing his illness and restoring his family and wealth twofold."
+    },
+    {
+      "source": "Sahih al-Bukhari & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "Eighteen Years of Trial & the Shower of Golden Locusts",
+      "text": "Classical tafsir records that Ayyub endured his illness for eighteen years, cared for faithfully by his loyal wife Rahmah. Sahih al-Bukhari narrates that after his recovery, while Ayyub was bathing, God sent a shower of golden locusts (grasshopper-like insects) upon him; when asked if he had not had enough, Ayyub replied, 'By Your might, I can never have enough of Your blessing!'"
+    },
+    {
+      "source": "Hebrew Bible / Book of Job (Chapters 1–42)",
+      "category": "HEBREW_BIBLE",
+      "title": "The Land of Uz, Philosophical Dialogues & Restoration",
+      "text": "The Book of Job portrays Job as a blameless, wealthy patriarch in the land of Uz who loses his flocks, servants, ten children, and health, engages in deep poetic dialogues (conversations) with three friends (Eliphaz, Bildad, Zophar) on suffering and divine wisdom, hears God's voice from the whirlwind, and has his fortunes doubled."
+    },
+    {
+      "source": "Testament of Job",
+      "category": "EXTRA_BIBLICAL",
+      "title": "Charity to the Poor & Devotion of His Wife",
+      "text": "An ancient Jewish text elaborating (adding details) on Job's generosity to widows and travelers prior to his trials and his wife's self-sacrificing labor to sustain (support/keep alive) him during his sickness."
+    }
+  ]
+}

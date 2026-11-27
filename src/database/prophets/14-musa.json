@@ -1,0 +1,54 @@
+{
+  "num": 14,
+  "dateEra": "c. 1300 – 1200 BCE",
+  "eraGroup": "PATRIARCHAL",
+  "name": "Musa",
+  "age": "~120 years",
+  "book": "Tawrat (Torah) & Tablets",
+  "bookGroup": "TAWRAT",
+  "location": "Cairo, Egypt & Mount Sinai, Egypt",
+  "references": "Exodus, Leviticus, Numbers, Deuteronomy (Torah); New Testament",
+  "familySummary": "Wife: Safura / Zipporah • Sons: Gershom and Eliezer (in Torah tradition)",
+  "wives": [
+    "Safura / Zipporah (daughter of the elder of Midian, traditionally identified with Shu'ayb)."
+  ],
+  "children": [
+    "Not named in the Quran; the Torah records two sons: Gershom and Eliezer."
+  ],
+  "characteristics": [
+    "Kalimullah (One who spoke with God), courageous, forceful, and one of the five Ulul Azm."
+  ],
+  "achievements": [
+    "Confronted Pharaoh, led the Israelites out of Egypt, parted the sea, and received the Tawrat."
+  ],
+  "keyDetails": [
+    "Raised in Pharaoh's household; guided a stubborn people through the Sinai wilderness."
+  ],
+  "alignmentNote": "Musa is the most frequently mentioned prophet in the Quran (named 136 times). Both the Quran and the Torah recount his infancy on the Nile, upbringing in Pharaoh's palace, burning bush revelation, plagues, Exodus (mass departure) across the sea, and revelation at Mount Sinai.",
+  "detailedStories": [
+    {
+      "source": "Quran (2:49–74, 7:103–162, 20:9–98, 28:3–43)",
+      "category": "QURAN",
+      "title": "Basket on the Nile, Nine Signs, Parting the Sea & the Tawrat",
+      "text": "Placed in a chest on the Nile by his mother to escape Pharaoh's slaughter (mass killing) of Israelite boys, Musa was adopted by Pharaoh's righteous wife Asiyah. After fleeing to Madyan and returning, God spoke to him directly at the sacred valley of Tuwa, granting him the staff that turned into a serpent (large snake) and his radiant (shining brightly) white hand. Following nine clear signs, Musa led Bani Isra'il through the parted sea while Pharaoh drowned, then received the Tablets of the Tawrat on Mount Sinai."
+    },
+    {
+      "source": "Sahih al-Bukhari & Sahih Muslim",
+      "category": "HADITH_TAFSIR",
+      "title": "Journey with Al-Khidr, Fast of 'Ashura & Advice on Five Daily Prayers",
+      "text": "Authentic Hadith recount Musa's journey to seek higher knowledge from Al-Khidr (Quran 18:60–82), his fasting on 'Ashura in gratitude for deliverance (rescue) from Pharaoh, and his crucial (very important) counsel to Prophet Muhammad during the Mi'raj to request a reduction of daily prayers from fifty to five."
+    },
+    {
+      "source": "Torah / Exodus, Leviticus, Numbers, Deuteronomy",
+      "category": "TORAH",
+      "title": "The Burning Bush, Ten Plagues, Ten Commandments & Forty Years in Sinai",
+      "text": "The Pentateuch (first five books of the Hebrew Bible) details Moses's calling at Mount Horeb, the ten plagues (widespread disasters/diseases) upon Egypt, the Passover, the crossing of the Red Sea, the revelation of the Ten Commandments and Mosaic Law at Sinai, the wilderness tabernacle (portable sanctuary), and his farewell address overlooking the Promised Land."
+    },
+    {
+      "source": "New Testament / Acts 7 & Hebrews 11",
+      "category": "NEW_TESTAMENT",
+      "title": "Educated in Egyptian Wisdom & Choosing Faith Over Palace Treasures",
+      "text": "The New Testament highlights Moses's upbringing in Egyptian learning and his deliberate (intentional) choice to share the hardship of his people rather than enjoy the fleeting (short-lived) pleasures of Pharaoh's court."
+    }
+  ]
+}

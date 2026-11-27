@@ -1,0 +1,54 @@
+{
+  "num": 11,
+  "dateEra": "c. 1700 – 1600 BCE",
+  "eraGroup": "PATRIARCHAL",
+  "name": "Yusuf",
+  "age": "~110 – 120 years",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Hebron, Palestine & Memphis / Cairo, Egypt",
+  "references": "Genesis (Joseph); Testaments of the Twelve Patriarchs",
+  "familySummary": "Wife: Asenath (in Genesis; traditions also mention Zulaikha/Ra'il) • Sons: Manasseh and Ephraim (in Genesis)",
+  "wives": [
+    "Not named in the Quran; Genesis names Asenath, and later Islamic lore mentions Zulaikha (Ra'il)."
+  ],
+  "children": [
+    "Not named in the Quran; Genesis records two sons born in Egypt: Manasseh and Ephraim."
+  ],
+  "characteristics": [
+    "Wise, chaste (pure and morally faithful), forgiving, and endowed (gifted) with dream-interpretation knowledge."
+  ],
+  "achievements": [
+    "Managed Egypt's grain reserves during a seven-year famine (severe food shortage) and forgave his brothers."
+  ],
+  "keyDetails": [
+    "Thrown into a well by his brothers, enslaved, imprisoned unjustly (unfairly), and later elevated (raised) to high state office."
+  ],
+  "alignmentNote": "Surah Yusuf in the Quran and Genesis 37–50 share remarkably close narrative structure—from the dream of eleven stars, the well, slavery in Egypt, false accusation, prison dream-interpretation, to state leadership and reconciliation (making peace)—while the Quran highlights Yusuf's prophetic preaching inside prison.",
+  "detailedStories": [
+    {
+      "source": "Quran (Surah Yusuf, 12:1–111)",
+      "category": "QURAN",
+      "title": "Ahsan al-Qasas (The Best of Stories): From the Well to the Throne",
+      "text": "Young Yusuf dreamt of eleven stars, the sun, and the moon prostrating (bowing down) to him. Out of jealousy, his brothers threw him into a deep well, where a caravan (traveling group with pack animals) rescued and sold him in Egypt. Resisting the advances of the chief minister's wife (Zulaykha), Yusuf chose prison over sin, preached monotheism to fellow inmates (prisoners), and accurately (correctly) interpreted the king's dream of seven fat and seven lean cows. Exonerated (cleared of blame), he managed Egypt's granaries (grain storehouses) and forgave his brothers with the words: 'No blame upon you today.'"
+    },
+    {
+      "source": "Sahih al-Bukhari & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "Half of All Beauty & Forgiveness at the Conquest of Mecca",
+      "text": "During the Night Journey, Prophet Muhammad saw Yusuf in the third heaven and noted he had been given half of all human beauty. At the peaceful Conquest (taking control) of Mecca in 630 CE, Prophet Muhammad echoed Yusuf's exact words of pardon (forgiveness) to the Quraysh."
+    },
+    {
+      "source": "Torah / Genesis (Chapters 37, 39–50)",
+      "category": "TORAH",
+      "title": "Coat of Many Colors, Potiphar's House & Vizier of Egypt",
+      "text": "Genesis recounts Jacob's gift of a special tunic (long robe) to Joseph, his sale to Ishmaelite merchants (traders), service in Potiphar's household, interpretation of the royal cupbearer's and baker's dreams, elevation as Vizier (high minister) of Egypt, marriage to Asenath, and final oath (solemn vow) regarding the return of his bones to Canaan."
+    },
+    {
+      "source": "Testaments of the Twelve Patriarchs (Testament of Joseph)",
+      "category": "EXTRA_BIBLICAL",
+      "title": "Reflections on Chastity, Patience & Brotherly Mercy",
+      "text": "An ancient text that expands extensively (at length) on Joseph's moral self-restraint in Egypt and his refusal to harbor (hold onto) resentment (anger/bitterness) against his brothers."
+    }
+  ]
+}

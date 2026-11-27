@@ -1,0 +1,54 @@
+{
+  "num": 7,
+  "dateEra": "c. 1900 BCE",
+  "eraGroup": "PATRIARCHAL",
+  "name": "Lut",
+  "age": "~175 years",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Sodom & Gomorrah (Dead Sea region), Jordan / Palestine",
+  "references": "Genesis (Lot); 2 Peter (New Testament)",
+  "familySummary": "Wife: Unnamed (perished in Sodom) • Children: Daughters (names not specified)",
+  "wives": [
+    "Unnamed wife in the Quran (referred to as a 'pillar of salt' in Genesis) who stayed behind and perished."
+  ],
+  "children": [
+    "Daughters who accompanied him out of the city (names not specified in the Quran or Genesis)."
+  ],
+  "characteristics": [
+    "Upright (honest and righteous), protective of guests, and uncompromising on moral boundaries."
+  ],
+  "achievements": [
+    "Condemned (strongly criticized) severe immorality (wrongful/unethical behavior), highway robbery, and hostility (unfriendliness/aggression) toward travelers in Sodom and Gomorrah."
+  ],
+  "keyDetails": [
+    "Rescued with his believing family before the cities were overturned; his wife looked back and perished (died)."
+  ],
+  "alignmentNote": "Both the Quran and Genesis record Lut/Lot's hospitality to angelic visitors, the townspeople's assault (attack) on his house, his rescue at dawn, and his wife's fate. Islamic scripture explicitly (clearly and directly) affirms Lut as a righteous prophet and messenger of God.",
+  "detailedStories": [
+    {
+      "source": "Quran (7:80–84, 11:77–83, 15:57–77, 29:28–35)",
+      "category": "QURAN",
+      "title": "Angelic Guests in Sodom & Overturning of the Cities",
+      "text": "Lut migrated with his uncle Ibrahim and was sent as a prophet to the people of Sodom, who practiced unprecedented (never done before) sexual immorality, ambushed (attacked from hiding) travelers, and committed evil openly. When angels arrived in the form of handsome young men, the townspeople besieged (surrounded to attack) Lut's home. The angels revealed their mission, led Lut and his believing daughters out before dawn, and turned the cities upside down under a rain of baked clay stones."
+    },
+    {
+      "source": "Tafsir Ibn Kathir & Qisas al-Anbiya",
+      "category": "HADITH_TAFSIR",
+      "title": "Distress Over Protecting Guests & the Dead Sea Basin",
+      "text": "Exegetical (explanatory/interpretive) works explain Lut's anguish (deep distress) when his guests arrived because his own wife betrayed their presence to the townsfolk, and connect the destroyed towns (Al-Mu'tafikat) with the sunken basin (bowl-shaped depression) of the Dead Sea."
+    },
+    {
+      "source": "Torah / Genesis (Chapters 13–14, 19)",
+      "category": "TORAH",
+      "title": "Settling the Jordan Valley, Rescue by Abraham & Destruction of Sodom",
+      "text": "Genesis describes Lot choosing the well-watered Jordan plain, being rescued by Abraham after a regional war, welcoming two angels at the gate of Sodom, fleeing to Zoar at daybreak, and his wife becoming a pillar of salt when she looked back."
+    },
+    {
+      "source": "New Testament / 2 Peter (2:6–8)",
+      "category": "NEW_TESTAMENT",
+      "title": "Righteous Lot Tormented by Lawlessness",
+      "text": "The New Testament refers to Lot as a righteous man who was deeply distressed day after day by the lawless deeds of the cities around him and was rescued by God."
+    }
+  ]
+}

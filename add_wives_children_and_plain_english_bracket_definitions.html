@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport configuration for mobile, tablet, and desktop responsiveness -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timeline &amp; Profiles of the Prophets of Islam</title>
+
+  <!-- Load Inter font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Load Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            emeraldbrand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            amberbrand: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth subtle scrollbars and clean base typography */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .timeline-line {
+      background: linear-gradient(to bottom, #059669, #d97706, #065f46);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .story-drawer {
+        display: block !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation & Header -->
+  <header class="bg-white dark:bg-slate-900 border-b border-stone-200 dark:border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 mb-2">
+            <span>Quranic Prophetic Tradition</span>
+            <span aria-hidden="true">•</span>
+            <span>25 Named Prophets</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Prophets of Islam — Chronology &amp; Profiles
+          </h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-3xl">
+            Explore the sequence (order in time) of the 25 prophets named in the Quran across eras (time periods), scriptures (holy writings), locations, textual (written) references, family ties, and structured life details.
+          </p>
+        </div>
+
+        <!-- Theme & Quick Stats Controls -->
+        <div class="flex items-center gap-2 sm:gap-3 self-start md:self-auto">
+          <div class="px-3 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">Showing:</span>
+            <span id="visible-count" class="font-bold text-emerald-700 dark:text-emerald-400 ml-1">25</span>
+            <span class="text-slate-500 dark:text-slate-400">/ 25</span>
+          </div>
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Toggle color theme"
+            class="p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-stone-200 dark:border-slate-700 transition-colors"
+          >
+            <!-- Sun / Moon icon toggled via JS -->
+            <span id="theme-icon" class="text-sm font-semibold">Theme</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Filter, Search, and View Switcher Bar -->
+    <section aria-label="Search and filter controls" class="no-print bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+        <!-- Search Input -->
+        <div class="lg:col-span-3">
+          <label for="search-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Search Prophet, Story, or Source
+          </label>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="e.g., Ibrahim, Sinai, Hadith, Genesis..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          />
+        </div>
+
+        <!-- Era Filter -->
+        <div class="lg:col-span-3">
+          <label for="era-filter" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Filter by Era
+          </label>
+          <select
+            id="era-filter"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          >
+            <option value="ALL">All Eras</option>
+            <option value="PREHISTORY">Pre-history</option>
+            <option value="ANCIENT_ARABIA">c. 2500 – 1900 BCE (Early Arabia)</option>
+            <option value="PATRIARCHAL">c. 2000 – 1200 BCE (Patriarchs &amp; Exodus)</option>
+            <option value="ISRAELITE_KINGS">c. 1500 – 1st Century BCE (Israelite &amp; Later)</option>
+            <option value="FINAL_ERA">1st Century BCE – 632 CE (Final Era)</option>
+          </select>
+        </div>
+
+        <!-- Book / Scripture Filter -->
+        <div class="lg:col-span-2">
+          <label for="book-filter" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Revealed Scripture
+          </label>
+          <select
+            id="book-filter"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          >
+            <option value="ALL">All Scripture Statuses</option>
+            <option value="HAS_SCRIPTURE">Scrolls or Revealed Books</option>
+            <option value="SUHUF">Scrolls (Suhuf)</option>
+            <option value="TAWRAT">Tawrat (Torah) &amp; Tablets</option>
+            <option value="ZABUR">Zabur (Psalms)</option>
+            <option value="INJIL">Injil (Gospel)</option>
+            <option value="QURAN">Quran</option>
+            <option value="NONE">None / Followed Prior Law</option>
+          </select>
+        </div>
+
+        <!-- Source Book Tradition Filter -->
+        <div class="lg:col-span-2">
+          <label for="source-filter" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Story Source Tradition
+          </label>
+          <select
+            id="source-filter"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          >
+            <option value="ALL">All Source Books</option>
+            <option value="QURAN">Quran</option>
+            <option value="HADITH_TAFSIR">Sahih Hadith / Tafsir / Sirah</option>
+            <option value="TORAH">Torah (Genesis–Deuteronomy)</option>
+            <option value="HEBREW_BIBLE">Hebrew Bible (Kings, Job, Jonah)</option>
+            <option value="NEW_TESTAMENT">New Testament (Gospels &amp; Epistles)</option>
+            <option value="EXTRA_BIBLICAL">Apocrypha &amp; Historical Chronicles</option>
+          </select>
+        </div>
+
+        <!-- View Mode -->
+        <div class="lg:col-span-2 flex items-center gap-2">
+          <div class="flex w-full rounded-xl bg-stone-100 dark:bg-slate-800 p-1 border border-stone-200 dark:border-slate-700" role="group" aria-label="View mode">
+            <button
+              id="view-cards-btn"
+              type="button"
+              class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold bg-emerald-700 text-white shadow-sm transition-colors"
+            >
+              Cards
+            </button>
+            <button
+              id="view-timeline-btn"
+              type="button"
+              class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60 transition-colors"
+            >
+              Timeline
+            </button>
+            <button
+              id="view-table-btn"
+              type="button"
+              class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60 transition-colors"
+            >
+              Table
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Source Book Color Legend & Global Expand/Collapse Controls -->
+      <div class="mt-4 pt-3.5 border-t border-stone-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Source Attribution Legend -->
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">Source Legend:</span>
+          <span class="px-2 py-0.5 rounded-md font-semibold bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">[Quran]</span>
+          <span class="px-2 py-0.5 rounded-md font-semibold bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-300 border border-teal-200 dark:border-teal-800">[Sahih Hadith / Tafsir / Sirah]</span>
+          <span class="px-2 py-0.5 rounded-md font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-800">[Torah / Hebrew Bible]</span>
+          <span class="px-2 py-0.5 rounded-md font-semibold bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-300 border border-sky-200 dark:border-sky-800">[New Testament / Gospels]</span>
+          <span class="px-2 py-0.5 rounded-md font-semibold bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800">[Apocrypha / Historical Texts]</span>
+        </div>
+
+        <!-- Reset Control -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            Click any prophet to open full profile &amp; sources
+          </span>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="px-2.5 py-1.5 text-amber-700 dark:text-amber-400 hover:underline text-xs font-semibold"
+          >
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+          <div class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
+            <span id="filter-summary">Showing all 25 prophets named in the Quran.</span>
+          </div>
+        </section>
+
+    <!-- Empty State Message Box (Replaces alert) -->
+    <div
+      id="empty-state-box"
+      class="hidden bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl p-6 text-center"
+    >
+      <p class="text-base font-semibold text-amber-900 dark:text-amber-200">No matching prophets found</p>
+      <p class="text-sm text-amber-800 dark:text-amber-300 mt-1">
+        Try clearing your search term or adjusting the Era and Book filters.
+      </p>
+      <button
+        id="empty-reset-btn"
+        type="button"
+        class="mt-4 px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold transition-colors"
+      >
+        Show All 25 Prophets
+      </button>
+    </div>
+
+    <!-- VIEW 1: Detailed Cards Grid -->
+    <section id="cards-view" aria-label="Detailed Prophet Cards" class="grid grid-cols-1 md:grid-cols-2 gap-5"></section>
+
+    <!-- VIEW 2: Chronological Timeline View -->
+    <section id="timeline-view" aria-label="Chronological Timeline" class="hidden relative pl-6 sm:pl-10 space-y-6">
+      <div class="timeline-line absolute left-2 sm:left-3.5 top-2 bottom-2 w-1 rounded-full" aria-hidden="true"></div>
+      <div id="timeline-items-container" class="space-y-6"></div>
+    </section>
+
+    <!-- VIEW 3: Full Reference Table View -->
+    <section id="table-view" aria-label="Reference Table" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-emerald-900 text-white">
+              <th class="py-3 px-3 font-semibold text-center w-12">#</th>
+              <th class="py-3 px-3 font-semibold min-w-[125px]">Date / Era</th>
+              <th class="py-3 px-3 font-semibold min-w-[110px]">Prophet</th>
+              <th class="py-3 px-3 font-semibold min-w-[120px]">Traditional Age</th>
+              <th class="py-3 px-3 font-semibold min-w-[130px]">Book / Scripture</th>
+              <th class="py-3 px-3 font-semibold min-w-[155px]">City, Country</th>
+              <th class="py-3 px-3 font-semibold min-w-[165px]">Wives &amp; Children</th>
+              <th class="py-3 px-3 font-semibold min-w-[160px]">Source References</th>
+              <th class="py-3 px-3 font-semibold min-w-[290px]">Summary Details</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-stone-200 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Scholarly Notes Section: Uzair & Debated Figures -->
+    <section aria-label="Scholarly Notes on Uzair and Debated Figures" class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="border-b border-stone-200 dark:border-slate-800 pb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          Additional Quranic &amp; Scholarly Notes
+        </span>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-1">
+          Uzair &amp; Debated Righteous Figures in the Quran
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="p-4 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2.5">
+          <h3 class="font-bold text-base text-emerald-900 dark:text-emerald-300">
+            Uzair (Ezra) — c. 5th Century BCE
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <li>
+              <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 mr-1">[Quran 9:30]</span>
+              Referenced in Surah At-Tawbah regarding communities that elevated (lifted up) him beyond human status.
+            </li>
+            <li>
+              <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-300 mr-1">[Tafsir Ibn Kathir / Al-Tabari]</span>
+              Many classical (traditional, older) scholars identify him as the righteous man in Quran 2:259 whom God caused to die for a hundred years and then revived alongside his food and donkey, and who subsequently (afterward) dictated the Torah from memory after the Babylonian destruction of Jerusalem.
+            </li>
+            <li>
+              <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 mr-1">[Book of Ezra / Nehemiah]</span>
+              Portrayed as a priest and scribe (copyist of sacred writings) who led exiles (people forced away from their homeland) back from Babylon to Jerusalem and restored public reading of the Mosaic Law.
+            </li>
+          </ul>
+        </article>
+
+        <article class="p-4 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2.5">
+          <h3 class="font-bold text-base text-amber-800 dark:text-amber-300">
+            Luqman, Al-Khidr &amp; Dhul-Qarnayn
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <li>
+              <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 mr-1">[Quran 31:12–19 &amp; Tafsir]</span>
+              <strong>Luqman:</strong> Endowed (gifted) with wisdom (<em>hikmah</em>) and celebrated for his ethical (moral) counsel (advice) to his son; the majority of scholars consider him a righteous sage (wise teacher) rather than a prophet.
+            </li>
+            <li>
+              <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 mr-1">[Quran 18:60–82 &amp; Sahih al-Bukhari]</span>
+              <strong>Al-Khidr:</strong> Met Musa at the junction (meeting point) of the two seas and demonstrated God's hidden wisdom through three mysterious acts; scholars debate whether he was a prophet or a saint (<em>wali</em>, close friend of God).
+            </li>
+            <li>
+              <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 mr-1">[Quran 18:83–98 &amp; Tafsir]</span>
+              <strong>Dhul-Qarnayn:</strong> Just sovereign (ruler) who journeyed east and west and constructed an iron-and-copper barrier (wall blocking passage) to protect a people from Ya'juj and Ma'juj (Gog and Magog); widely viewed as a righteous king rather than a prophet.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-stone-200 dark:border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p>Chronological &amp; cross-scriptural reference of the 25 Prophets named in the Quran.</p>
+      <p>Interactive Reference Application</p>
+    </div>
+  </footer>
+
+  <!-- Accessible Prophet Detail Modal -->
+  <div
+    id="prophet-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-prophet-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-xs overflow-y-auto"
+  >
+    <div
+      id="prophet-modal-panel"
+      class="relative w-full max-w-4xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden"
+    >
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-6 py-4 border-b border-stone-200 dark:border-slate-800 bg-stone-50 dark:bg-slate-900/90 flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <span
+            id="modal-prophet-num"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-900 text-white font-extrabold text-base shrink-0"
+          >
+            1
+          </span>
+          <div>
+            <p id="modal-prophet-era" class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400"></p>
+            <h2 id="modal-prophet-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight"></h2>
+          </div>
+        </div>
+
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Close prophet details modal"
+          class="px-3 py-2 rounded-xl bg-stone-200/80 hover:bg-stone-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors shrink-0"
+        >
+          Close ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modal-prophet-body" class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm"></div>
+
+      <!-- Modal Footer with Previous / Next Prophet Navigation -->
+      <div class="px-5 sm:px-6 py-3.5 border-t border-stone-200 dark:border-slate-800 bg-stone-50 dark:bg-slate-900/90 flex items-center justify-between gap-3">
+        <button
+          id="modal-prev-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-stone-300 dark:border-slate-700 text-xs font-semibold transition-colors disabled:opacity-40 disabled:pointer-events-none"
+        >
+          ← Previous Prophet
+        </button>
+
+        <span id="modal-position-indicator" class="text-xs font-semibold text-slate-500 dark:text-slate-400 text-center"></span>
+
+        <button
+          id="modal-next-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors disabled:opacity-40 disabled:pointer-events-none"
+        >
+          Next Prophet →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Data & Interactive Logic -->
+  <script>
+    /**
+     * Source tradition category styles and metadata for badge color-coding.
+     */
+    const SOURCE_STYLES = {
+      QURAN: {
+        badgeClass: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
+      },
+      HADITH_TAFSIR: {
+        badgeClass: "bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-300 border-teal-200 dark:border-teal-800"
+      },
+      TORAH: {
+        badgeClass: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800"
+      },
+      HEBREW_BIBLE: {
+        badgeClass: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800"
+      },
+      NEW_TESTAMENT: {
+        badgeClass: "bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-300 border-sky-200 dark:border-sky-800"
+      },
+      EXTRA_BIBLICAL: {
+        badgeClass: "bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-300 border-purple-200 dark:border-purple-800"
+      }
+    };
+
+    /**
+     * Complete dataset of the 25 Prophets named in the Quran.
+     * Includes summary fields AND rich multi-source narratives (detailedStories)
+     * with explicit source-book tags and cross-scriptural alignment/difference notes.
+     */
+    const PROPHETS_DATA = [
+      {
+        num: 1,
+        dateEra: "Pre-history",
+        eraGroup: "PREHISTORY",
+        name: "Adam",
+        age: "~930 – 1,000 years",
+        book: "Scrolls (Suhuf)",
+        bookGroup: "SUHUF",
+        location: "Mecca / Arafat, Saudi Arabia (traditional)",
+        references: "Genesis (Torah/Bible); Book of Jubilees; Life of Adam and Eve",
+        familySummary: "Wife: Hawwa (Eve) • Children: Qabil (Cain), Habil (Abel), Shith (Seth), and others",
+        wives: [
+          "Hawwa (Eve) — created as Adam's companion and spouse."
+        ],
+        children: [
+          "Qabil (Cain), Habil (Abel), and Shith (Seth), along with other sons and daughters (names of daughters not specified in the Quran)."
+        ],
+        characteristics: [
+          "First human and prophet; created from clay; endowed (gifted) with intellect (reasoning mind) and free will (choice)."
+        ],
+        achievements: [
+          "Taught the names of all things by God; accepted repentance (turning back to God in regret) and established human worship on Earth."
+        ],
+        keyDetails: [
+          "Lived in Paradise before eating from the forbidden tree; angels prostrated (bowed down to the ground) in honor rather than worship upon his creation."
+        ],
+        alignmentNote: "Both the Quran and Genesis affirm (confirm) Adam's creation from earth, life in the Garden, and fall via the forbidden tree. Unlike Genesis, the Quran emphasizes that Adam and Hawwa (Eve) repented sincerely (honestly) and were fully forgiven without hereditary (passed down by birth) 'original sin.'",
+        detailedStories: [
+          {
+            source: "Quran (2:30–37, 7:11–25, 20:115–123)",
+            category: "QURAN",
+            title: "Creation, Knowledge of Names & Prostration of the Angels",
+            text: "God announced to the angels the appointment of a vicegerent (khalifah, earthly steward or ruler) on Earth, fashioned Adam from clay, breathed His spirit into him, and taught him the names of all things—demonstrating human capacity (ability) for knowledge. All angels prostrated (bowed down to the ground) in honor except Iblis (Satan), who refused out of pride."
+          },
+          {
+            source: "Sahih al-Bukhari & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "Stature, Covenant of Posterity & Descent to Earth",
+            text: "Prophetic (relating to a prophet) traditions describe Adam being created at sixty cubits (an ancient length unit) in height, receiving God's greeting of peace (As-Salamu Alaykum), and witnessing the souls of all his descendants (future family members) drawn forth to testify (bear witness) to God's Lordship (Al-Mithaq, solemn covenant or agreement). After descending (moving down) to Earth, he met Hawwa at Arafat and taught his children agriculture (farming), metalcraft, and worship."
+          },
+          {
+            source: "Torah / Genesis (Chapters 1–5)",
+            category: "TORAH",
+            title: "Eden, Naming the Creatures & Early Generations",
+            text: "Genesis records God forming Adam from the dust of the ground, placing him in the Garden of Eden to tend (care for) it, bringing animals for him to name, creating Eve from his rib, and chronicling (recording in order) their sons Cain (Qabil), Abel (Habil), and Seth (Shith), with Adam living 930 years."
+          },
+          {
+            source: "Book of Jubilees & Life of Adam and Eve",
+            category: "EXTRA_BIBLICAL",
+            title: "Early Rituals, Burial & Penitence Traditions",
+            text: "Second Temple Jewish apocryphal (non-canonical ancient religious) writings expand on Adam and Eve's grief (deep sorrow) outside Eden, their offering of incense (fragrant smoke) and thanksgiving, and the burial of Adam by angels after his passing."
+          }
+        ]
+      },
+      {
+        num: 2,
+        dateEra: "Pre-history",
+        eraGroup: "PREHISTORY",
+        name: "Idris",
+        age: "~365 years (before being raised)",
+        book: "Scrolls (Suhuf)",
+        bookGroup: "SUHUF",
+        location: "Babylon, Iraq / Memphis, Egypt",
+        references: "Genesis (Enoch); 1 Enoch; Book of Jubilees",
+        familySummary: "Wives: Not specified in sources • Children: Methuselah (in Genesis Enoch tradition); others unspecified",
+        wives: [
+          "Not specified in Quranic or classical Islamic sources."
+        ],
+        children: [
+          "Not specified in Quranic sources; associated with Methuselah in the Enochic/Genesis tradition."
+        ],
+        characteristics: [
+          "Deeply truthful, patient, and devoted (loyal and dedicated) to worship."
+        ],
+        achievements: [
+          "Among the earliest to write with a pen, study astronomy (the science of stars and planets) and mathematics, and teach moral law."
+        ],
+        keyDetails: [
+          "Elevated (lifted up) by God to a high station; closely associated with Enoch in Judeo-Christian traditions."
+        ],
+        alignmentNote: "Both Islamic tradition and Genesis emphasize (highlight as important) Idris/Enoch's extraordinary righteousness (moral goodness) and unique elevation by God rather than an ordinary earthly departure.",
+        detailedStories: [
+          {
+            source: "Quran (19:56–57, 21:85)",
+            category: "QURAN",
+            title: "A Man of Truth & Elevation to a High Station",
+            text: "The Quran praises Idris as a Siddiq (man of profound truth) and a prophet whom God raised to a lofty (very high) station (makanan 'aliyyan), grouping him among the steadfast (firm and loyal) and patient servants."
+          },
+          {
+            source: "Sahih Muslim & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "Encounter in the Fourth Heaven & Pioneer of Arts",
+            text: "During the Night Journey (Al-Isra' wal-Mi'raj), Prophet Muhammad met Idris in the fourth heaven, where Idris welcomed him warmly. Classical commentators (scholars who explain texts) note Idris was the first human to write with a reed pen, sew garments instead of wearing raw skins, and study the movements of celestial (of the sky or outer space) bodies."
+          },
+          {
+            source: "Torah / Genesis (5:18–24)",
+            category: "TORAH",
+            title: "Enoch Walked with God",
+            text: "Genesis places Enoch in the seventh generation from Adam as the father of Methuselah, stating that he walked faithfully with God for 365 years and then was no more, because God took him."
+          },
+          {
+            source: "1 Enoch & Book of Jubilees",
+            category: "EXTRA_BIBLICAL",
+            title: "Heavenly Visions, Calendars & Cosmic Wisdom",
+            text: "Ancient Enochic literature (writings) portrays him as a righteous scribe (writer/recorder) who received revelations (messages revealed by God) on the solar (sun-based) calendar, astronomy, ethics (moral rules), and divine (from God) judgment against corruption (dishonesty and moral decay) prior (before) to the Flood."
+          }
+        ]
+      },
+      {
+        num: 3,
+        dateEra: "Pre-history",
+        eraGroup: "PREHISTORY",
+        name: "Nuh",
+        age: "~950+ years (preached for 950 years)",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Kufa / Mesopotamia, Iraq",
+        references: "Genesis (Noah); Epic of Gilgamesh (flood parallel); 1 Enoch",
+        familySummary: "Wife: Unnamed (disbelieving) • Sons: Ham, Sam, Yafith, and the son who refused the Ark",
+        wives: [
+          "Unnamed wife in the Quran who rejected faith and perished in the flood."
+        ],
+        children: [
+          "Sons: Sam (Shem), Ham, and Yafith (Japheth) who survived, plus a fourth son who refused to board the Ark and drowned."
+        ],
+        characteristics: [
+          "Persevering (continuing despite difficulty), grateful servant, and one of the five Ulul Azm (Prophets of Strong Will)."
+        ],
+        achievements: [
+          "Preached monotheism (belief in one God) for 950 years; constructed the Ark and preserved believers and pairs of creatures."
+        ],
+        keyDetails: [
+          "His son refused to board and perished (died) in the flood; the Ark came to rest on Mount Judi."
+        ],
+        alignmentNote: "Both the Quran and Genesis depict (show or describe) Nuh/Noah building an ark by divine (from God) command to survive a cataclysmic (disastrous and widespread) flood. The Quran uniquely highlights his 950-year preaching mission, his dialogue (conversation) with his disbelieving son, and the Ark resting on Mount Judi.",
+        detailedStories: [
+          {
+            source: "Quran (11:25–48, 71:1–28)",
+            category: "QURAN",
+            title: "950 Years of Da'wah, Construction of the Ark & the Flood",
+            text: "Nuh called his people night and day, privately and publicly, for 950 years against worshipping ancient idols (statues worshipped as gods: Wadd, Suwa', Yaghuth, Ya'uq, Nasr). Mocked by the elite (wealthy/powerful leaders) as he built the Ark inland, he boarded the believers and pairs of every species (type of living thing) when water gushed from the earth and sky. His estranged (separated or distant) son refused to board, believing a mountain would save him, and drowned."
+          },
+          {
+            source: "Sahih al-Bukhari & Tafsir al-Tabari",
+            category: "HADITH_TAFSIR",
+            title: "First Messenger to Idolaters & Second Father of Humanity",
+            text: "Hadith on the Day of Resurrection identify Nuh as the first messenger sent specifically to confront idol worship on Earth. Tafsir (Quranic explanation) traditions record that the Ark landed on Mount Judi (near modern-day Cizre/Mesopotamia) on the 10th of Muharram ('Ashura), after which humanity spread through his three surviving sons: Sam, Ham, and Yafith."
+          },
+          {
+            source: "Torah / Genesis (Chapters 6–9)",
+            category: "TORAH",
+            title: "The Gopher-Wood Ark, Raven and Dove & Rainbow Covenant",
+            text: "Genesis describes Noah building a three-decked ark coated with pitch (sticky tar/resin), enduring forty days and nights of rain, sending out a raven and a dove to test for dry land, resting on the mountains of Ararat, and receiving the rainbow as a sign of God's covenant (solemn promise)."
+          },
+          {
+            source: "Epic of Gilgamesh (Tablet XI)",
+            category: "EXTRA_BIBLICAL",
+            title: "Ancient Mesopotamian Flood Parallel",
+            text: "One of the world's oldest literary works recounts a great deluge (massive flood) survived by Utnapishtim in a reed-and-timber vessel stocked with animals, attesting (proving/confirming) to the deep historical memory of a catastrophic (disastrous) Mesopotamian flood."
+          }
+        ]
+      },
+      {
+        num: 4,
+        dateEra: "c. 2500 – 2000 BCE",
+        eraGroup: "ANCIENT_ARABIA",
+        name: "Hud",
+        age: "~150 – 464 years",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Al-Ahqaf (Hadramaut), Yemen / Oman",
+        references: "Pre-Islamic Arabian oral tradition; sometimes compared to Eber in Genesis",
+        familySummary: "Wives & Children: Not specified in sources",
+        wives: [
+          "Not specified in Quranic or classical sources."
+        ],
+        children: [
+          "Not specified in Quranic or classical sources."
+        ],
+        characteristics: [
+          "Sincere, courageous (brave), and steadfast (firm and loyal) against an arrogant (proud and overbearing) people."
+        ],
+        achievements: [
+          "Warned the mighty tribe of ‘Ad against idolatry (worship of idols) and oppression (cruel or unjust rule)."
+        ],
+        keyDetails: [
+          "The ‘Ad were renowned (famous) for towering structures and physical strength before a fierce wind destroyed them."
+        ],
+        alignmentNote: "Hud belongs distinctively to the Arabian prophetic (relating to a prophet) heritage preserved in the Quran and Arabian history, with no direct parallel narrative (story) in the Hebrew Bible.",
+        detailedStories: [
+          {
+            source: "Quran (7:65–72, 11:50–60, 26:123–140, 46:21–26)",
+            category: "QURAN",
+            title: "Warning the Giants of ‘Ad & the Seven-Night Windstorm",
+            text: "Sent to his kinsmen (relatives/clan) of ‘Ad in Al-Ahqaf (the wind-curved sandhills), Hud urged them to abandon idolatry, cease building vain (pointless/boastful) monuments on every high place, and end their tyranny (cruel dictatorship). When they boasted, 'Who is stronger than us in might?' God sent a dense cloud they mistook for rain, unleashing a howling, barren (lifeless/unproductive) wind for seven nights and eight days that toppled them like hollow palm trunks."
+          },
+          {
+            source: "Tafsir Ibn Kathir & Qisas al-Anbiya",
+            category: "HADITH_TAFSIR",
+            title: "Iram of the Pillars & Survival of the Believers",
+            text: "Classical historians identify ‘Ad with the legendary civilization of Iram of the Pillars, known for lush gardens, springs, and colossal (huge) architecture. Hud and the small band of believers withdrew to a sheltered enclosure untouched by the gale (strong wind), later settling in Hadramaut."
+          },
+          {
+            source: "Pre-Islamic Arabian Oral Tradition & Genealogies",
+            category: "EXTRA_BIBLICAL",
+            title: "Memory of Al-Arab al-Ba'idah (Extinct Ancient Arabs)",
+            text: "Early Arabian poetry and genealogical (family-tree) chronicles (historical records) preserve the memory of ‘Ad as the prototypical (first/model) ancient Arab empire whose hubris (excessive pride) brought ruin, with traditional shrines in Hadramaut (Qabr Hud) commemorating (honoring the memory of) his legacy."
+          }
+        ]
+      },
+      {
+        num: 5,
+        dateEra: "c. 2200 – 1900 BCE",
+        eraGroup: "ANCIENT_ARABIA",
+        name: "Salih",
+        age: "~58 – 280 years",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Al-Ula (Madain Salih), Saudi Arabia",
+        references: "Pre-Islamic Arabian tradition; Nabataean/Thamudic inscriptions",
+        familySummary: "Wives & Children: Not specified in sources",
+        wives: [
+          "Not specified in Quranic or classical sources."
+        ],
+        children: [
+          "Not specified in Quranic or classical sources."
+        ],
+        characteristics: [
+          "Trustworthy, patient, and clear in conveying (communicating) divine warnings."
+        ],
+        achievements: [
+          "Presented a miraculous she-camel from rock as a test for the Thamud."
+        ],
+        keyDetails: [
+          "Thamud carved homes into cliffs; after they hamstrung (disabled by cutting a leg tendon) the she-camel, a devastating blast destroyed them."
+        ],
+        alignmentNote: "Salih and the people of Thamud are rooted in northwestern Arabian history and archaeological (relating to the study of ancient human remains/artifacts) sites (Al-Hijr / Madain Salih), rather than Biblical scripture.",
+        detailedStories: [
+          {
+            source: "Quran (7:73–79, 11:61–68, 26:141–159, 91:11–15)",
+            category: "QURAN",
+            title: "The Miraculous She-Camel & the Three-Day Warning",
+            text: "Thamud, successors (those who follow in office or line) to ‘Ad who carved grand dwellings into sandstone mountains, demanded a tangible (touchable/clear) miracle from Salih. God brought forth a unique she-camel that shared the town's water supply on alternate days. Led by Qudar ibn Salif, the chiefs hamstrung (disabled by cutting a leg tendon) and killed her. Salih warned them they had three days left before an overwhelming seismic (earthquake-like) blast (As-Sayhah) struck them."
+          },
+          {
+            source: "Sahih al-Bukhari & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "Passing Through Al-Hijr on the Expedition to Tabuk",
+            text: "When Prophet Muhammad passed through the ruins of Al-Hijr (Madain Salih) in 630 CE, he instructed his companions not to enter the dwellings of those who wronged themselves except in awe and weeping, lest a similar affliction (suffering or trouble) befall them."
+          },
+          {
+            source: "Assyrian Annals & Thamudic Inscriptions",
+            category: "EXTRA_BIBLICAL",
+            title: "Historical Attestation of the Thamud Tribe",
+            text: "Ancient inscriptions (carved or written words)—including records of Assyrian King Sargon II (8th century BCE) and rock graffiti across northwestern Arabia—confirm the historical existence of the Thamud confederation (alliance/group) in the Hijaz."
+          }
+        ]
+      },
+      {
+        num: 6,
+        dateEra: "c. 2000 – 1800 BCE",
+        eraGroup: "PATRIARCHAL",
+        name: "Ibrahim",
+        age: "~175 – 200 years",
+        book: "Scrolls of Ibrahim (Suhuf)",
+        bookGroup: "SUHUF",
+        location: "Ur, Iraq; Hebron, Palestine; Mecca, Saudi Arabia",
+        references: "Genesis (Abraham); Book of Jubilees; Apocalypse of Abraham",
+        familySummary: "Wives: Sarah and Hajar (Hagar) • Sons: Ismail (Ishmael) and Ishaq (Isaac)",
+        wives: [
+          "Sarah (mother of Ishaq) and Hajar / Hagar (mother of Ismail)."
+        ],
+        children: [
+          "Ismail (Ishmael) and Ishaq (Isaac); later descendants in Genesis also include sons with Keturah (such as Midian)."
+        ],
+        characteristics: [
+          "Khalilullah (Friend of God), deeply monotheistic (believing in one God), gentle yet resolute (firm and determined), and one of the five Ulul Azm."
+        ],
+        achievements: [
+          "Dismantled (took apart/destroyed) idols, survived Nimrod's fire, and rebuilt the Kaaba in Mecca with Ismail."
+        ],
+        keyDetails: [
+          "Migrated (moved from one region to another) from Ur to Canaan and Arabia; father of both the Ishmaelite and Israelite prophetic lines (family branches)."
+        ],
+        alignmentNote: "Both the Quran and Genesis honor Ibrahim/Abraham as the patriarch (male head of a family or lineage) of monotheism who migrated from Mesopotamia to Canaan. Islamic sources add his confrontation (face-to-face challenge) with King Nimrod's fire, his journey to Mecca, and his rebuilding of the Kaaba with Ismail.",
+        detailedStories: [
+          {
+            source: "Quran (2:124–129, 6:74–83, 21:51–71, 37:83–113)",
+            category: "QURAN",
+            title: "Debate with Nimrod, Survival in the Fire & Rebuilding the Kaaba",
+            text: "Ibrahim reasoned against star, moon, and sun worship, smashed his people's idols leaving the axe on the largest idol to expose their helplessness, and debated a tyrannical (cruel and oppressive) king (Nimrod). Cast into a blazing furnace, God commanded the fire: 'O fire, be coolness and peace upon Ibrahim.' Later, he raised the foundations of the Kaaba in Mecca with Ismail and prayed for a messenger from among their descendants."
+          },
+          {
+            source: "Sahih al-Bukhari & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "The Station of Ibrahim (Maqam Ibrahim) & Hospitality",
+            text: "Authentic traditions recount Ibrahim's unsurpassed hospitality (generous welcoming of guests, earning him the title Abu al-Difan, Father of Guests), the footprint stone (Maqam Ibrahim) on which he stood while building the Kaaba's upper walls, and his leadership of the prophets in Jerusalem during the Night Journey."
+          },
+          {
+            source: "Torah / Genesis (Chapters 11–25)",
+            category: "TORAH",
+            title: "Call from Ur, Covenant in Canaan & Burial in Machpelah",
+            text: "Genesis records Abram's departure from Ur and Haran to Canaan, his rescue of Lot, God's covenant (solemn agreement) promises, the circumcision covenant, hosting three angelic visitors, interceding (pleading on behalf of others) for Sodom, and his burial beside Sarah in the Cave of Machpelah in Hebron."
+          },
+          {
+            source: "Book of Jubilees & Apocalypse of Abraham",
+            category: "EXTRA_BIBLICAL",
+            title: "Early Rejection of Idolatry in Terah's Workshop",
+            text: "Ancient Jewish texts narrate how young Abraham rejected the idols crafted in his father Terah's workshop and burned the idol temple before departing Chaldea—closely paralleling Quranic and Tafsir accounts."
+          }
+        ]
+      },
+      {
+        num: 7,
+        dateEra: "c. 1900 BCE",
+        eraGroup: "PATRIARCHAL",
+        name: "Lut",
+        age: "~175 years",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Sodom & Gomorrah (Dead Sea region), Jordan / Palestine",
+        references: "Genesis (Lot); 2 Peter (New Testament)",
+        familySummary: "Wife: Unnamed (perished in Sodom) • Children: Daughters (names not specified)",
+        wives: [
+          "Unnamed wife in the Quran (referred to as a 'pillar of salt' in Genesis) who stayed behind and perished."
+        ],
+        children: [
+          "Daughters who accompanied him out of the city (names not specified in the Quran or Genesis)."
+        ],
+        characteristics: [
+          "Upright (honest and righteous), protective of guests, and uncompromising on moral boundaries."
+        ],
+        achievements: [
+          "Condemned (strongly criticized) severe immorality (wrongful/unethical behavior), highway robbery, and hostility (unfriendliness/aggression) toward travelers in Sodom and Gomorrah."
+        ],
+        keyDetails: [
+          "Rescued with his believing family before the cities were overturned; his wife looked back and perished (died)."
+        ],
+        alignmentNote: "Both the Quran and Genesis record Lut/Lot's hospitality to angelic visitors, the townspeople's assault (attack) on his house, his rescue at dawn, and his wife's fate. Islamic scripture explicitly (clearly and directly) affirms Lut as a righteous prophet and messenger of God.",
+        detailedStories: [
+          {
+            source: "Quran (7:80–84, 11:77–83, 15:57–77, 29:28–35)",
+            category: "QURAN",
+            title: "Angelic Guests in Sodom & Overturning of the Cities",
+            text: "Lut migrated with his uncle Ibrahim and was sent as a prophet to the people of Sodom, who practiced unprecedented (never done before) sexual immorality, ambushed (attacked from hiding) travelers, and committed evil openly. When angels arrived in the form of handsome young men, the townspeople besieged (surrounded to attack) Lut's home. The angels revealed their mission, led Lut and his believing daughters out before dawn, and turned the cities upside down under a rain of baked clay stones."
+          },
+          {
+            source: "Tafsir Ibn Kathir & Qisas al-Anbiya",
+            category: "HADITH_TAFSIR",
+            title: "Distress Over Protecting Guests & the Dead Sea Basin",
+            text: "Exegetical (explanatory/interpretive) works explain Lut's anguish (deep distress) when his guests arrived because his own wife betrayed their presence to the townsfolk, and connect the destroyed towns (Al-Mu'tafikat) with the sunken basin (bowl-shaped depression) of the Dead Sea."
+          },
+          {
+            source: "Torah / Genesis (Chapters 13–14, 19)",
+            category: "TORAH",
+            title: "Settling the Jordan Valley, Rescue by Abraham & Destruction of Sodom",
+            text: "Genesis describes Lot choosing the well-watered Jordan plain, being rescued by Abraham after a regional war, welcoming two angels at the gate of Sodom, fleeing to Zoar at daybreak, and his wife becoming a pillar of salt when she looked back."
+          },
+          {
+            source: "New Testament / 2 Peter (2:6–8)",
+            category: "NEW_TESTAMENT",
+            title: "Righteous Lot Tormented by Lawlessness",
+            text: "The New Testament refers to Lot as a righteous man who was deeply distressed day after day by the lawless deeds of the cities around him and was rescued by God."
+          }
+        ]
+      },
+      {
+        num: 8,
+        dateEra: "c. 1900 – 1750 BCE",
+        eraGroup: "PATRIARCHAL",
+        name: "Ismail",
+        age: "~137 years",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Mecca, Saudi Arabia",
+        references: "Genesis (Ishmael); Book of Jubilees",
+        familySummary: "Wives: Not named in Quran; Nebayoth's mother / early Meccan wives in tradition • Sons: Twelve sons in Genesis (including Nebayoth / Nabit)",
+        wives: [
+          "Not named in the Quran; in Hadith and Genesis traditions he married in Mecca (including a daughter of Jurhum / Nebayoth's mother)."
+        ],
+        children: [
+          "Genesis lists twelve sons (including Nebayoth, Kedar, Adbeel, Mibsam, Mishma, Dumah, Massa, Hadad, Tema, Jetur, Naphish, Kedemah) and a daughter Mahalath; Quranic/Hadith texts highlight his role as ancestor of the Northern Arabs."
+        ],
+        characteristics: [
+          "Forbearing (patient and self-controlled), dutiful to parents, and faithful to his promises."
+        ],
+        achievements: [
+          "Co-built the Kaaba with Ibrahim and established the foundational (basic/starting) rites (religious ceremonies) of Hajj in Mecca."
+        ],
+        keyDetails: [
+          "As an infant (baby) in the desert with Hajar, the Zamzam well emerged; willingly submitted to the test of sacrifice."
+        ],
+        alignmentNote: "Both traditions affirm Ismail/Ishmael as Ibrahim's firstborn son by Hajar who was blessed in the wilderness and fathered twelve tribal princes. In Islamic tradition, Ismail is the willing son in the test of sacrifice (Eid al-Adha) and co-builder of the Kaaba.",
+        detailedStories: [
+          {
+            source: "Quran (2:125–129, 14:37, 19:54–55, 37:100–107)",
+            category: "QURAN",
+            title: "The Trial of Sacrifice, Truthful to Promises & Raising the Kaaba",
+            text: "In response to Ibrahim's prayer for a righteous son, God gave him tidings (good news) of a forbearing (patient and self-controlled) boy (ghulam halim). When Ibrahim saw in a vision that he was sacrificing him, Ismail replied: 'O my father, do as you are commanded; you will find me, if God wills, of the steadfast (firm and loyal).' God ransomed (freed/saved by payment or substitute) him with a great sacrifice. The Quran also praises Ismail as true to his promise (sadiq al-wa'd) and dedicated to prayer and charity."
+          },
+          {
+            source: "Sahih al-Bukhari (Hadith of Ibn Abbas)",
+            category: "HADITH_TAFSIR",
+            title: "Hajar's Sa'i Between Safa and Marwah & the Spring of Zamzam",
+            text: "Prophet Muhammad narrated (told in story form) in detail how Ibrahim left Hajar and infant Ismail near the site of the Kaaba with a bag of dates and waterskin. When the water ran out, Hajar ran seven times between the hills of Safa and Marwah seeking help, until Angel Jibril struck the earth and the Zamzam spring gushed forth. The Jurhum tribe later settled there, and Ismail learned pure Arabic from them."
+          },
+          {
+            source: "Torah / Genesis (Chapters 16, 17, 21, 25)",
+            category: "TORAH",
+            title: "Birth to Hagar, Well in the Wilderness & Twelve Princes",
+            text: "Genesis records Hagar's flight and angelic comfort at Beer-lahai-roi, God hearing the boy's cry in the wilderness of Beersheba and opening Hagar's eyes to a well of water, Ishmael becoming a skilled archer in Paran, fathering twelve tribal rulers, and joining Isaac to bury Abraham."
+          }
+        ]
+      },
+      {
+        num: 9,
+        dateEra: "c. 1900 – 1720 BCE",
+        eraGroup: "PATRIARCHAL",
+        name: "Ishaq",
+        age: "~180 years",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Hebron (Al-Khalil), Palestine",
+        references: "Genesis (Isaac); Book of Jubilees",
+        familySummary: "Wife: Rebecca (Rafqa) • Sons: Yaqub (Jacob) and Al-'Is (Esau)",
+        wives: [
+          "Rebecca (Rafqa) — daughter of Bethuel in Genesis."
+        ],
+        children: [
+          "Twin sons: Yaqub (Jacob / Israel) and Al-'Is (Esau)."
+        ],
+        characteristics: [
+          "Blessed, righteous, and a pillar (main support) of the Israelite lineage (family ancestry)."
+        ],
+        achievements: [
+          "Continued monotheistic leadership in Canaan and fathered Yaqub."
+        ],
+        keyDetails: [
+          "Born to Ibrahim and Sarah in old age after angels brought glad tidings (good news)."
+        ],
+        alignmentNote: "Both the Quran and Genesis highlight the miraculous announcement of Ishaq/Isaac's birth to Ibrahim and Sarah in advanced old age, causing Sarah to laugh in astonishment (great surprise), and trace the Israelite prophets through his son Yaqub.",
+        detailedStories: [
+          {
+            source: "Quran (11:69–73, 15:51–56, 37:112–113)",
+            category: "QURAN",
+            title: "Glad Tidings from Angelic Guests & Prophetic Blessing",
+            text: "Angels visiting Ibrahim on their way to Sodom gave glad tidings of a knowledgeable son, Ishaq, and after him Yaqub. Sarah exclaimed in amazement at bearing a child in extreme old age, and the angels reminded her of God's mercy and blessings upon the household. God blessed both Ibrahim and Ishaq as a prophet among the righteous."
+          },
+          {
+            source: "Sahih al-Bukhari & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "The Noble Lineage (Al-Karim ibn al-Karim)",
+            text: "Prophet Muhammad honored Ishaq's lineage by describing Yusuf as 'the noble one, son of the noble one [Yaqub], son of the noble one [Ishaq], son of the Friend of God [Ibrahim].' Traditional sources note Ishaq resided in Canaan and was buried in Hebron."
+          },
+          {
+            source: "Torah / Genesis (Chapters 17–18, 21–27, 35)",
+            category: "TORAH",
+            title: "Birth of Isaac, Marriage to Rebekah & Life in Gerar and Beersheba",
+            text: "Genesis recounts Isaac's birth when Abraham was 100 and Sarah 90, his marriage to Rebekah, his peaceful digging of wells in Gerar and Beersheba without quarreling with neighbors, his twin sons Esau and Jacob, and his death at age 180."
+          }
+        ]
+      },
+      {
+        num: 10,
+        dateEra: "c. 1800 – 1650 BCE",
+        eraGroup: "PATRIARCHAL",
+        name: "Yaqub",
+        age: "~147 years",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Hebron, Palestine & Goshen, Egypt",
+        references: "Genesis (Jacob / Israel); Book of Jubilees",
+        familySummary: "Wives: Leah, Rachel, Bilhah, Zilpah • Children: Twelve sons (including Yusuf and Binyamin / Benjamin) and a daughter (Dinah)",
+        wives: [
+          "Leah and Rachel (daughters of Laban in Genesis), along with Bilhah and Zilpah."
+        ],
+        children: [
+          "Twelve sons—Reuben, Simeon, Levi, Judah, Dan, Naphtali, Gad, Asher, Issachar, Zebulun, Yusuf (Joseph), and Binyamin (Benjamin)—plus a daughter, Dinah."
+        ],
+        characteristics: [
+          "Patient in sorrow, perceptive (quick to understand/insightful), and devoted to his family."
+        ],
+        achievements: [
+          "Ancestor of the twelve tribes of Israel (Bani Isra'il) and preserver (keeper/protector) of monotheism."
+        ],
+        keyDetails: [
+          "Endured prolonged (long-lasting) grief (deep sadness) after Yusuf's separation before reuniting with him in Egypt."
+        ],
+        alignmentNote: "Both the Quran and Genesis present Yaqub (also titled Isra'il) as father of the twelve sons from whom the twelve tribes descended, his deep grief over Yusuf, and his final migration to Egypt.",
+        detailedStories: [
+          {
+            source: "Quran (2:132–133, 12:4–100, 38:45–47)",
+            category: "QURAN",
+            title: "Beautiful Patience (Sabrun Jamil) & Deathbed Covenant of Tawhid",
+            text: "When his elder sons brought Yusuf's blood-stained shirt claiming a wolf devoured (ate up) him, Yaqub responded with 'beautiful patience' (Sabrun Jamil) and wept until his eyes turned white with grief, yet never lost hope in God's mercy. Upon receiving Yusuf's shirt from Egypt, his sight was restored. On his deathbed, Yaqub gathered his sons to confirm they would worship the One God of Ibrahim, Ismail, and Ishaq."
+          },
+          {
+            source: "Tafsir Ibn Kathir & Qisas al-Anbiya",
+            category: "HADITH_TAFSIR",
+            title: "Meaning of the Title 'Isra'il' & Dietary Vow",
+            text: "Islamic exegetes (scholars who explain scripture) explain the name Isra'il as 'Servant of God' (Abdullah) and note that Yaqub voluntarily (by free choice) abstained (stayed away) from camel meat and milk due to sciatic pain (referenced in Quran 3:93), which his descendants later treated as religious law."
+          },
+          {
+            source: "Torah / Genesis (Chapters 25–35, 46–50)",
+            category: "TORAH",
+            title: "Vision at Bethel, Twelve Sons & Blessing the Tribes in Egypt",
+            text: "Genesis records Jacob's vision of a ladder reaching heaven at Bethel, his years in Haran with Leah and Rachel, his renaming as Israel, his descent to Goshen in Egypt during the famine (severe food shortage), his prophetic blessings over his twelve sons, and his burial in Hebron."
+          }
+        ]
+      },
+      {
+        num: 11,
+        dateEra: "c. 1700 – 1600 BCE",
+        eraGroup: "PATRIARCHAL",
+        name: "Yusuf",
+        age: "~110 – 120 years",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Hebron, Palestine & Memphis / Cairo, Egypt",
+        references: "Genesis (Joseph); Testaments of the Twelve Patriarchs",
+        familySummary: "Wife: Asenath (in Genesis; traditions also mention Zulaikha/Ra'il) • Sons: Manasseh and Ephraim (in Genesis)",
+        wives: [
+          "Not named in the Quran; Genesis names Asenath, and later Islamic lore mentions Zulaikha (Ra'il)."
+        ],
+        children: [
+          "Not named in the Quran; Genesis records two sons born in Egypt: Manasseh and Ephraim."
+        ],
+        characteristics: [
+          "Wise, chaste (pure and morally faithful), forgiving, and endowed (gifted) with dream-interpretation knowledge."
+        ],
+        achievements: [
+          "Managed Egypt's grain reserves during a seven-year famine (severe food shortage) and forgave his brothers."
+        ],
+        keyDetails: [
+          "Thrown into a well by his brothers, enslaved, imprisoned unjustly (unfairly), and later elevated (raised) to high state office."
+        ],
+        alignmentNote: "Surah Yusuf in the Quran and Genesis 37–50 share remarkably close narrative structure—from the dream of eleven stars, the well, slavery in Egypt, false accusation, prison dream-interpretation, to state leadership and reconciliation (making peace)—while the Quran highlights Yusuf's prophetic preaching inside prison.",
+        detailedStories: [
+          {
+            source: "Quran (Surah Yusuf, 12:1–111)",
+            category: "QURAN",
+            title: "Ahsan al-Qasas (The Best of Stories): From the Well to the Throne",
+            text: "Young Yusuf dreamt of eleven stars, the sun, and the moon prostrating (bowing down) to him. Out of jealousy, his brothers threw him into a deep well, where a caravan (traveling group with pack animals) rescued and sold him in Egypt. Resisting the advances of the chief minister's wife (Zulaykha), Yusuf chose prison over sin, preached monotheism to fellow inmates (prisoners), and accurately (correctly) interpreted the king's dream of seven fat and seven lean cows. Exonerated (cleared of blame), he managed Egypt's granaries (grain storehouses) and forgave his brothers with the words: 'No blame upon you today.'"
+          },
+          {
+            source: "Sahih al-Bukhari & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "Half of All Beauty & Forgiveness at the Conquest of Mecca",
+            text: "During the Night Journey, Prophet Muhammad saw Yusuf in the third heaven and noted he had been given half of all human beauty. At the peaceful Conquest (taking control) of Mecca in 630 CE, Prophet Muhammad echoed Yusuf's exact words of pardon (forgiveness) to the Quraysh."
+          },
+          {
+            source: "Torah / Genesis (Chapters 37, 39–50)",
+            category: "TORAH",
+            title: "Coat of Many Colors, Potiphar's House & Vizier of Egypt",
+            text: "Genesis recounts Jacob's gift of a special tunic (long robe) to Joseph, his sale to Ishmaelite merchants (traders), service in Potiphar's household, interpretation of the royal cupbearer's and baker's dreams, elevation as Vizier (high minister) of Egypt, marriage to Asenath, and final oath (solemn vow) regarding the return of his bones to Canaan."
+          },
+          {
+            source: "Testaments of the Twelve Patriarchs (Testament of Joseph)",
+            category: "EXTRA_BIBLICAL",
+            title: "Reflections on Chastity, Patience & Brotherly Mercy",
+            text: "An ancient text that expands extensively (at length) on Joseph's moral self-restraint in Egypt and his refusal to harbor (hold onto) resentment (anger/bitterness) against his brothers."
+          }
+        ]
+      },
+      {
+        num: 12,
+        dateEra: "c. 1600 – 1500 BCE",
+        eraGroup: "PATRIARCHAL",
+        name: "Ayyub",
+        age: "~93 – 140 years",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Hauran / Bosra, Syria & Jordan",
+        references: "Book of Job (Hebrew Bible); Testament of Job",
+        familySummary: "Wife: Rahmah (in Islamic tradition) • Children: Sons and daughters restored (names not specified)",
+        wives: [
+          "Not named in the Quran; Islamic tradition names his faithful wife Rahmah (mercy)."
+        ],
+        children: [
+          "Sons and daughters in the Quran and Book of Job (individual names not specified)."
+        ],
+        characteristics: [
+          "Exemplar (outstanding model/example) of patience (Sabr), humility (modesty/lowliness before God), and constant reliance (dependence) on God."
+        ],
+        achievements: [
+          "Endured (suffered through) severe physical illness and loss of wealth and children without losing faith."
+        ],
+        keyDetails: [
+          "Supplicated (prayed earnestly) to God in distress; restored (brought back) with health, wealth, and family."
+        ],
+        alignmentNote: "Both the Quran and the Book of Job celebrate Ayyub/Job's steadfast (firm and loyal) integrity (honesty and moral wholeness) amid total loss and his ultimate restoration. In the Quran, Ayyub never questions God's justice, addressing God with utmost courtesy (politeness) and humility.",
+        detailedStories: [
+          {
+            source: "Quran (21:83–84, 38:41–44)",
+            category: "QURAN",
+            title: "Humble Supplication, Healing Spring & Doubling of Blessings",
+            text: "Stripped of wealth, children, and health, Ayyub called upon his Lord with refined (polite/well-mannered) humility: 'Indeed, adversity (severe hardship) has touched me, and You are the Most Merciful of the merciful.' God instructed him to strike the ground with his foot, bringing forth a cool spring to bathe in and drink from, curing his illness and restoring his family and wealth twofold."
+          },
+          {
+            source: "Sahih al-Bukhari & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "Eighteen Years of Trial & the Shower of Golden Locusts",
+            text: "Classical tafsir records that Ayyub endured his illness for eighteen years, cared for faithfully by his loyal wife Rahmah. Sahih al-Bukhari narrates that after his recovery, while Ayyub was bathing, God sent a shower of golden locusts (grasshopper-like insects) upon him; when asked if he had not had enough, Ayyub replied, 'By Your might, I can never have enough of Your blessing!'"
+          },
+          {
+            source: "Hebrew Bible / Book of Job (Chapters 1–42)",
+            category: "HEBREW_BIBLE",
+            title: "The Land of Uz, Philosophical Dialogues & Restoration",
+            text: "The Book of Job portrays Job as a blameless, wealthy patriarch in the land of Uz who loses his flocks, servants, ten children, and health, engages in deep poetic dialogues (conversations) with three friends (Eliphaz, Bildad, Zophar) on suffering and divine wisdom, hears God's voice from the whirlwind, and has his fortunes doubled."
+          },
+          {
+            source: "Testament of Job",
+            category: "EXTRA_BIBLICAL",
+            title: "Charity to the Poor & Devotion of His Wife",
+            text: "An ancient Jewish text elaborating (adding details) on Job's generosity to widows and travelers prior to his trials and his wife's self-sacrificing labor to sustain (support/keep alive) him during his sickness."
+          }
+        ]
+      },
+      {
+        num: 13,
+        dateEra: "c. 1500 – 1300 BCE",
+        eraGroup: "PATRIARCHAL",
+        name: "Shu'ayb",
+        age: "~240+ years",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Al-Bad' (Midian), Saudi Arabia",
+        references: "Exodus (Jethro / Reuel in Hebrew Bible)",
+        familySummary: "Wife: Not named in sources • Children: Daughters (including Safura / Zipporah, wife of Musa)",
+        wives: [
+          "Not named in Quranic or classical sources."
+        ],
+        children: [
+          "Daughters (names not given in the Quran; in tradition and Exodus, a daughter—Safura / Zipporah—married Musa)."
+        ],
+        characteristics: [
+          "Eloquent (fluent and persuasive) speaker, fair-minded, and firm against economic fraud (cheating/deception)."
+        ],
+        achievements: [
+          "Preached against cheating in weights and measures and idolatry in Midian."
+        ],
+        keyDetails: [
+          "Hosted Musa for years after Musa left Egypt and gave him one of his daughters in marriage."
+        ],
+        alignmentNote: "Islamic tradition remembers Shu'ayb primarily as the prophet sent to Midian and the People of the Thicket (Aykah) against economic corruption, while Exodus focuses on Jethro/Reuel as the priest of Midian who sheltered Moses and advised him on judicial (legal/court) administration.",
+        detailedStories: [
+          {
+            source: "Quran (7:85–93, 11:84–95, 26:176–191, 28:22–28)",
+            category: "QURAN",
+            title: "Khatib al-Anbiya (Orator of the Prophets) & Justice in Trade",
+            text: "Sent to the prosperous (wealthy/thriving) trade hub of Madyan (Midian) and the People of the Thicket (Ashab al-Aykah, dense woodland), Shu'ayb commanded them to worship God alone, give full measure and weight, and stop shortchanging (cheating by giving less) people or lurking (waiting hidden) on roads to intimidate (frighten) travelers. Mocked for linking prayer to economic ethics ('Does your prayer command you that we leave what our fathers worship, or that we do not do with our wealth what we will?'), the arrogant deniers were destroyed by an earthquake and a Day of Shadow (Yawm al-Zullah)."
+          },
+          {
+            source: "Tafsir Ibn Kathir & Qisas al-Anbiya",
+            category: "HADITH_TAFSIR",
+            title: "Eloquence & Sanctuary Offered to Musa",
+            text: "Early scholars dubbed Shu'ayb 'Khatib al-Anbiya' (the Orator [public speaker] of the Prophets) for the clarity and persuasiveness of his arguments. Many classical commentators identify him as the elderly father in Madyan (Quran 28:23–28) whose daughters Musa helped water their flocks, and who employed Musa for eight to ten years before marrying his daughter Safura (Zipporah) to him."
+          },
+          {
+            source: "Torah / Exodus (Chapters 2–4, 18)",
+            category: "TORAH",
+            title: "Jethro (Reuel), Father-in-Law of Moses & Judicial Counsel",
+            text: "Exodus describes Reuel/Jethro, priest of Midian, welcoming Moses at a well, giving him his daughter Zipporah in marriage, employing him as a shepherd near Mount Horeb, and later advising Moses to delegate (assign) legal disputes among capable judges."
+          }
+        ]
+      },
+      {
+        num: 14,
+        dateEra: "c. 1300 – 1200 BCE",
+        eraGroup: "PATRIARCHAL",
+        name: "Musa",
+        age: "~120 years",
+        book: "Tawrat (Torah) & Tablets",
+        bookGroup: "TAWRAT",
+        location: "Cairo, Egypt & Mount Sinai, Egypt",
+        references: "Exodus, Leviticus, Numbers, Deuteronomy (Torah); New Testament",
+        familySummary: "Wife: Safura / Zipporah • Sons: Gershom and Eliezer (in Torah tradition)",
+        wives: [
+          "Safura / Zipporah (daughter of the elder of Midian, traditionally identified with Shu'ayb)."
+        ],
+        children: [
+          "Not named in the Quran; the Torah records two sons: Gershom and Eliezer."
+        ],
+        characteristics: [
+          "Kalimullah (One who spoke with God), courageous, forceful, and one of the five Ulul Azm."
+        ],
+        achievements: [
+          "Confronted Pharaoh, led the Israelites out of Egypt, parted the sea, and received the Tawrat."
+        ],
+        keyDetails: [
+          "Raised in Pharaoh's household; guided a stubborn people through the Sinai wilderness."
+        ],
+        alignmentNote: "Musa is the most frequently mentioned prophet in the Quran (named 136 times). Both the Quran and the Torah recount his infancy on the Nile, upbringing in Pharaoh's palace, burning bush revelation, plagues, Exodus (mass departure) across the sea, and revelation at Mount Sinai.",
+        detailedStories: [
+          {
+            source: "Quran (2:49–74, 7:103–162, 20:9–98, 28:3–43)",
+            category: "QURAN",
+            title: "Basket on the Nile, Nine Signs, Parting the Sea & the Tawrat",
+            text: "Placed in a chest on the Nile by his mother to escape Pharaoh's slaughter (mass killing) of Israelite boys, Musa was adopted by Pharaoh's righteous wife Asiyah. After fleeing to Madyan and returning, God spoke to him directly at the sacred valley of Tuwa, granting him the staff that turned into a serpent (large snake) and his radiant (shining brightly) white hand. Following nine clear signs, Musa led Bani Isra'il through the parted sea while Pharaoh drowned, then received the Tablets of the Tawrat on Mount Sinai."
+          },
+          {
+            source: "Sahih al-Bukhari & Sahih Muslim",
+            category: "HADITH_TAFSIR",
+            title: "Journey with Al-Khidr, Fast of 'Ashura & Advice on Five Daily Prayers",
+            text: "Authentic Hadith recount Musa's journey to seek higher knowledge from Al-Khidr (Quran 18:60–82), his fasting on 'Ashura in gratitude for deliverance (rescue) from Pharaoh, and his crucial (very important) counsel to Prophet Muhammad during the Mi'raj to request a reduction of daily prayers from fifty to five."
+          },
+          {
+            source: "Torah / Exodus, Leviticus, Numbers, Deuteronomy",
+            category: "TORAH",
+            title: "The Burning Bush, Ten Plagues, Ten Commandments & Forty Years in Sinai",
+            text: "The Pentateuch (first five books of the Hebrew Bible) details Moses's calling at Mount Horeb, the ten plagues (widespread disasters/diseases) upon Egypt, the Passover, the crossing of the Red Sea, the revelation of the Ten Commandments and Mosaic Law at Sinai, the wilderness tabernacle (portable sanctuary), and his farewell address overlooking the Promised Land."
+          },
+          {
+            source: "New Testament / Acts 7 & Hebrews 11",
+            category: "NEW_TESTAMENT",
+            title: "Educated in Egyptian Wisdom & Choosing Faith Over Palace Treasures",
+            text: "The New Testament highlights Moses's upbringing in Egyptian learning and his deliberate (intentional) choice to share the hardship of his people rather than enjoy the fleeting (short-lived) pleasures of Pharaoh's court."
+          }
+        ]
+      },
+      {
+        num: 15,
+        dateEra: "c. 1300 – 1200 BCE",
+        eraGroup: "PATRIARCHAL",
+        name: "Harun",
+        age: "~122 – 123 years",
+        book: "None (followed Tawrat)",
+        bookGroup: "NONE",
+        location: "Cairo & Sinai, Egypt; Mount Hor, Jordan",
+        references: "Exodus, Leviticus, Numbers, Deuteronomy (Aaron)",
+        familySummary: "Wife: Elisheba (in Torah tradition) • Sons: Nadab, Abihu, Eleazar, and Ithamar (in Torah tradition)",
+        wives: [
+          "Not named in the Quran; Exodus names his wife Elisheba."
+        ],
+        children: [
+          "Not named in the Quran; Exodus names four sons: Nadab, Abihu, Eleazar, and Ithamar."
+        ],
+        characteristics: [
+          "Gentle, eloquent (fluent and persuasive), and loyal to Musa and divine law."
+        ],
+        achievements: [
+          "Assisted Musa in confronting Pharaoh and served as an early leader/priest among the Israelites."
+        ],
+        keyDetails: [
+          "Worked hard to restrain (hold back) the Israelites from worshipping the golden calf during Musa's absence."
+        ],
+        alignmentNote: "In the Quran, Harun is completely innocent of crafting the golden calf—which was fashioned by As-Samiri while Harun warned the people against it—whereas Exodus attributes (credits/assigns) the casting of the calf to Aaron under popular pressure.",
+        detailedStories: [
+          {
+            source: "Quran (7:142, 7:150, 20:29–36, 20:90–94)",
+            category: "QURAN",
+            title: "Co-Prophet by Musa's Prayer & Warning Against the Golden Calf",
+            text: "Musa prayed to God: 'Appoint for me a minister (helper/advisor) from my family—Harun, my brother; increase through him my strength and share him in my task.' God granted Harun prophethood alongside Musa. When Musa went to Mount Sinai for forty nights and As-Samiri misled the people with a golden calf, Harun warned them forcefully and stayed behind only to prevent bloodshed and division among the tribes."
+          },
+          {
+            source: "Sahih al-Bukhari & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "Greeting in the Fifth Heaven & Passing at Mount Hor",
+            text: "During the Night Journey (Mi'raj), Prophet Muhammad met Harun in the fifth heaven, noting his striking beard half-white and half-dark and his gentle, beloved demeanor (manner/behavior) among his people. Classical historians place his burial at Jabal Harun (Mount Hor) near Petra, Jordan."
+          },
+          {
+            source: "Torah / Exodus, Leviticus, Numbers (Numbers 20:22–29)",
+            category: "TORAH",
+            title: "Spokesman Before Pharaoh, Budding Staff & High Priesthood",
+            text: "The Torah records Aaron serving as Moses's spokesman before Pharaoh, holding up his staff during signs in Egypt, being consecrated (set apart as sacred) as Israel's first High Priest, his almond-blossoming rod confirming his leadership, and his passing on Mount Hor at age 123."
+          }
+        ]
+      },
+      {
+        num: 16,
+        dateEra: "c. 1500 or 600 BCE",
+        eraGroup: "ISRAELITE_KINGS",
+        name: "Dhul-Kifl",
+        age: "~75 – 95 years",
+        book: "None",
+        bookGroup: "NONE",
+        location: "Damascus, Syria / Al-Kifl, Iraq",
+        references: "Often linked to Ezekiel (Book of Ezekiel) or Isaiah",
+        familySummary: "Wives & Children: Not specified in Quranic sources (Ezekiel's wife is mentioned without name in Ezekiel 24)",
+        wives: [
+          "Not named in the Quran; if linked to Ezekiel, Ezekiel 24 mentions his wife without naming her."
+        ],
+        children: [
+          "Not specified in Quranic or primary sources."
+        ],
+        characteristics: [
+          "Patient, self-restrained, and faithful to commitments (promises/obligations)."
+        ],
+        achievements: [
+          "Upheld justice and fulfilled pledges (promises) consistently."
+        ],
+        keyDetails: [
+          "Scholars differ on his exact timeline and identity, with Ezekiel and Isaiah among the main traditional associations."
+        ],
+        alignmentNote: "Islamic scholars note two main historical placements for Dhul-Kifl: either an Israelite judge/prophet succeeding (following after) Al-Yasa, or the prophet Ezekiel (Hizqil) during the Babylonian exile (forced stay away from one's homeland).",
+        detailedStories: [
+          {
+            source: "Quran (21:85–86, 38:48)",
+            category: "QURAN",
+            title: "Steadfastness, Mercy & Company of the Best",
+            text: "The Quran mentions Dhul-Kifl twice: alongside Ismail and Idris among the steadfast (firm and loyal) whom God admitted into His mercy, and alongside Ismail and Al-Yasa among 'the best of men' (min al-akhyar)."
+          },
+          {
+            source: "Tafsir Ibn Kathir & Tafsir al-Tabari",
+            category: "HADITH_TAFSIR",
+            title: "Origin of the Title 'Dhul-Kifl' (Possessor of a Double Portion / Guarantee)",
+            text: "Exegetes explain that an aging prophet sought a successor who would fast by day, pray by night, and never lose his temper while judging people. A young man pledged (promised) to uphold all three conditions and fulfilled them despite relentless (continuous/unyielding) tests of his patience, earning the title Dhul-Kifl. Other scholars identify him with Prophet Ezekiel (Hizqil) in Iraq."
+          },
+          {
+            source: "Hebrew Bible / Book of Ezekiel",
+            category: "HEBREW_BIBLE",
+            title: "Prophet of the Exile & Vision of the Valley of Dry Bones",
+            text: "If identified with Ezekiel, the Book of Ezekiel chronicles his prophetic ministry among Jewish exiles by the Kebar River in Babylon (6th century BCE), calling for personal moral responsibility and witnessing the vision of dry bones restored to life."
+          }
+        ]
+      },
+      {
+        num: 17,
+        dateEra: "c. 1040 – 970 BCE",
+        eraGroup: "ISRAELITE_KINGS",
+        name: "Dawud",
+        age: "~70 – 100 years",
+        book: "Zabur (Psalms)",
+        bookGroup: "ZABUR",
+        location: "Bethlehem & Jerusalem, Palestine",
+        references: "1–2 Samuel, 1 Kings, Book of Psalms (Hebrew Bible); New Testament",
+        familySummary: "Wives: Multiple wives in tradition/Samuel (including Bathsheba) • Sons: Sulayman (Solomon), Absalom, Amnon, Adonijah, and others; daughter Tamar",
+        wives: [
+          "Not individually named in the Quran; the Books of Samuel record multiple wives including Michal, Abigail, and Bathsheba."
+        ],
+        children: [
+          "Sulayman (Solomon) is named in the Quran; Samuel also records other sons including Amnon, Absalom, Adonijah, and a daughter, Tamar."
+        ],
+        characteristics: [
+          "Devout worshipper, repentant (turning back to God in regret), and just ruler."
+        ],
+        achievements: [
+          "Defeated Jalut (Goliath), established a unified (joined into one) kingdom, and received the Zabur."
+        ],
+        keyDetails: [
+          "Known for night prayer, fasting every other day, and ironworking/craftsmanship."
+        ],
+        alignmentNote: "Both the Quran and the Hebrew Bible celebrate Dawud/David's victory over Goliath, his kingship over Israel, and his sacred hymns (Zabur/Psalms). Islamic tradition emphasizes his complete prophetic integrity (moral uprightness) and strict adherence (sticking closely) to justice.",
+        detailedStories: [
+          {
+            source: "Quran (2:251, 21:78–80, 34:10–11, 38:17–26)",
+            category: "QURAN",
+            title: "Defeating Jalut, Glorifying Mountains & Softening Iron",
+            text: "As a youth in Talut's (Saul's) army, Dawud slew (killed) the towering warrior Jalut (Goliath) and was granted kingship, wisdom, and the Zabur. God made the mountains and birds join him in glorifying (praising/honoring) God morning and evening, softened iron in his hands so he could craft finely woven coats of mail (metal armor), and reminded him to judge between people strictly with truth."
+          },
+          {
+            source: "Sahih al-Bukhari & Sahih Muslim",
+            category: "HADITH_TAFSIR",
+            title: "The Best Fasting, Night Prayer & Eating from His Own Labor",
+            text: "Prophet Muhammad praised Dawud's devotion as the most beloved to God: he slept half the night, stood in prayer a third, and slept the final sixth, and he fasted every alternate (every other) day. Hadith also highlight that Dawud ate only from the earnings of his own hands by crafting and selling armor."
+          },
+          {
+            source: "Hebrew Bible / 1–2 Samuel, 1 Kings & Book of Psalms",
+            category: "HEBREW_BIBLE",
+            title: "Shepherd of Bethlehem, Goliath, Jerusalem & Psalms",
+            text: "The Books of Samuel and Psalms record David's anointing (ceremonial blessing with oil) as a shepherd in Bethlehem, his sling-stone victory over Goliath in the Valley of Elah, his deep friendship with Jonathan, his establishment of Jerusalem as capital, and his composition of devotional psalms."
+          }
+        ]
+      },
+      {
+        num: 18,
+        dateEra: "c. 990 – 931 BCE",
+        eraGroup: "ISRAELITE_KINGS",
+        name: "Sulayman",
+        age: "~52 – 53 years",
+        book: "None (followed Tawrat/Zabur)",
+        bookGroup: "NONE",
+        location: "Jerusalem, Palestine",
+        references: "1 Kings, 2 Chronicles, Proverbs, Ecclesiastes, Song of Songs (Solomon)",
+        familySummary: "Wives: Multiple wives in tradition/1 Kings (including a daughter of Pharaoh; traditional accounts of Bilqis) • Son: Rehoboam (in 1 Kings)",
+        wives: [
+          "Not individually named in the Quran (which recounts his marriage/bond with Queen Bilqis in tradition); 1 Kings notes many wives and concubines (secondary wives/partners in ancient households), including a daughter of Pharaoh."
+        ],
+        children: [
+          "Not named in the Quran; 1 Kings records his successor son Rehoboam."
+        ],
+        characteristics: [
+          "Grateful, discerning (able to judge wisely), and gifted with deep wisdom."
+        ],
+        achievements: [
+          "Ruled a prosperous (wealthy/successful) realm with command over wind, jinn (unseen beings made of smokeless fire), and animal speech; built the Temple."
+        ],
+        keyDetails: [
+          "Corresponded (exchanged messages/letters) with the Queen of Sheba (Bilqis), who submitted (surrendered willingly) to monotheism."
+        ],
+        alignmentNote: "Both traditions celebrate Sulayman/Solomon's unmatched wisdom, building of the Temple in Jerusalem, and visit from the Queen of Sheba. The Quran explicitly clears Sulayman of ever practicing magic or idolatry (Quran 2:102).",
+        detailedStories: [
+          {
+            source: "Quran (21:78–82, 27:15–44, 34:12–14, 38:30–40)",
+            category: "QURAN",
+            title: "Speech of Birds and Ants, the Hoopoe & Queen Bilqis of Sheba",
+            text: "Sulayman inherited prophethood and kingship from Dawud and prayed for a kingdom unmatched after him. God subjected (brought under control) the wind, molten (melted) copper, and jinn to his command, and taught him the language of birds and ants—smiling in gratitude when an ant warned its colony of his approaching army. Through his scout bird (the Hoopoe), he summoned Queen Bilqis of Sheba (Yemen), whose throne was miraculously brought before him and who embraced pure monotheism."
+          },
+          {
+            source: "Sahih al-Bukhari & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "Judgment of the Two Mothers & Rebuilding Bayt al-Maqdis",
+            text: "Sahih al-Bukhari narrates Sulayman's famous wisdom when two women claimed the same surviving infant: by proposing to divide the child, he immediately identified the true mother who begged to spare the baby's life. Hadith also record his prayer upon completing the sacred sanctuary (Bayt al-Maqdis) in Jerusalem."
+          },
+          {
+            source: "Hebrew Bible / 1 Kings (Chapters 1–11) & 2 Chronicles",
+            category: "HEBREW_BIBLE",
+            title: "Prayer for Wisdom, Construction of the Temple & Queen of Sheba",
+            text: "1 Kings recounts Solomon asking God for an understanding heart to govern justly, constructing the grand Temple and royal complex in Jerusalem, trading across the Red Sea, and hosting the Queen of Sheba who tested him with hard questions."
+          }
+        ]
+      },
+      {
+        num: 19,
+        dateEra: "c. 9th Century BCE",
+        eraGroup: "ISRAELITE_KINGS",
+        name: "Ilyas",
+        age: "Not specified in sources",
+        book: "None (followed Tawrat)",
+        bookGroup: "NONE",
+        location: "Samaria (Nablus), Palestine / Baalbek, Lebanon",
+        references: "1–2 Kings (Elijah); Malachi; New Testament",
+        familySummary: "Wives & Children: Not specified in sources",
+        wives: [
+          "Not specified in Quranic or Biblical sources."
+        ],
+        children: [
+          "Not specified in Quranic or Biblical sources."
+        ],
+        characteristics: [
+          "Zealous (passionate and eager), fearless, and uncompromising against idol worship."
+        ],
+        achievements: [
+          "Challenged the worship of Ba'al among the northern Israelites."
+        ],
+        keyDetails: [
+          "Confronted royal backing (support) of idolatry in the northern kingdom."
+        ],
+        alignmentNote: "Both the Quran and 1–2 Kings depict Ilyas/Elijah as a fearless prophet sent to the northern Kingdom of Israel to confront the state-sponsored (government-backed) worship of the Phoenician idol Ba'al.",
+        detailedStories: [
+          {
+            source: "Quran (6:85, 37:123–132)",
+            category: "QURAN",
+            title: "Challenging the Worship of Ba'al & Peace Upon Ilyasin",
+            text: "Sent as a messenger to the northern Israelites, Ilyas confronted them directly: 'Will you not fear God? Do you call upon Ba'al and leave the Best of Creators—God, your Lord and the Lord of your forefathers?' Though most rejected him, God preserved his honorable legacy across all later generations."
+          },
+          {
+            source: "Tafsir Ibn Kathir & Qisas al-Anbiya",
+            category: "HADITH_TAFSIR",
+            title: "Confronting King Ahab & Mentoring Al-Yasa",
+            text: "Classical commentators connect Ilyas's mission with the region of Baalbek (named after the idol Ba'al) and Samaria under King Ahab and Jezebel, noting how Ilyas sheltered in a mountain cave where young Al-Yasa became his devoted disciple (student/follower)."
+          },
+          {
+            source: "Hebrew Bible / 1 Kings (Chapters 17–19) & 2 Kings (Chapters 1–2)",
+            category: "HEBREW_BIBLE",
+            title: "Drought, Contest on Mount Carmel & Whirlwind Ascension",
+            text: "1–2 Kings narrate Elijah announcing a severe drought (long period of little or no rain) in Israel, being fed by ravens at the Kerith Ravine, defeating 450 prophets of Ba'al in a fire-from-heaven contest on Mount Carmel, hearing God's gentle whisper at Mount Horeb, and passing his mantle (cloak/role of leadership) to Elisha."
+          },
+          {
+            source: "New Testament / Luke 9 & James 5",
+            category: "NEW_TESTAMENT",
+            title: "Model of Earnest Prayer & Prophetic Witness",
+            text: "The New Testament cites Elijah as an example of earnest (sincere and intense), effective prayer and places him alongside Moses as a central witness of the Law and the Prophets."
+          }
+        ]
+      },
+      {
+        num: 20,
+        dateEra: "c. 9th – 8th Century BCE",
+        eraGroup: "ISRAELITE_KINGS",
+        name: "Al-Yasa",
+        age: "~90+ years",
+        book: "None (followed Tawrat)",
+        bookGroup: "NONE",
+        location: "Samaria / Jericho, Palestine",
+        references: "2 Kings (Elisha)",
+        familySummary: "Wives & Children: Not specified in sources",
+        wives: [
+          "Not specified in Quranic or Biblical sources."
+        ],
+        children: [
+          "Not specified in Quranic or Biblical sources."
+        ],
+        characteristics: [
+          "Steadfast (firm and loyal), humble, and devoted to continuing his teacher's mission."
+        ],
+        achievements: [
+          "Carried forward Ilyas's call to monotheism among the Israelites."
+        ],
+        keyDetails: [
+          "Mentioned alongside other righteous prophets in the Quran as chosen and guided."
+        ],
+        alignmentNote: "Both Islamic sources and 2 Kings present Al-Yasa/Elisha as the faithful disciple (student/follower) and prophetic successor (one who takes over a role) to Ilyas/Elijah among the Israelites.",
+        detailedStories: [
+          {
+            source: "Quran (6:86, 38:48)",
+            category: "QURAN",
+            title: "Preferred Above the Worlds & Among the Best",
+            text: "The Quran honors Al-Yasa twice: grouping him with Ismail, Yunus, and Lut as prophets whom God favored above the worlds, and alongside Ismail and Dhul-Kifl among the best of God's servants."
+          },
+          {
+            source: "Tafsir Ibn Kathir & Al-Tabari",
+            category: "HADITH_TAFSIR",
+            title: "Succeeding Ilyas in Guiding Bani Isra'il",
+            text: "Classical historians record that Al-Yasa ibn Akhtub accompanied Ilyas throughout his trials, succeeded him as prophet over the northern Israelites, and upheld (supported and kept) the teachings of the Tawrat for decades."
+          },
+          {
+            source: "Hebrew Bible / 2 Kings (Chapters 2–9, 13)",
+            category: "HEBREW_BIBLE",
+            title: "Purifying the Waters of Jericho, Miracles of Provision & Healing",
+            text: "2 Kings chronicles Elisha receiving a double portion of Elijah's prophetic spirit, purifying (cleaning/making pure) Jericho's bitter spring, multiplying a poor widow's oil, restoring a Shunammite woman's son, and healing the Aramean commander Naaman of leprosy (a chronic skin disease) in the Jordan River."
+          }
+        ]
+      },
+      {
+        num: 21,
+        dateEra: "c. 8th Century BCE",
+        eraGroup: "ISRAELITE_KINGS",
+        name: "Yunus",
+        age: "Not specified in sources",
+        book: "None (followed Tawrat)",
+        bookGroup: "NONE",
+        location: "Nineveh (Mosul), Iraq",
+        references: "Book of Jonah (Hebrew Bible); Matthew / Luke (New Testament)",
+        familySummary: "Wives & Children: Not specified in sources",
+        wives: [
+          "Not specified in Quranic or Biblical sources."
+        ],
+        children: [
+          "Not specified in Quranic or Biblical sources."
+        ],
+        characteristics: [
+          "Sincere in repentance and deeply mindful (aware) of God's mercy."
+        ],
+        achievements: [
+          "Returned to Nineveh and guided over 100,000 people to faith."
+        ],
+        keyDetails: [
+          "Swallowed by a great fish after departing early; his people's repentance averted (turned away/prevented) punishment."
+        ],
+        alignmentNote: "Both the Quran and the Book of Jonah narrate Yunus/Jonah's departure by ship, being cast overboard during a storm, survival inside a great fish, and the wholesale (entire/complete) repentance of Nineveh's over 100,000 inhabitants.",
+        detailedStories: [
+          {
+            source: "Quran (10:98, 21:87–88, 37:139–148, 68:48–50)",
+            category: "QURAN",
+            title: "Dhun-Nun, Prayer in the Three Darknesses & Salvation of Nineveh",
+            text: "Frustrated by his people's stubbornness in Nineveh, Yunus departed before receiving divine permission and boarded a laden (heavily loaded) ship. When lots (random choices/draws) were cast during a storm, Yunus was thrown into the sea and swallowed by a great fish. Inside the triple darkness of night, sea, and the whale's belly, he cried out: 'There is no deity except You; exalted (glorified/high above all) are You. Indeed, I have been of the wrongdoers.' God cast him onto a barren shore, shaded him with a gourd plant (yaqtin, squash/pumpkin-like vine), and sent him back to Nineveh, where over 100,000 people believed."
+          },
+          {
+            source: "Sahih al-Bukhari & Sunan at-Tirmidhi",
+            category: "HADITH_TAFSIR",
+            title: "Humility of Prophet Muhammad & the Supplication of Yunus",
+            text: "Prophet Muhammad taught: 'No servant should say that I am better than Yunus ibn Matta,' emphasizing prophetic humility. He also affirmed that no Muslim calls upon God with the prayer of Dhun-Nun in distress except that God answers them."
+          },
+          {
+            source: "Hebrew Bible / Book of Jonah (Chapters 1–4)",
+            category: "HEBREW_BIBLE",
+            title: "Flight Toward Tarshish, Three Days in the Fish & Nineveh's Fast",
+            text: "The Book of Jonah recounts Jonah boarding a ship for Tarshish, spending three days and nights inside a great fish, preaching through the vast city of Nineveh whose king and populace (general population) fasted in sackcloth (coarse mourning cloth), and learning a lesson of divine compassion from a shade-giving vine."
+          }
+        ]
+      },
+      {
+        num: 22,
+        dateEra: "c. 1st Century BCE – 1st Century CE",
+        eraGroup: "ISRAELITE_KINGS",
+        name: "Zakariya",
+        age: "~100 – 120 years",
+        book: "None (followed Tawrat)",
+        bookGroup: "NONE",
+        location: "Jerusalem, Palestine",
+        references: "Gospel of Luke (Zechariah, New Testament)",
+        familySummary: "Wife: Elizabeth / Ishba' • Son: Yahya (John the Baptist)",
+        wives: [
+          "Elizabeth (Ishba' in traditional lore) — of the priestly line of Harun."
+        ],
+        children: [
+          "Yahya (John the Baptist)."
+        ],
+        characteristics: [
+          "Humble, persistent (continuing firmly) in prayer, and faithful to temple duties."
+        ],
+        achievements: [
+          "Cared for Maryam in the sanctuary and raised Yahya in righteousness."
+        ],
+        keyDetails: [
+          "Prayed for an heir (person who inherits/succeeds) in old age despite his wife's barrenness (inability to bear children)."
+        ],
+        alignmentNote: "Both the Quran and the Gospel of Luke closely align (agree) on Zakariya/Zechariah's temple service in Jerusalem, his prayer in old age, the angelic announcement of Yahya/John's birth, and his three-day sign of silence.",
+        detailedStories: [
+          {
+            source: "Quran (3:37–41, 19:2–11, 21:89–90)",
+            category: "QURAN",
+            title: "Guardian of Maryam, Secret Prayer in the Mihrab & Birth of Yahya",
+            text: "Selected by casting reed pens in the Jordan River to become the guardian of young Maryam in the Jerusalem sanctuary, Zakariya noticed she miraculously received out-of-season fruits in her prayer chamber (mihrab). Inspired by God's limitless power, he prayed secretly despite his white hair and his wife's barrenness for a righteous heir. Angels announced the birth of Yahya and gave Zakariya the sign of not speaking to people for three days except by gesture (hand/body movement)."
+          },
+          {
+            source: "Sahih Muslim & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "Carpentry Trade & Steadfast Patience",
+            text: "Sahih Muslim records Prophet Muhammad noting that Zakariya was a carpenter (woodworker) who earned his livelihood (income/living) by his own craft. Classical tafsir traditions also mention that Zakariya endured persecution (harsh mistreatment for beliefs) in his final years while upholding divine truth."
+          },
+          {
+            source: "New Testament / Gospel of Luke (1:5–25, 57–80)",
+            category: "NEW_TESTAMENT",
+            title: "Incense Offering in the Temple, Gabriel's Announcement & the Benedictus",
+            text: "Luke's Gospel recounts Zechariah and Elizabeth's righteousness, Angel Gabriel appearing beside the altar of incense to foretell John's birth, Zechariah's temporary muteness (inability to speak) until the child's naming day, and his prophetic hymn of praise."
+          }
+        ]
+      },
+      {
+        num: 23,
+        dateEra: "c. 1st Century BCE – 30 CE",
+        eraGroup: "FINAL_ERA",
+        name: "Yahya",
+        age: "~30 – 35 years",
+        book: "None (followed Tawrat)",
+        bookGroup: "NONE",
+        location: "Jerusalem & Judea, Palestine / Jordan",
+        references: "Gospel of Luke, Matthew, Mark, John (John the Baptist)",
+        familySummary: "Wives & Children: None / Unmarried in tradition",
+        wives: [
+          "None / unmarried in Islamic and Gospel accounts."
+        ],
+        children: [
+          "None."
+        ],
+        characteristics: [
+          "Compassionate (caring and merciful), devout, noble, and pure in conduct (behavior)."
+        ],
+        achievements: [
+          "Preached repentance and affirmed (confirmed) the truth of God's word and Isa."
+        ],
+        keyDetails: [
+          "Granted wisdom from youth and honored his parents."
+        ],
+        alignmentNote: "Both the Quran and the Gospels depict Yahya/John the Baptist as an ascetic (living a simple, self-disciplined life avoiding luxury) preacher of repentance, moral courage, and witness to Isa/Jesus, who was martyred (killed for one's faith) by an unjust ruler.",
+        detailedStories: [
+          {
+            source: "Quran (3:39, 19:12–15)",
+            category: "QURAN",
+            title: "Wisdom in Childhood, Purity & Confirming the Word of God",
+            text: "Given a name never bestowed (given) before, Yahya was commanded: 'O Yahya, take the Scripture with determination.' God granted him wisdom while still a child, tenderness (hanan, warm compassion), purity (zakah), deep piety (reverence for God), and dutifulness to his parents—never arrogant or rebellious. Peace was invoked (called down in prayer) upon him on the day he was born, the day he died, and the day he is raised alive."
+          },
+          {
+            source: "Jami' at-Tirmidhi & Tafsir Ibn Kathir",
+            category: "HADITH_TAFSIR",
+            title: "Five Commandments at Bayt al-Maqdis & Martyrdom",
+            text: "Hadith narrate that God commanded Yahya with five directives (instructions) to convey to Bani Isra'il in Jerusalem: pure monotheism, prayer, fasting, charity, and constant remembrance of God. Classical historians record that Yahya was martyred (killed for his faith) for refusing to endorse (approve/support) King Herod Antipas's unlawful marriage."
+          },
+          {
+            source: "New Testament / Gospels of Matthew, Mark, Luke & John",
+            category: "NEW_TESTAMENT",
+            title: "Voice in the Wilderness, Baptism in the Jordan & Confronting Herod",
+            text: "The four Gospels describe John preaching repentance in the Judean wilderness wearing camel's hair, baptizing (ritually washing with water) people in the Jordan River, urging tax collectors and soldiers to act fairly, announcing the coming of Jesus, and being imprisoned and executed by Herod Antipas."
+          },
+          {
+            source: "Josephus / Antiquities of the Jews (Book 18)",
+            category: "EXTRA_BIBLICAL",
+            title: "Independent First-Century Historical Record",
+            text: "The first-century Jewish-Roman historian Flavius Josephus independently documents John the Baptist as a virtuous preacher who exhorted (strongly urged) people to righteousness and piety before being executed by Herod Antipas at Machaerus."
+          }
+        ]
+      },
+      {
+        num: 24,
+        dateEra: "c. 4 BCE – 30 CE",
+        eraGroup: "FINAL_ERA",
+        name: "Isa",
+        age: "~33 years (before ascension)",
+        book: "Injil (Gospel)",
+        bookGroup: "INJIL",
+        location: "Bethlehem, Nazareth & Jerusalem, Palestine",
+        references: "Gospels & Epistles (Jesus in New Testament)",
+        familySummary: "Wives & Children: None / Unmarried in Islamic and Gospel accounts",
+        wives: [
+          "None / unmarried in Islamic and Gospel accounts."
+        ],
+        children: [
+          "None."
+        ],
+        characteristics: [
+          "Masih (Messiah, anointed/blessed messenger), blessed, compassionate, and one of the five Ulul Azm."
+        ],
+        achievements: [
+          "Received the Injil, called people to worship God alone, and performed miracles by God's leave (permission)."
+        ],
+        keyDetails: [
+          "Born miraculously to Maryam without a human father; spoke in the cradle and was raised alive to heaven."
+        ],
+        alignmentNote: "Both the Quran and the Gospels affirm Isa/Jesus's virgin birth to Maryam, his title as Messiah (Al-Masih), and his miracles of healing the blind and raising the dead. Islamic belief holds that Isa is a mighty human prophet and messenger—neither divine (a god) nor crucified—who was raised alive to heaven and will return before the Last Day.",
+        detailedStories: [
+          {
+            source: "Quran (3:45–55, 4:157–158, 5:110–115, 19:16–34)",
+            category: "QURAN",
+            title: "Virgin Birth, Speaking from the Cradle, Miracles & Ascension",
+            text: "Angel Jibril announced to the pure virgin (never married/chaste) Maryam the birth of Isa, a Word from God and the Messiah. Born beneath a palm tree where a stream and fresh dates sustained Maryam, infant Isa spoke from the cradle to defend his mother's honor and declare himself God's servant and prophet. By God's leave, he fashioned a living bird from clay, healed the blind and lepers (people with a skin disease), raised the dead, and called down a table spread from heaven (Al-Ma'idah) for his disciples (Al-Hawariyyun, close followers). Saved from crucifixion (execution on a cross), God raised him alive unto Himself."
+          },
+          {
+            source: "Sahih al-Bukhari & Sahih Muslim",
+            category: "HADITH_TAFSIR",
+            title: "Nearest Prophet to Muhammad & Return Before the Hour",
+            text: "Prophet Muhammad declared: 'Both in this world and in the Hereafter, I am the nearest of all people to Isa son of Maryam; the prophets are paternal (on the father's side) brothers—their mothers are different, but their religion is one.' Authentic Hadith also foretell Isa's descent near the white minaret (tower of a mosque) east of Damascus to establish justice and peace."
+          },
+          {
+            source: "New Testament / Gospels (Matthew, Mark, Luke, John)",
+            category: "NEW_TESTAMENT",
+            title: "Bethlehem, Sermon on the Mount, Parables & Ministry in Galilee and Judea",
+            text: "The Gospels record Jesus's birth in Bethlehem, youth in Nazareth, ethical teachings in the Sermon on the Mount, parables (short moral stories) of mercy and humility, healing of the sick, feeding of multitudes (large crowds), and cleansing of the Jerusalem temple."
+          }
+        ]
+      },
+      {
+        num: 25,
+        dateEra: "570 – 632 CE",
+        eraGroup: "FINAL_ERA",
+        name: "Muhammad",
+        age: "63 years",
+        book: "Quran",
+        bookGroup: "QURAN",
+        location: "Mecca & Medina, Saudi Arabia",
+        references: "Hadith & Sirah literature; pre-Islamic & early Islamic historical chronicles",
+        familySummary: "Wives: Khadijah bint Khuwaylid, Aisha bint Abi Bakr, Hafsah, Umm Salamah, Zainab, and others • Sons: Qasim, Abdullah, Ibrahim • Daughters: Zainab, Ruqayyah, Umm Kulthum, Fatimah",
+        wives: [
+          "Khadijah bint Khuwaylid (first wife, mother of his children except Ibrahim), Sawdah bint Zam'ah, Aisha bint Abi Bakr, Hafsah bint Umar, Zainab bint Khuzaymah, Umm Salamah (Hind), Zainab bint Jahsh, Juwayriyah bint al-Harith, Safiyyah bint Huyayy, Umm Habibah (Ramlah), and Rayhanah/Maria al-Qibtiyyah (mother of Ibrahim) in traditional accounts."
+        ],
+        children: [
+          "Sons (all died young): Qasim, Abdullah (Tayyib/Tahir), and Ibrahim (born to Maria al-Qibtiyyah). Daughters: Zainab, Ruqayyah, Umm Kulthum, and Fatimah (Az-Zahra)."
+        ],
+        characteristics: [
+          "Al-Amin (The Trustworthy), merciful to all creation, just, and one of the five Ulul Azm."
+        ],
+        achievements: [
+          "Received the Quran over 23 years, established a monotheistic community in Medina, and completed prophethood."
+        ],
+        keyDetails: [
+          "Seal of the Prophets (Khatam an-Nabiyyin, final prophet); final messenger sent to all humanity."
+        ],
+        alignmentNote: "Muhammad's life is documented in full historical daylight across the Quran, authenticated (verified as reliable) Hadith collections, early biographies (Sirah), and contemporary (living at the same time) seventh-century Near Eastern chronicles.",
+        detailedStories: [
+          {
+            source: "Quran (17:1, 21:107, 33:40, 48:1–29, 96:1–5)",
+            category: "QURAN",
+            title: "First Revelation at Hira, Mercy to the Worlds & Seal of the Prophets",
+            text: "Sent as a mercy to all worlds (Rahmatan lil-'Alamin) and the final Seal of the Prophets (Khatam an-Nabiyyin), Muhammad received the Quran over 23 years—beginning with 'Read in the name of your Lord who created'—confirming the core monotheistic message of all earlier prophets and completing the faith."
+          },
+          {
+            source: "Sahih al-Bukhari & Sahih Muslim",
+            category: "HADITH_TAFSIR",
+            title: "Cave Hira, Al-Isra' wal-Mi'raj, Hijrah & Farewell Pilgrimage",
+            text: "Sahih collections detail his reputation in Mecca as As-Sadiq Al-Amin (the Truthful, the Trustworthy), the first revelation in Cave Hira in 610 CE, thirteen years of patient perseverance in Mecca, the Night Journey to Jerusalem and ascension (rising upward) through the heavens, the Hijrah (migration to Medina) in 622 CE, the peaceful Conquest of Mecca, and his Farewell Sermon affirming (confirming) human equality and dignity."
+          },
+          {
+            source: "Sirah Ibn Hisham & Al-Tabari's History",
+            category: "HADITH_TAFSIR",
+            title: "Hilf al-Fudul, Constitution of Medina & Transformation of Arabia",
+            text: "Early historical biographies record his youthful participation in the Hilf al-Fudul (League of the Virtuous) to defend the oppressed, his marriage to Khadijah bint Khuwaylid, drafting the pluralistic (including multiple groups/faiths) Constitution of Medina, and unifying (bringing together) the Arabian Peninsula under ethical monotheism before his passing in Medina in 632 CE."
+          },
+          {
+            source: "7th-Century Near Eastern Historical Chronicles",
+            category: "EXTRA_BIBLICAL",
+            title: "Contemporary Non-Muslim Historical Attestations",
+            text: "Seventh-century Syriac, Armenian, and Byzantine sources (such as the Doctrina Jacobi, Thomas the Presbyter, and Sebeos) provide near-contemporary (around the same time) historical corroboration (supporting proof) of Prophet Muhammad's leadership, monotheistic preaching, and the emergence (rising/appearance) of the early Muslim community."
+          }
+        ]
+      }
+    ];
+
+    // Application state
+    const state = {
+      search: "",
+      era: "ALL",
+      book: "ALL",
+      source: "ALL",
+      view: "cards",
+      dark: false,
+      activeProphetNum: null,
+      lastFocusedElement: null
+    };
+
+    // DOM Element references
+    const els = {
+      searchInput: document.getElementById("search-input"),
+      eraFilter: document.getElementById("era-filter"),
+      bookFilter: document.getElementById("book-filter"),
+      sourceFilter: document.getElementById("source-filter"),
+      resetFiltersBtn: document.getElementById("reset-filters-btn"),
+      emptyResetBtn: document.getElementById("empty-reset-btn"),
+      emptyStateBox: document.getElementById("empty-state-box"),
+      visibleCount: document.getElementById("visible-count"),
+      filterSummary: document.getElementById("filter-summary"),
+      cardsView: document.getElementById("cards-view"),
+      timelineView: document.getElementById("timeline-view"),
+      timelineItemsContainer: document.getElementById("timeline-items-container"),
+      tableView: document.getElementById("table-view"),
+      tableBody: document.getElementById("table-body"),
+      viewCardsBtn: document.getElementById("view-cards-btn"),
+      viewTimelineBtn: document.getElementById("view-timeline-btn"),
+      viewTableBtn: document.getElementById("view-table-btn"),
+      themeToggleBtn: document.getElementById("theme-toggle-btn"),
+      themeIcon: document.getElementById("theme-icon"),
+      modal: document.getElementById("prophet-modal"),
+      modalPanel: document.getElementById("prophet-modal-panel"),
+      modalNum: document.getElementById("modal-prophet-num"),
+      modalEra: document.getElementById("modal-prophet-era"),
+      modalTitle: document.getElementById("modal-prophet-title"),
+      modalBody: document.getElementById("modal-prophet-body"),
+      modalCloseBtn: document.getElementById("modal-close-btn"),
+      modalPrevBtn: document.getElementById("modal-prev-btn"),
+      modalNextBtn: document.getElementById("modal-next-btn"),
+      modalPositionIndicator: document.getElementById("modal-position-indicator")
+    };
+
+    /**
+     * Escapes HTML special characters to prevent markup injection.
+     */
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    /**
+     * Filters prophets based on current search text, era filter, book filter, and source tradition filter.
+     */
+    function getFilteredProphets() {
+      const q = state.search.trim().toLowerCase();
+
+      return PROPHETS_DATA.filter((p) => {
+        // Era filter check
+        if (state.era !== "ALL" && p.eraGroup !== state.era) {
+          return false;
+        }
+
+        // Book filter check
+        if (state.book === "HAS_SCRIPTURE" && p.bookGroup === "NONE") {
+          return false;
+        } else if (
+          state.book !== "ALL" &&
+          state.book !== "HAS_SCRIPTURE" &&
+          p.bookGroup !== state.book
+        ) {
+          return false;
+        }
+
+        // Source book tradition check
+        if (state.source !== "ALL") {
+          const hasMatchingSource = p.detailedStories.some(
+            (story) => story.category === state.source
+          );
+          if (!hasMatchingSource) {
+            return false;
+          }
+        }
+
+        // Text search check across summary and detailed story fields
+        if (q) {
+          const storyStrings = p.detailedStories.flatMap((s) => [
+            s.source,
+            s.title,
+            s.text
+          ]);
+          const haystack = [
+            String(p.num),
+            p.dateEra,
+            p.name,
+            p.age,
+            p.book,
+            p.location,
+            p.references,
+            p.familySummary,
+            ...p.wives,
+            ...p.children,
+            p.alignmentNote,
+            ...p.characteristics,
+            ...p.achievements,
+            ...p.keyDetails,
+            ...storyStrings
+          ]
+            .join(" ")
+            .toLowerCase();
+
+          if (!haystack.includes(q)) {
+            return false;
+          }
+        }
+
+        return true;
+      });
+    }
+
+    /**
+     * Renders structured bullet blocks (Characteristics, Achievements, Key Details).
+     */
+    function renderStructuredBullets(prophet, compact = false) {
+      const spacing = compact ? "space-y-1.5 text-xs" : "space-y-2 text-xs sm:text-sm";
+      return `
+        <div class="${spacing}">
+          <div>
+            <p class="font-bold text-emerald-900 dark:text-emerald-300">Characteristics</p>
+            <ul class="list-disc pl-4 text-slate-700 dark:text-slate-300 space-y-0.5">
+              ${prophet.characteristics.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+            </ul>
+          </div>
+          <div>
+            <p class="font-bold text-amber-800 dark:text-amber-300">Achievements</p>
+            <ul class="list-disc pl-4 text-slate-700 dark:text-slate-300 space-y-0.5">
+              ${prophet.achievements.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+            </ul>
+          </div>
+          <div>
+            <p class="font-bold text-slate-900 dark:text-slate-100">Key Details</p>
+            <ul class="list-disc pl-4 text-slate-700 dark:text-slate-300 space-y-0.5">
+              ${prophet.keyDetails.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Builds the full detailed body HTML for a given prophet inside the modal dialog.
+     */
+    function renderModalContent(prophet) {
+      const storiesHtml = prophet.detailedStories
+        .map((story) => {
+          const styleInfo = SOURCE_STYLES[story.category] || SOURCE_STYLES.QURAN;
+          const isHighlightedSource = state.source !== "ALL" && story.category === state.source;
+          const highlightRing = isHighlightedSource ? "ring-2 ring-emerald-500/70" : "";
+
+          return `
+            <article class="p-4 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 ${highlightRing} space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold border ${styleInfo.badgeClass}">
+                  [${escapeHtml(story.source)}]
+                </span>
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                  ${escapeHtml(story.title)}
+                </h4>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                ${escapeHtml(story.text)}
+              </p>
+            </article>
+          `;
+        })
+        .join("");
+
+      return `
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-stone-50 dark:bg-slate-800/60 p-4 rounded-xl border border-stone-200 dark:border-slate-700 text-xs sm:text-sm">
+          <div>
+            <dt class="font-semibold text-slate-500 dark:text-slate-400">Traditional Age</dt>
+            <dd class="font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(prophet.age)}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-500 dark:text-slate-400">Book / Scripture</dt>
+            <dd class="font-bold text-emerald-800 dark:text-emerald-300 mt-0.5">${escapeHtml(prophet.book)}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-500 dark:text-slate-400">City, Country (Modern-Day)</dt>
+            <dd class="font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(prophet.location)}</dd>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3 pt-2 border-t border-stone-200 dark:border-slate-700">
+            <dt class="font-semibold text-slate-500 dark:text-slate-400">References (Other Books &amp; Texts)</dt>
+            <dd class="font-medium text-slate-800 dark:text-slate-200 mt-0.5">${escapeHtml(prophet.references)}</dd>
+          </div>
+        </dl>
+
+        <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/70 space-y-2.5 text-xs sm:text-sm">
+          <h3 class="font-bold text-emerald-950 dark:text-emerald-200">
+            Wives &amp; Children
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <p class="font-semibold text-emerald-900 dark:text-emerald-300">Wives</p>
+              <ul class="list-disc pl-4 text-slate-700 dark:text-slate-300 space-y-1 mt-0.5">
+                ${prophet.wives.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <p class="font-semibold text-amber-900 dark:text-amber-300">Children</p>
+              <ul class="list-disc pl-4 text-slate-700 dark:text-slate-300 space-y-1 mt-0.5">
+                ${prophet.children.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800">
+          ${renderStructuredBullets(prophet, false)}
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 text-xs sm:text-sm text-amber-950 dark:text-amber-200">
+          <span class="font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mr-1.5">Cross-Scriptural Comparison:</span>
+          ${escapeHtml(prophet.alignmentNote)}
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Detailed Narratives &amp; Source Book Attributions (${prophet.detailedStories.length} Sources)
+          </h3>
+          <div class="space-y-3">
+            ${storiesHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Opens the modal for a prophet by number and updates navigation buttons.
+     */
+    function openProphetModal(prophetNum) {
+      const prophet = PROPHETS_DATA.find((p) => p.num === prophetNum);
+      if (!prophet) return;
+
+      if (!state.activeProphetNum && document.activeElement instanceof HTMLElement) {
+        state.lastFocusedElement = document.activeElement;
+      }
+
+      state.activeProphetNum = prophet.num;
+      els.modalNum.textContent = String(prophet.num);
+      els.modalEra.textContent = prophet.dateEra;
+      els.modalTitle.textContent = prophet.name;
+      els.modalBody.innerHTML = renderModalContent(prophet);
+      els.modalBody.scrollTop = 0;
+
+      // Determine previous/next within currently filtered prophets if active, else all 25
+      const filtered = getFilteredProphets();
+      const navPool = filtered.some((p) => p.num === prophet.num) ? filtered : PROPHETS_DATA;
+      const idx = navPool.findIndex((p) => p.num === prophet.num);
+
+      const prevProphet = idx > 0 ? navPool[idx - 1] : null;
+      const nextProphet = idx >= 0 && idx < navPool.length - 1 ? navPool[idx + 1] : null;
+
+      els.modalPrevBtn.disabled = !prevProphet;
+      els.modalNextBtn.disabled = !nextProphet;
+      els.modalPrevBtn.dataset.targetProphet = prevProphet ? String(prevProphet.num) : "";
+      els.modalNextBtn.dataset.targetProphet = nextProphet ? String(nextProphet.num) : "";
+      els.modalPositionIndicator.textContent = `Prophet #${prophet.num} • ${idx + 1} of ${navPool.length} in current view`;
+
+      els.modal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      els.modalCloseBtn.focus();
+    }
+
+    /**
+     * Closes the modal and restores focus to the triggering element.
+     */
+    function closeProphetModal() {
+      if (state.activeProphetNum === null) return;
+      state.activeProphetNum = null;
+      els.modal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+
+      if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
+        state.lastFocusedElement.focus();
+      }
+      state.lastFocusedElement = null;
+    }
+
+    /**
+     * Renders the Cards View.
+     */
+    function renderCards(list) {
+      els.cardsView.innerHTML = list
+        .map(
+          (p) => `
+          <article
+            role="button"
+            tabindex="0"
+            data-open-prophet="${p.num}"
+            aria-label="Open full profile for Prophet ${escapeHtml(p.name)}"
+            class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-600 dark:hover:border-emerald-500 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-600 transition-all flex flex-col justify-between gap-4"
+          >
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-900 text-white font-bold text-sm shrink-0">
+                    ${p.num}
+                  </span>
+                  <div>
+                    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">
+                      ${escapeHtml(p.name)}
+                    </h2>
+                    <p class="text-xs font-semibold text-amber-700 dark:text-amber-400">
+                      ${escapeHtml(p.dateEra)}
+                    </p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-right">
+                  ${escapeHtml(p.book)}
+                </span>
+              </div>
+
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-stone-50 dark:bg-slate-800/60 p-3 rounded-xl border border-stone-200/80 dark:border-slate-700/80 text-xs">
+                <div>
+                  <dt class="font-semibold text-slate-500 dark:text-slate-400">Traditional Age</dt>
+                  <dd class="font-medium text-slate-900 dark:text-slate-100 mt-0.5">${escapeHtml(p.age)}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-slate-500 dark:text-slate-400">City, Country (Modern-Day)</dt>
+                  <dd class="font-medium text-slate-900 dark:text-slate-100 mt-0.5">${escapeHtml(p.location)}</dd>
+                </div>
+                <div class="sm:col-span-2 pt-1.5 border-t border-stone-200/70 dark:border-slate-700/70">
+                  <dt class="font-semibold text-slate-500 dark:text-slate-400">Wives &amp; Children</dt>
+                  <dd class="font-medium text-slate-800 dark:text-slate-200 mt-0.5">${escapeHtml(p.familySummary)}</dd>
+                </div>
+                <div class="sm:col-span-2 pt-1.5 border-t border-stone-200/70 dark:border-slate-700/70">
+                  <dt class="font-semibold text-slate-500 dark:text-slate-400">References (Other Books &amp; Texts)</dt>
+                  <dd class="font-medium text-slate-800 dark:text-slate-200 mt-0.5">${escapeHtml(p.references)}</dd>
+                </div>
+              </dl>
+
+              ${renderStructuredBullets(p, false)}
+            </div>
+
+            <div class="pt-2 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              <span>${p.detailedStories.length} Source Narratives Available</span>
+              <span>View Full Profile →</span>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    /**
+     * Renders the Chronological Timeline View.
+     */
+    function renderTimeline(list) {
+      els.timelineItemsContainer.innerHTML = list
+        .map(
+          (p) => `
+          <div class="relative flex items-start gap-4">
+            <div class="z-10 -ml-6 sm:-ml-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-700 text-white font-bold text-xs flex items-center justify-center ring-4 ring-stone-50 dark:ring-slate-950 shrink-0 mt-1">
+              ${p.num}
+            </div>
+            <article
+              role="button"
+              tabindex="0"
+              data-open-prophet="${p.num}"
+              aria-label="Open full profile for Prophet ${escapeHtml(p.name)}"
+              class="cursor-pointer flex-1 bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm hover:border-emerald-600 dark:hover:border-emerald-500 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-600 transition-all space-y-3"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 dark:border-slate-800 pb-2.5">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                    ${escapeHtml(p.dateEra)}
+                  </span>
+                  <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+                    ${escapeHtml(p.name)}
+                  </h3>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+                    Age: ${escapeHtml(p.age)}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-semibold">
+                    ${escapeHtml(p.book)}
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-400">
+                <p><span class="font-semibold text-slate-800 dark:text-slate-200">City, Country (Modern-Day):</span> ${escapeHtml(p.location)}</p>
+                <p><span class="font-semibold text-slate-800 dark:text-slate-200">Wives &amp; Children:</span> ${escapeHtml(p.familySummary)}</p>
+                <p class="md:col-span-2"><span class="font-semibold text-slate-800 dark:text-slate-200">References:</span> ${escapeHtml(p.references)}</p>
+              </div>
+
+              ${renderStructuredBullets(p, false)}
+
+              <div class="pt-2 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                <span>${p.detailedStories.length} Source Narratives Available</span>
+                <span>View Full Profile →</span>
+              </div>
+            </article>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    /**
+     * Renders the Table View where clicking any row opens the prophet's modal.
+     */
+    function renderTable(list) {
+      els.tableBody.innerHTML = list
+        .map(
+          (p) => `
+          <tr
+            role="button"
+            tabindex="0"
+            data-open-prophet="${p.num}"
+            aria-label="Open full profile for Prophet ${escapeHtml(p.name)}"
+            class="cursor-pointer hover:bg-emerald-50/60 dark:hover:bg-slate-800/70 focus:outline-none focus:bg-emerald-50/60 align-top transition-colors"
+          >
+            <td class="py-3 px-3 font-bold text-center text-emerald-800 dark:text-emerald-300">${p.num}</td>
+            <td class="py-3 px-3 font-medium text-slate-800 dark:text-slate-200">${escapeHtml(p.dateEra)}</td>
+            <td class="py-3 px-3 font-bold text-emerald-900 dark:text-emerald-300 underline decoration-emerald-600/40 underline-offset-2">${escapeHtml(p.name)}</td>
+            <td class="py-3 px-3 text-slate-700 dark:text-slate-300">${escapeHtml(p.age)}</td>
+            <td class="py-3 px-3 font-semibold text-emerald-800 dark:text-emerald-300">${escapeHtml(p.book)}</td>
+            <td class="py-3 px-3 text-slate-700 dark:text-slate-300">${escapeHtml(p.location)}</td>
+            <td class="py-3 px-3 text-slate-700 dark:text-slate-300">${escapeHtml(p.familySummary)}</td>
+            <td class="py-3 px-3 text-slate-700 dark:text-slate-300">${escapeHtml(p.references)}</td>
+            <td class="py-3 px-3">${renderStructuredBullets(p, true)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    /**
+     * Updates view visibility, counts, and active tab styling.
+     */
+    function updateUI() {
+      const filtered = getFilteredProphets();
+      els.visibleCount.textContent = String(filtered.length);
+
+      const parts = [];
+      if (state.era !== "ALL") parts.push(`Era: ${els.eraFilter.options[els.eraFilter.selectedIndex].text}`);
+      if (state.book !== "ALL") parts.push(`Book: ${els.bookFilter.options[els.bookFilter.selectedIndex].text}`);
+      if (state.source !== "ALL") parts.push(`Source: ${els.sourceFilter.options[els.sourceFilter.selectedIndex].text}`);
+      if (state.search.trim()) parts.push(`Search: "${state.search.trim()}"`);
+
+      els.filterSummary.textContent =
+        parts.length > 0
+          ? `Showing ${filtered.length} of 25 prophets (${parts.join(" • ")})`
+          : "Showing all 25 prophets named in the Quran.";
+
+      const isEmpty = filtered.length === 0;
+      els.emptyStateBox.classList.toggle("hidden", !isEmpty);
+
+      els.cardsView.classList.toggle("hidden", isEmpty || state.view !== "cards");
+      els.timelineView.classList.toggle("hidden", isEmpty || state.view !== "timeline");
+      els.tableView.classList.toggle("hidden", isEmpty || state.view !== "table");
+
+      // Update active view button styles
+      const activeClasses = ["bg-emerald-700", "text-white", "shadow-sm"];
+      const inactiveClasses = ["text-slate-700", "dark:text-slate-300", "hover:bg-white/60", "dark:hover:bg-slate-700/60"];
+
+      [
+        [els.viewCardsBtn, state.view === "cards"],
+        [els.viewTimelineBtn, state.view === "timeline"],
+        [els.viewTableBtn, state.view === "table"]
+      ].forEach(([btn, isActive]) => {
+        btn.classList.remove(...activeClasses, ...inactiveClasses);
+        btn.classList.add(...(isActive ? activeClasses : inactiveClasses));
+      });
+
+      if (!isEmpty) {
+        if (state.view === "cards") renderCards(filtered);
+        if (state.view === "timeline") renderTimeline(filtered);
+        if (state.view === "table") renderTable(filtered);
+      }
+    }
+
+    /**
+     * Resets all search and filter controls.
+     */
+    function resetFilters() {
+      state.search = "";
+      state.era = "ALL";
+      state.book = "ALL";
+      state.source = "ALL";
+      els.searchInput.value = "";
+      els.eraFilter.value = "ALL";
+      els.bookFilter.value = "ALL";
+      els.sourceFilter.value = "ALL";
+      updateUI();
+    }
+
+    /**
+     * Toggles dark/light mode safely.
+     */
+    function setDarkMode(enableDark) {
+      state.dark = enableDark;
+      document.documentElement.classList.toggle("dark", enableDark);
+      els.themeIcon.textContent = enableDark ? "Light" : "Dark";
+    }
+
+    // Event Listeners
+    els.searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      updateUI();
+    });
+
+    els.eraFilter.addEventListener("change", (e) => {
+      state.era = e.target.value;
+      updateUI();
+    });
+
+    els.bookFilter.addEventListener("change", (e) => {
+      state.book = e.target.value;
+      updateUI();
+    });
+
+    els.sourceFilter.addEventListener("change", (e) => {
+      state.source = e.target.value;
+      updateUI();
+    });
+
+    els.resetFiltersBtn.addEventListener("click", resetFilters);
+    els.emptyResetBtn.addEventListener("click", resetFilters);
+
+    els.viewCardsBtn.addEventListener("click", () => {
+      state.view = "cards";
+      updateUI();
+    });
+
+    els.viewTimelineBtn.addEventListener("click", () => {
+      state.view = "timeline";
+      updateUI();
+    });
+
+    els.viewTableBtn.addEventListener("click", () => {
+      state.view = "table";
+      updateUI();
+    });
+
+    els.themeToggleBtn.addEventListener("click", () => {
+      setDarkMode(!state.dark);
+    });
+
+    // Modal controls
+    els.modalCloseBtn.addEventListener("click", closeProphetModal);
+
+    els.modal.addEventListener("click", (e) => {
+      if (e.target === els.modal) {
+        closeProphetModal();
+      }
+    });
+
+    els.modalPrevBtn.addEventListener("click", () => {
+      const targetNum = Number(els.modalPrevBtn.dataset.targetProphet);
+      if (!Number.isNaN(targetNum) && targetNum > 0) {
+        openProphetModal(targetNum);
+      }
+    });
+
+    els.modalNextBtn.addEventListener("click", () => {
+      const targetNum = Number(els.modalNextBtn.dataset.targetProphet);
+      if (!Number.isNaN(targetNum) && targetNum > 0) {
+        openProphetModal(targetNum);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (state.activeProphetNum !== null && e.key === "Escape") {
+        e.preventDefault();
+        closeProphetModal();
+      }
+    });
+
+    // Event delegation for opening a prophet modal from Cards, Timeline, or Table views
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open-prophet]");
+      if (trigger) {
+        const prophetNum = Number(trigger.getAttribute("data-open-prophet"));
+        if (!Number.isNaN(prophetNum)) {
+          openProphetModal(prophetNum);
+        }
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const trigger = e.target.closest("[data-open-prophet]");
+        if (trigger) {
+          e.preventDefault();
+          const prophetNum = Number(trigger.getAttribute("data-open-prophet"));
+          if (!Number.isNaN(prophetNum)) {
+            openProphetModal(prophetNum);
+          }
+        }
+      }
+    });
+
+    // Initialize theme preference & render initial view on load
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const prefersDark =
+          window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        setDarkMode(prefersDark);
+      } catch (err) {
+        setDarkMode(false);
+      }
+      updateUI();
+    });
+  </script>
+</body>
+</html>

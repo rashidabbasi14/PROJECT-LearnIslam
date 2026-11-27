@@ -1,0 +1,48 @@
+{
+  "num": 10,
+  "dateEra": "c. 1800 – 1650 BCE",
+  "eraGroup": "PATRIARCHAL",
+  "name": "Yaqub",
+  "age": "~147 years",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Hebron, Palestine & Goshen, Egypt",
+  "references": "Genesis (Jacob / Israel); Book of Jubilees",
+  "familySummary": "Wives: Leah, Rachel, Bilhah, Zilpah • Children: Twelve sons (including Yusuf and Binyamin / Benjamin) and a daughter (Dinah)",
+  "wives": [
+    "Leah and Rachel (daughters of Laban in Genesis), along with Bilhah and Zilpah."
+  ],
+  "children": [
+    "Twelve sons—Reuben, Simeon, Levi, Judah, Dan, Naphtali, Gad, Asher, Issachar, Zebulun, Yusuf (Joseph), and Binyamin (Benjamin)—plus a daughter, Dinah."
+  ],
+  "characteristics": [
+    "Patient in sorrow, perceptive (quick to understand/insightful), and devoted to his family."
+  ],
+  "achievements": [
+    "Ancestor of the twelve tribes of Israel (Bani Isra'il) and preserver (keeper/protector) of monotheism."
+  ],
+  "keyDetails": [
+    "Endured prolonged (long-lasting) grief (deep sadness) after Yusuf's separation before reuniting with him in Egypt."
+  ],
+  "alignmentNote": "Both the Quran and Genesis present Yaqub (also titled Isra'il) as father of the twelve sons from whom the twelve tribes descended, his deep grief over Yusuf, and his final migration to Egypt.",
+  "detailedStories": [
+    {
+      "source": "Quran (2:132–133, 12:4–100, 38:45–47)",
+      "category": "QURAN",
+      "title": "Beautiful Patience (Sabrun Jamil) & Deathbed Covenant of Tawhid",
+      "text": "When his elder sons brought Yusuf's blood-stained shirt claiming a wolf devoured (ate up) him, Yaqub responded with 'beautiful patience' (Sabrun Jamil) and wept until his eyes turned white with grief, yet never lost hope in God's mercy. Upon receiving Yusuf's shirt from Egypt, his sight was restored. On his deathbed, Yaqub gathered his sons to confirm they would worship the One God of Ibrahim, Ismail, and Ishaq."
+    },
+    {
+      "source": "Tafsir Ibn Kathir & Qisas al-Anbiya",
+      "category": "HADITH_TAFSIR",
+      "title": "Meaning of the Title 'Isra'il' & Dietary Vow",
+      "text": "Islamic exegetes (scholars who explain scripture) explain the name Isra'il as 'Servant of God' (Abdullah) and note that Yaqub voluntarily (by free choice) abstained (stayed away) from camel meat and milk due to sciatic pain (referenced in Quran 3:93), which his descendants later treated as religious law."
+    },
+    {
+      "source": "Torah / Genesis (Chapters 25–35, 46–50)",
+      "category": "TORAH",
+      "title": "Vision at Bethel, Twelve Sons & Blessing the Tribes in Egypt",
+      "text": "Genesis records Jacob's vision of a ladder reaching heaven at Bethel, his years in Haran with Leah and Rachel, his renaming as Israel, his descent to Goshen in Egypt during the famine (severe food shortage), his prophetic blessings over his twelve sons, and his burial in Hebron."
+    }
+  ]
+}

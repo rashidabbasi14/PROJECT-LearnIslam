@@ -1,0 +1,48 @@
+{
+  "num": 22,
+  "dateEra": "c. 1st Century BCE – 1st Century CE",
+  "eraGroup": "ISRAELITE_KINGS",
+  "name": "Zakariya",
+  "age": "~100 – 120 years",
+  "book": "None (followed Tawrat)",
+  "bookGroup": "NONE",
+  "location": "Jerusalem, Palestine",
+  "references": "Gospel of Luke (Zechariah, New Testament)",
+  "familySummary": "Wife: Elizabeth / Ishba' • Son: Yahya (John the Baptist)",
+  "wives": [
+    "Elizabeth (Ishba' in traditional lore) — of the priestly line of Harun."
+  ],
+  "children": [
+    "Yahya (John the Baptist)."
+  ],
+  "characteristics": [
+    "Humble, persistent (continuing firmly) in prayer, and faithful to temple duties."
+  ],
+  "achievements": [
+    "Cared for Maryam in the sanctuary and raised Yahya in righteousness."
+  ],
+  "keyDetails": [
+    "Prayed for an heir (person who inherits/succeeds) in old age despite his wife's barrenness (inability to bear children)."
+  ],
+  "alignmentNote": "Both the Quran and the Gospel of Luke closely align (agree) on Zakariya/Zechariah's temple service in Jerusalem, his prayer in old age, the angelic announcement of Yahya/John's birth, and his three-day sign of silence.",
+  "detailedStories": [
+    {
+      "source": "Quran (3:37–41, 19:2–11, 21:89–90)",
+      "category": "QURAN",
+      "title": "Guardian of Maryam, Secret Prayer in the Mihrab & Birth of Yahya",
+      "text": "Selected by casting reed pens in the Jordan River to become the guardian of young Maryam in the Jerusalem sanctuary, Zakariya noticed she miraculously received out-of-season fruits in her prayer chamber (mihrab). Inspired by God's limitless power, he prayed secretly despite his white hair and his wife's barrenness for a righteous heir. Angels announced the birth of Yahya and gave Zakariya the sign of not speaking to people for three days except by gesture (hand/body movement)."
+    },
+    {
+      "source": "Sahih Muslim & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "Carpentry Trade & Steadfast Patience",
+      "text": "Sahih Muslim records Prophet Muhammad noting that Zakariya was a carpenter (woodworker) who earned his livelihood (income/living) by his own craft. Classical tafsir traditions also mention that Zakariya endured persecution (harsh mistreatment for beliefs) in his final years while upholding divine truth."
+    },
+    {
+      "source": "New Testament / Gospel of Luke (1:5–25, 57–80)",
+      "category": "NEW_TESTAMENT",
+      "title": "Incense Offering in the Temple, Gabriel's Announcement & the Benedictus",
+      "text": "Luke's Gospel recounts Zechariah and Elizabeth's righteousness, Angel Gabriel appearing beside the altar of incense to foretell John's birth, Zechariah's temporary muteness (inability to speak) until the child's naming day, and his prophetic hymn of praise."
+    }
+  ]
+}

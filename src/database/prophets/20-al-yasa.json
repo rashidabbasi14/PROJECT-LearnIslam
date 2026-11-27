@@ -1,0 +1,48 @@
+{
+  "num": 20,
+  "dateEra": "c. 9th – 8th Century BCE",
+  "eraGroup": "ISRAELITE_KINGS",
+  "name": "Al-Yasa",
+  "age": "~90+ years",
+  "book": "None (followed Tawrat)",
+  "bookGroup": "NONE",
+  "location": "Samaria / Jericho, Palestine",
+  "references": "2 Kings (Elisha)",
+  "familySummary": "Wives & Children: Not specified in sources",
+  "wives": [
+    "Not specified in Quranic or Biblical sources."
+  ],
+  "children": [
+    "Not specified in Quranic or Biblical sources."
+  ],
+  "characteristics": [
+    "Steadfast (firm and loyal), humble, and devoted to continuing his teacher's mission."
+  ],
+  "achievements": [
+    "Carried forward Ilyas's call to monotheism among the Israelites."
+  ],
+  "keyDetails": [
+    "Mentioned alongside other righteous prophets in the Quran as chosen and guided."
+  ],
+  "alignmentNote": "Both Islamic sources and 2 Kings present Al-Yasa/Elisha as the faithful disciple (student/follower) and prophetic successor (one who takes over a role) to Ilyas/Elijah among the Israelites.",
+  "detailedStories": [
+    {
+      "source": "Quran (6:86, 38:48)",
+      "category": "QURAN",
+      "title": "Preferred Above the Worlds & Among the Best",
+      "text": "The Quran honors Al-Yasa twice: grouping him with Ismail, Yunus, and Lut as prophets whom God favored above the worlds, and alongside Ismail and Dhul-Kifl among the best of God's servants."
+    },
+    {
+      "source": "Tafsir Ibn Kathir & Al-Tabari",
+      "category": "HADITH_TAFSIR",
+      "title": "Succeeding Ilyas in Guiding Bani Isra'il",
+      "text": "Classical historians record that Al-Yasa ibn Akhtub accompanied Ilyas throughout his trials, succeeded him as prophet over the northern Israelites, and upheld (supported and kept) the teachings of the Tawrat for decades."
+    },
+    {
+      "source": "Hebrew Bible / 2 Kings (Chapters 2–9, 13)",
+      "category": "HEBREW_BIBLE",
+      "title": "Purifying the Waters of Jericho, Miracles of Provision & Healing",
+      "text": "2 Kings chronicles Elisha receiving a double portion of Elijah's prophetic spirit, purifying (cleaning/making pure) Jericho's bitter spring, multiplying a poor widow's oil, restoring a Shunammite woman's son, and healing the Aramean commander Naaman of leprosy (a chronic skin disease) in the Jordan River."
+    }
+  ]
+}

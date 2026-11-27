@@ -1,0 +1,48 @@
+{
+  "num": 21,
+  "dateEra": "c. 8th Century BCE",
+  "eraGroup": "ISRAELITE_KINGS",
+  "name": "Yunus",
+  "age": "Not specified in sources",
+  "book": "None (followed Tawrat)",
+  "bookGroup": "NONE",
+  "location": "Nineveh (Mosul), Iraq",
+  "references": "Book of Jonah (Hebrew Bible); Matthew / Luke (New Testament)",
+  "familySummary": "Wives & Children: Not specified in sources",
+  "wives": [
+    "Not specified in Quranic or Biblical sources."
+  ],
+  "children": [
+    "Not specified in Quranic or Biblical sources."
+  ],
+  "characteristics": [
+    "Sincere in repentance and deeply mindful (aware) of God's mercy."
+  ],
+  "achievements": [
+    "Returned to Nineveh and guided over 100,000 people to faith."
+  ],
+  "keyDetails": [
+    "Swallowed by a great fish after departing early; his people's repentance averted (turned away/prevented) punishment."
+  ],
+  "alignmentNote": "Both the Quran and the Book of Jonah narrate Yunus/Jonah's departure by ship, being cast overboard during a storm, survival inside a great fish, and the wholesale (entire/complete) repentance of Nineveh's over 100,000 inhabitants.",
+  "detailedStories": [
+    {
+      "source": "Quran (10:98, 21:87–88, 37:139–148, 68:48–50)",
+      "category": "QURAN",
+      "title": "Dhun-Nun, Prayer in the Three Darknesses & Salvation of Nineveh",
+      "text": "Frustrated by his people's stubbornness in Nineveh, Yunus departed before receiving divine permission and boarded a laden (heavily loaded) ship. When lots (random choices/draws) were cast during a storm, Yunus was thrown into the sea and swallowed by a great fish. Inside the triple darkness of night, sea, and the whale's belly, he cried out: 'There is no deity except You; exalted (glorified/high above all) are You. Indeed, I have been of the wrongdoers.' God cast him onto a barren shore, shaded him with a gourd plant (yaqtin, squash/pumpkin-like vine), and sent him back to Nineveh, where over 100,000 people believed."
+    },
+    {
+      "source": "Sahih al-Bukhari & Sunan at-Tirmidhi",
+      "category": "HADITH_TAFSIR",
+      "title": "Humility of Prophet Muhammad & the Supplication of Yunus",
+      "text": "Prophet Muhammad taught: 'No servant should say that I am better than Yunus ibn Matta,' emphasizing prophetic humility. He also affirmed that no Muslim calls upon God with the prayer of Dhun-Nun in distress except that God answers them."
+    },
+    {
+      "source": "Hebrew Bible / Book of Jonah (Chapters 1–4)",
+      "category": "HEBREW_BIBLE",
+      "title": "Flight Toward Tarshish, Three Days in the Fish & Nineveh's Fast",
+      "text": "The Book of Jonah recounts Jonah boarding a ship for Tarshish, spending three days and nights inside a great fish, preaching through the vast city of Nineveh whose king and populace (general population) fasted in sackcloth (coarse mourning cloth), and learning a lesson of divine compassion from a shade-giving vine."
+    }
+  ]
+}

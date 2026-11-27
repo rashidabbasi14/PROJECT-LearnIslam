@@ -1,0 +1,48 @@
+{
+  "num": 24,
+  "dateEra": "c. 4 BCE – 30 CE",
+  "eraGroup": "FINAL_ERA",
+  "name": "Isa",
+  "age": "~33 years (before ascension)",
+  "book": "Injil (Gospel)",
+  "bookGroup": "INJIL",
+  "location": "Bethlehem, Nazareth & Jerusalem, Palestine",
+  "references": "Gospels & Epistles (Jesus in New Testament)",
+  "familySummary": "Wives & Children: None / Unmarried in Islamic and Gospel accounts",
+  "wives": [
+    "None / unmarried in Islamic and Gospel accounts."
+  ],
+  "children": [
+    "None."
+  ],
+  "characteristics": [
+    "Masih (Messiah, anointed/blessed messenger), blessed, compassionate, and one of the five Ulul Azm."
+  ],
+  "achievements": [
+    "Received the Injil, called people to worship God alone, and performed miracles by God's leave (permission)."
+  ],
+  "keyDetails": [
+    "Born miraculously to Maryam without a human father; spoke in the cradle and was raised alive to heaven."
+  ],
+  "alignmentNote": "Both the Quran and the Gospels affirm Isa/Jesus's virgin birth to Maryam, his title as Messiah (Al-Masih), and his miracles of healing the blind and raising the dead. Islamic belief holds that Isa is a mighty human prophet and messenger—neither divine (a god) nor crucified—who was raised alive to heaven and will return before the Last Day.",
+  "detailedStories": [
+    {
+      "source": "Quran (3:45–55, 4:157–158, 5:110–115, 19:16–34)",
+      "category": "QURAN",
+      "title": "Virgin Birth, Speaking from the Cradle, Miracles & Ascension",
+      "text": "Angel Jibril announced to the pure virgin (never married/chaste) Maryam the birth of Isa, a Word from God and the Messiah. Born beneath a palm tree where a stream and fresh dates sustained Maryam, infant Isa spoke from the cradle to defend his mother's honor and declare himself God's servant and prophet. By God's leave, he fashioned a living bird from clay, healed the blind and lepers (people with a skin disease), raised the dead, and called down a table spread from heaven (Al-Ma'idah) for his disciples (Al-Hawariyyun, close followers). Saved from crucifixion (execution on a cross), God raised him alive unto Himself."
+    },
+    {
+      "source": "Sahih al-Bukhari & Sahih Muslim",
+      "category": "HADITH_TAFSIR",
+      "title": "Nearest Prophet to Muhammad & Return Before the Hour",
+      "text": "Prophet Muhammad declared: 'Both in this world and in the Hereafter, I am the nearest of all people to Isa son of Maryam; the prophets are paternal (on the father's side) brothers—their mothers are different, but their religion is one.' Authentic Hadith also foretell Isa's descent near the white minaret (tower of a mosque) east of Damascus to establish justice and peace."
+    },
+    {
+      "source": "New Testament / Gospels (Matthew, Mark, Luke, John)",
+      "category": "NEW_TESTAMENT",
+      "title": "Bethlehem, Sermon on the Mount, Parables & Ministry in Galilee and Judea",
+      "text": "The Gospels record Jesus's birth in Bethlehem, youth in Nazareth, ethical teachings in the Sermon on the Mount, parables (short moral stories) of mercy and humility, healing of the sick, feeding of multitudes (large crowds), and cleansing of the Jerusalem temple."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "num": 2,
+  "dateEra": "Pre-history",
+  "eraGroup": "PREHISTORY",
+  "name": "Idris",
+  "age": "~365 years (before being raised)",
+  "book": "Scrolls (Suhuf)",
+  "bookGroup": "SUHUF",
+  "location": "Babylon, Iraq / Memphis, Egypt",
+  "references": "Genesis (Enoch); 1 Enoch; Book of Jubilees",
+  "familySummary": "Wives: Not specified in sources • Children: Methuselah (in Genesis Enoch tradition); others unspecified",
+  "wives": [
+    "Not specified in Quranic or classical Islamic sources."
+  ],
+  "children": [
+    "Not specified in Quranic sources; associated with Methuselah in the Enochic/Genesis tradition."
+  ],
+  "characteristics": [
+    "Deeply truthful, patient, and devoted (loyal and dedicated) to worship."
+  ],
+  "achievements": [
+    "Among the earliest to write with a pen, study astronomy (the science of stars and planets) and mathematics, and teach moral law."
+  ],
+  "keyDetails": [
+    "Elevated (lifted up) by God to a high station; closely associated with Enoch in Judeo-Christian traditions."
+  ],
+  "alignmentNote": "Both Islamic tradition and Genesis emphasize (highlight as important) Idris/Enoch's extraordinary righteousness (moral goodness) and unique elevation by God rather than an ordinary earthly departure.",
+  "detailedStories": [
+    {
+      "source": "Quran (19:56–57, 21:85)",
+      "category": "QURAN",
+      "title": "A Man of Truth & Elevation to a High Station",
+      "text": "The Quran praises Idris as a Siddiq (man of profound truth) and a prophet whom God raised to a lofty (very high) station (makanan 'aliyyan), grouping him among the steadfast (firm and loyal) and patient servants."
+    },
+    {
+      "source": "Sahih Muslim & Tafsir Ibn Kathir",
+      "category": "HADITH_TAFSIR",
+      "title": "Encounter in the Fourth Heaven & Pioneer of Arts",
+      "text": "During the Night Journey (Al-Isra' wal-Mi'raj), Prophet Muhammad met Idris in the fourth heaven, where Idris welcomed him warmly. Classical commentators (scholars who explain texts) note Idris was the first human to write with a reed pen, sew garments instead of wearing raw skins, and study the movements of celestial (of the sky or outer space) bodies."
+    },
+    {
+      "source": "Torah / Genesis (5:18–24)",
+      "category": "TORAH",
+      "title": "Enoch Walked with God",
+      "text": "Genesis places Enoch in the seventh generation from Adam as the father of Methuselah, stating that he walked faithfully with God for 365 years and then was no more, because God took him."
+    },
+    {
+      "source": "1 Enoch & Book of Jubilees",
+      "category": "EXTRA_BIBLICAL",
+      "title": "Heavenly Visions, Calendars & Cosmic Wisdom",
+      "text": "Ancient Enochic literature (writings) portrays him as a righteous scribe (writer/recorder) who received revelations (messages revealed by God) on the solar (sun-based) calendar, astronomy, ethics (moral rules), and divine (from God) judgment against corruption (dishonesty and moral decay) prior (before) to the Flood."
+    }
+  ]
+}

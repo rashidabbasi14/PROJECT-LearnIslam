@@ -1,0 +1,54 @@
+{
+  "num": 3,
+  "dateEra": "Pre-history",
+  "eraGroup": "PREHISTORY",
+  "name": "Nuh",
+  "age": "~950+ years (preached for 950 years)",
+  "book": "None",
+  "bookGroup": "NONE",
+  "location": "Kufa / Mesopotamia, Iraq",
+  "references": "Genesis (Noah); Epic of Gilgamesh (flood parallel); 1 Enoch",
+  "familySummary": "Wife: Unnamed (disbelieving) • Sons: Ham, Sam, Yafith, and the son who refused the Ark",
+  "wives": [
+    "Unnamed wife in the Quran who rejected faith and perished in the flood."
+  ],
+  "children": [
+    "Sons: Sam (Shem), Ham, and Yafith (Japheth) who survived, plus a fourth son who refused to board the Ark and drowned."
+  ],
+  "characteristics": [
+    "Persevering (continuing despite difficulty), grateful servant, and one of the five Ulul Azm (Prophets of Strong Will)."
+  ],
+  "achievements": [
+    "Preached monotheism (belief in one God) for 950 years; constructed the Ark and preserved believers and pairs of creatures."
+  ],
+  "keyDetails": [
+    "His son refused to board and perished (died) in the flood; the Ark came to rest on Mount Judi."
+  ],
+  "alignmentNote": "Both the Quran and Genesis depict (show or describe) Nuh/Noah building an ark by divine (from God) command to survive a cataclysmic (disastrous and widespread) flood. The Quran uniquely highlights his 950-year preaching mission, his dialogue (conversation) with his disbelieving son, and the Ark resting on Mount Judi.",
+  "detailedStories": [
+    {
+      "source": "Quran (11:25–48, 71:1–28)",
+      "category": "QURAN",
+      "title": "950 Years of Da'wah, Construction of the Ark & the Flood",
+      "text": "Nuh called his people night and day, privately and publicly, for 950 years against worshipping ancient idols (statues worshipped as gods: Wadd, Suwa', Yaghuth, Ya'uq, Nasr). Mocked by the elite (wealthy/powerful leaders) as he built the Ark inland, he boarded the believers and pairs of every species (type of living thing) when water gushed from the earth and sky. His estranged (separated or distant) son refused to board, believing a mountain would save him, and drowned."
+    },
+    {
+      "source": "Sahih al-Bukhari & Tafsir al-Tabari",
+      "category": "HADITH_TAFSIR",
+      "title": "First Messenger to Idolaters & Second Father of Humanity",
+      "text": "Hadith on the Day of Resurrection identify Nuh as the first messenger sent specifically to confront idol worship on Earth. Tafsir (Quranic explanation) traditions record that the Ark landed on Mount Judi (near modern-day Cizre/Mesopotamia) on the 10th of Muharram ('Ashura), after which humanity spread through his three surviving sons: Sam, Ham, and Yafith."
+    },
+    {
+      "source": "Torah / Genesis (Chapters 6–9)",
+      "category": "TORAH",
+      "title": "The Gopher-Wood Ark, Raven and Dove & Rainbow Covenant",
+      "text": "Genesis describes Noah building a three-decked ark coated with pitch (sticky tar/resin), enduring forty days and nights of rain, sending out a raven and a dove to test for dry land, resting on the mountains of Ararat, and receiving the rainbow as a sign of God's covenant (solemn promise)."
+    },
+    {
+      "source": "Epic of Gilgamesh (Tablet XI)",
+      "category": "EXTRA_BIBLICAL",
+      "title": "Ancient Mesopotamian Flood Parallel",
+      "text": "One of the world's oldest literary works recounts a great deluge (massive flood) survived by Utnapishtim in a reed-and-timber vessel stocked with animals, attesting (proving/confirming) to the deep historical memory of a catastrophic (disastrous) Mesopotamian flood."
+    }
+  ]
+}
