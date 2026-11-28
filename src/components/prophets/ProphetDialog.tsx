@@ -101,6 +101,7 @@ export default function ProphetDialog({ prophet, onClose, onNavigate, allProphet
             </section>
 
             <section className={styles.familyGrid} aria-label="Family details">
+              <div className={styles.familyCard}><h3>Parents</h3><ul>{prophet.parents.map((item) => <li key={item}>{item}</li>)}</ul></div>
               <div className={styles.familyCard}><h3>Wives &amp; spouses</h3><ul>{prophet.wives.map((item) => <li key={item}>{item}</li>)}</ul></div>
               <div className={styles.familyCard}><h3>Children</h3><ul>{prophet.children.map((item) => <li key={item}>{item}</li>)}</ul></div>
             </section>

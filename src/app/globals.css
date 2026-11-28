@@ -16,18 +16,18 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #121d19;
-  --surface: #1b2823;
-  --surface-soft: #22322b;
-  --ink: #eff2ec;
-  --ink-soft: #a9b7ae;
-  --line: #34443c;
-  --green: #91cfac;
-  --green-deep: #c3e6cd;
-  --green-wash: #203b30;
-  --gold: #e2b66d;
-  --gold-wash: #423728;
-  --shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+  --paper: #090b09;
+  --surface: #121512;
+  --surface-soft: #1b1f1b;
+  --ink: #f0f3ef;
+  --ink-soft: #a8b0aa;
+  --line: #2a302b;
+  --green: #8fd3a0;
+  --green-deep: #b1e4bd;
+  --green-wash: #17251b;
+  --gold: #8fd3a0;
+  --gold-wash: #17251b;
+  --shadow: 0 18px 55px rgba(0, 0, 0, 0.42);
 }
 
 * {

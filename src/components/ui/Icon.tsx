@@ -16,7 +16,9 @@ export type IconName =
   | "arrow"
   | "filter"
   | "quote"
-  | "mark";
+  | "mark"
+  | "menu"
+  | "branch";
 
 const drawings: Record<IconName, ReactNode> = {
   spark: <><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" /><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z" /></>,
@@ -35,6 +37,8 @@ const drawings: Record<IconName, ReactNode> = {
   filter: <><path d="M4 5h16M7 12h10m-7 7h4" /><circle cx="8" cy="5" r="1.5" /><circle cx="15" cy="12" r="1.5" /></>,
   quote: <><path d="M5 11h5v8H3v-5c0-4 2-7 6-9M16 11h5v8h-7v-5c0-4 2-7 6-9" /></>,
   mark: <><path d="M12 3 5 7v5c0 4.4 3 7.3 7 9 4-1.7 7-4.6 7-9V7l-7-4Z" /><path d="m9 12 2 2 4-4" /></>,
+  menu: <><path d="M4 6h16M4 12h16M4 18h16" /></>,
+  branch: <><circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="8" r="2.5" /><circle cx="6" cy="18" r="2.5" /><path d="M6 8.5v7M8.5 18H13a5 5 0 0 0 5-5v-2.5" /></>,
 };
 
 type IconProps = SVGProps<SVGSVGElement> & { name: IconName; size?: number };

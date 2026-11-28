@@ -9,8 +9,8 @@ import type { Prophet, ThemeMode, ViewMode } from "@/types/prophet";
 import Icon from "@/components/ui/Icon";
 import { giveFeedback } from "@/lib/feedback";
 import { ProphetCard } from "./ProphetCard";
-import TimelineEntry from "./TimelineEntry";
 import ProphetTable from "./ProphetTable";
+import ProphetTimeline from "./ProphetTimeline";
 import ProphetDialog from "./ProphetDialog";
 import { noteClassName, sourceClassName } from "./presentation";
 import styles from "./prophets.module.css";
@@ -27,6 +27,7 @@ export default function ProphetExplorer() {
   const [scripture, setScripture] = useState("ALL");
   const [source, setSource] = useState("ALL");
   const [view, setView] = useState<ViewMode>("cards");
+  const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [themeReady, setThemeReady] = useState(false);
   const [activeProphet, setActiveProphet] = useState<Prophet | null>(null);
@@ -47,6 +48,14 @@ export default function ProphetExplorer() {
     setTheme(initialTheme);
     document.documentElement.dataset.theme = initialTheme;
     setThemeReady(true);
+  }, []);
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSidebarExpanded(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
   }, []);
 
   useEffect(() => {
@@ -135,6 +144,11 @@ export default function ProphetExplorer() {
     giveFeedback();
   }
 
+  function toggleSidebar() {
+    setSidebarExpanded((expanded) => !expanded);
+    giveFeedback();
+  }
+
   const handleSearch = (event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value);
 
   return (
@@ -149,18 +163,40 @@ export default function ProphetExplorer() {
             <a href="#library">Explore</a>
             <a href="#notes">Scholarly notes</a>
           </nav>
+        </div>
+      </header>
+
+      {sidebarExpanded && <button className={styles.sidebarBackdrop} type="button" aria-label="Close sidebar" onClick={() => setSidebarExpanded(false)} />}
+      <aside id="site-sidebar" className={`${styles.sidebar} ${sidebarExpanded ? styles.sidebarExpanded : ""}`} aria-label="Site sidebar">
+        <button
+          className={styles.menuButton}
+          type="button"
+          aria-label={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
+          aria-expanded={sidebarExpanded}
+          aria-controls="site-sidebar"
+          onClick={toggleSidebar}
+        >
+          <Icon name="menu" size={19} />
+        </button>
+        <nav className={styles.sidebarNav}>
+          <a className={styles.sidebarLink} href="#library" title={sidebarExpanded ? undefined : "Prophets History"} onClick={() => setSidebarExpanded(false)}>
+            <Icon name="book" size={19} />
+            <span>Prophets History</span>
+          </a>
+        </nav>
+        <div className={styles.sidebarBottom}>
           <button
-            className={styles.themeButton}
+            className={`${styles.themeButton} ${styles.sidebarThemeButton}`}
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
             title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
           >
             <Icon name={theme === "light" ? "moon" : "sun"} size={18} />
-            <span>{theme === "light" ? "Night" : "Day"}</span>
+            <span>{theme === "light" ? "Night theme" : "Day theme"}</span>
           </button>
         </div>
-      </header>
+      </aside>
 
       <main id="top" className={styles.container}>
         <section className={styles.hero} aria-labelledby="hero-title">
@@ -273,8 +309,8 @@ export default function ProphetExplorer() {
             </div>
           </section>
 
-          <div className={styles.sourceLegend} aria-label="Source tradition legend">
-            <span className={styles.legendLead}>Accounts draw from</span>
+          <div className={styles.sourceLegend} role="region" aria-label="Source tradition legend" tabIndex={0}>
+            <span className={styles.legendLead}>Sources:</span>
             {sourceTraditions.map((item) => (
               <span key={item.value} className={`${styles.legendItem} ${sourceClassName(item.className)}`}>
                 <span className={styles.legendDot} />{item.label}
@@ -295,9 +331,7 @@ export default function ProphetExplorer() {
               {filteredProphets.map((prophet, index) => <ProphetCard key={prophet.num} prophet={prophet} index={index} onOpen={openProfile} />)}
             </div>
           ) : view === "timeline" ? (
-            <div className={styles.timeline} key={`timeline-${search}-${era}-${scripture}-${source}`}>
-              {filteredProphets.map((prophet, index) => <TimelineEntry key={prophet.num} prophet={prophet} index={index} onOpen={openProfile} />)}
-            </div>
+            <ProphetTimeline prophets={filteredProphets} allProphets={prophets} onOpen={openProfile} />
           ) : (
             <ProphetTable prophets={filteredProphets} onOpen={openProfile} />
           )}
