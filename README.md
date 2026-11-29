@@ -13,8 +13,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Project structure
 
-- `src/database/prophets/` — one JSON file per prophet profile.
-- `src/database/index.ts` — assembles the profile files into the collection used by the UI.
+- `src/database/people/` — one JSON file per prophet profile plus ID-linked family records and relationships.
+- `src/database/index.ts` — exposes the people collection, ID index, and family graph to the UI.
 - `src/database/catalog.ts` — filter and source-tradition data.
 - `src/database/notes.ts` — scholarly notes shown below the collection.
 - `src/database/quran/` — local Quran text, surah and juz metadata, translations, and their source and license details. Translation files are loaded on demand; the reader makes no Quran content API calls.

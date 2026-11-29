@@ -24,8 +24,8 @@ import { noteClassName, sourceClassName } from "./presentation";
 import styles from "./prophets.module.css";
 
 const views: { value: ViewMode; label: string; icon: "grid" | "list" | "table" }[] = [
-  { value: "cards", label: "Cards", icon: "grid" },
   { value: "timeline", label: "Timeline", icon: "list" },
+  { value: "cards", label: "Cards", icon: "grid" },
   { value: "table", label: "Table", icon: "table" },
 ];
 
@@ -34,7 +34,7 @@ export default function ProphetExplorer() {
   const [era, setEra] = useState("ALL");
   const [scripture, setScripture] = useState("ALL");
   const [source, setSource] = useState("ALL");
-  const [view, setView] = useState<ViewMode>("cards");
+  const [view, setView] = useState<ViewMode>("timeline");
   const [activeProphet, setActiveProphet] = useState<Prophet | null>(null);
   const [quranReference, setQuranReference] = useState<QuranReference | null>(null);
   const [notice, setNotice] = useState("");
@@ -231,31 +231,33 @@ export default function ProphetExplorer() {
             </div>
           ) : view === "cards" ? (
             <div className={styles.cardGrid} key={`cards-${search}-${era}-${scripture}-${source}`}>
-              {filteredProphets.map((prophet, index) => <ProphetCard key={prophet.num} prophet={prophet} index={index} onOpen={openProfile} onOpenQuran={openQuranReference} />)}
+              {filteredProphets.map((prophet, index) => <ProphetCard key={prophet.id} prophet={prophet} index={index} onOpen={openProfile} onOpenQuran={openQuranReference} />)}
             </div>
           ) : view === "timeline" ? (
-            <ProphetTimeline prophets={filteredProphets} allProphets={prophets} onOpen={openProfile} />
+            <ProphetTimeline prophets={filteredProphets} allProphets={prophets} onOpen={openProfile} onOpenQuran={openQuranReference} />
           ) : (
             <ProphetTable prophets={filteredProphets} onOpen={openProfile} onOpenQuran={openQuranReference} />
           )}
         </section>
 
-        <section id="notes" className={styles.notesSection} aria-labelledby="notes-title">
-          <div className={styles.notesIntro}>
-            <span className={styles.notesIcon}><Icon name="quote" size={21} /></span>
-            <div><p className={styles.sectionEyebrow}>Beyond the 25</p><h2 id="notes-title">Names remembered in the tradition</h2></div>
-          </div>
-          <p className={styles.notesLead}>Some figures appear in Quranic passages and later scholarship without being counted among the 25 named prophets. Their status is discussed with care.</p>
-          <div className={styles.notesGrid}>
-            {scholarlyNotes.map((note) => (
-              <article key={note.title} className={`${styles.noteCard} ${noteClassName(note.tone)}`}>
-                <p className={styles.noteEyebrow}>{note.eyebrow}</p>
-                <h3>{note.title}</h3>
-                <p><QuranReferenceText onOpen={openQuranReference}>{note.body}</QuranReferenceText></p>
-              </article>
-            ))}
-          </div>
-        </section>
+        {view !== "timeline" && (
+          <section id="notes" className={styles.notesSection} aria-labelledby="notes-title">
+            <div className={styles.notesIntro}>
+              <span className={styles.notesIcon}><Icon name="quote" size={21} /></span>
+              <div><p className={styles.sectionEyebrow}>Beyond the 25</p><h2 id="notes-title">Names remembered in the tradition</h2></div>
+            </div>
+            <p className={styles.notesLead}>Some figures appear in Quranic passages and later scholarship without being counted among the 25 named prophets. Their status is discussed with care.</p>
+            <div className={styles.notesGrid}>
+              {scholarlyNotes.map((note) => (
+                <article key={note.title} className={`${styles.noteCard} ${noteClassName(note.tone)}`}>
+                  <p className={styles.noteEyebrow}>{note.eyebrow}</p>
+                  <h3>{note.title}</h3>
+                  <p><QuranReferenceText onOpen={openQuranReference}>{note.body}</QuranReferenceText></p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         <aside className={styles.editorialNote}>
           <Icon name="mark" size={20} />

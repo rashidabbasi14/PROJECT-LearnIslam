@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from "react";
+import { getDirectFamily } from "@/database";
 import type { Prophet } from "@/types/prophet";
 import type { QuranReference } from "@/components/quran/QuranReferenceText";
 import QuranReferenceText from "@/components/quran/QuranReferenceText";
@@ -37,9 +38,11 @@ export default function ProphetTable({ prophets, onOpen, onOpenQuran }: ProphetT
             </tr>
           </thead>
           <tbody>
-            {prophets.map((prophet) => (
+            {prophets.map((prophet) => {
+              const family = getDirectFamily(prophet.id);
+              return (
               <tr
-                key={prophet.num}
+                key={prophet.id}
                 tabIndex={0}
                 role="button"
                 aria-label={`Open the profile of Prophet ${prophet.name}`}
@@ -52,10 +55,23 @@ export default function ProphetTable({ prophets, onOpen, onOpenQuran }: ProphetT
                 <td><GlossaryText>{prophet.book}</GlossaryText></td>
                 <td><GlossaryText>{prophet.age}</GlossaryText></td>
                 <td><GlossaryText>{prophet.location}</GlossaryText></td>
-                <td><GlossaryText>{prophet.familySummary}</GlossaryText></td>
+                <td>
+                  <div className={styles.familyTableRelations}>
+                    {([
+                      ["Parents", family.parents],
+                      ["Wives", family.spouses],
+                      ["Children", family.children],
+                    ] as const).map(([label, people]) => people.length > 0 && (
+                      <span key={label} className={styles.familyTableRelation}>
+                        <strong>{label}:</strong> {people.map((person) => person.name).join(", ")}
+                      </span>
+                    ))}
+                  </div>
+                </td>
                 <td><QuranReferenceText onOpen={onOpenQuran}>{prophet.references}</QuranReferenceText></td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>

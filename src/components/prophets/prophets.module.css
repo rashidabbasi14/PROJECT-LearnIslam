@@ -1,4 +1,5 @@
 .appShell {
+  --page-title-bar-height: 62px;
   min-height: 100vh;
   overflow: clip;
   background: var(--paper);
@@ -50,7 +51,7 @@
   z-index: 20;
   top: 0;
   display: grid;
-  min-height: 62px;
+  min-height: var(--page-title-bar-height, 62px);
   place-items: center;
   border-bottom: 1px solid color-mix(in srgb, var(--line) 84%, transparent);
   background: color-mix(in srgb, var(--paper) 88%, transparent);
@@ -1076,6 +1077,7 @@
 .timelineExplorer {
   display: grid;
   gap: 16px;
+  min-width: 0;
 }
 
 .treeToolbar {
@@ -1085,27 +1087,19 @@
   justify-content: space-between;
   gap: 10px 16px;
   padding: 13px 16px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 5px 18px rgba(35, 53, 43, 0.025);
-}
-
-.treeToolbarRight {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
+  border-bottom: 1px solid var(--line);
 }
 
 .treeInstruction {
+  margin: 0;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
 }
 
 .timelineZoom {
   display: inline-flex;
+  flex: none;
   min-height: 38px;
   align-items: center;
   gap: 6px;
@@ -1116,7 +1110,8 @@
   font-size: 10px;
 }
 
-.timelineZoom button {
+.timelineZoom button,
+.timelineFit {
   display: grid;
   width: 26px;
   height: 26px;
@@ -1132,7 +1127,8 @@
   transition: border-color 150ms ease, background 150ms ease;
 }
 
-.timelineZoom button:hover:not(:disabled) {
+.timelineZoom button:hover:not(:disabled),
+.timelineFit:hover {
   border-color: var(--green);
   background: var(--green-wash);
 }
@@ -1143,10 +1139,262 @@
 }
 
 .timelineZoom output {
-  min-width: 36px;
+  min-width: 4ch;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
   text-align: center;
+  white-space: nowrap;
+}
+
+.timelineControlLabel {
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.timelinePanel {
+  min-width: 0;
+  overflow: clip;
+  overflow-anchor: none;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.timelineHeader {
+  position: sticky;
+  z-index: 5;
+  top: var(--page-title-bar-height, 62px);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  view-transition-name: prophets-tree-header;
+}
+
+.timelineControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 9px 12px;
+}
+
+.timelineHelp {
+  padding: 0 12px 8px;
+}
+
+.timelineViewActions {
+  display: flex;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.timelineFit {
+  width: auto;
+  min-height: 38px;
+  padding-inline: 10px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.timelineViewActions .timelineFit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.timelineEraToggle[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--green) 48%, var(--line));
+  background: var(--green-wash);
+}
+
+.timelineViewport {
+  position: relative;
+  width: 100%;
+  min-height: 176px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) var(--surface);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.timelineViewport:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+
+.timelineViewport button {
+  scroll-margin-top: calc(var(--page-title-bar-height, 62px) + var(--timeline-header-height, 0px) + 6px);
+}
+
+.timelineViewportDragging,
+.timelineViewportDragging button {
+  cursor: grabbing;
+}
+
+.timelineStage {
+  position: relative;
+  min-width: 100%;
+  min-height: 176px;
+}
+
+.timelineScene {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.chronologyCanvas,
+.familyTreeDiagram {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  transform-origin: top left;
+}
+
+.timelinePinnedRail {
+  position: sticky;
+  z-index: 3;
+  left: 0;
+  height: 100%;
+  overflow: clip;
+  background: var(--surface);
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.timelineRailContent {
+  position: relative;
+  transform-origin: top left;
+}
+
+.chronologyAxis {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  right: 0;
+  width: 2px;
+  background: color-mix(in srgb, var(--green) 55%, var(--line));
+}
+
+.chronologyPrehistory,
+.chronologyLabel {
+  position: absolute;
+  left: 4px;
+  right: 10px;
+  margin: 0;
+  text-align: right;
+  transform: scaleY(var(--rail-label-scale, 1));
+  transform-origin: top right;
+}
+
+.chronologyPrehistory {
+  top: 46px;
+}
+
+.chronologyPrehistory h3,
+.chronologyEra {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 700;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
+
+.chronologyPrehistory span {
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.chronologyEarlierBand {
+  position: absolute;
+  inset: 0 0 auto;
+  background: color-mix(in srgb, var(--green) 5%, var(--surface));
+}
+
+.chronologyTick,
+.chronologyGuide {
+  position: absolute;
+  pointer-events: none;
+}
+
+.chronologyTick {
+  right: 0;
+  width: 13px;
+  border-top: 1px solid var(--green);
+}
+
+.chronologyTickMinor {
+  width: 7px;
+  opacity: 0.55;
+}
+
+.chronologyTickBoundary {
+  border-top-width: 2px;
+}
+
+.chronologyTodayTick {
+  width: 17px;
+  border-top-width: 2px;
+}
+
+.chronologyLabelLeaders {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  stroke: color-mix(in srgb, var(--green) 52%, var(--line));
+  pointer-events: none;
+}
+
+.chronologyYear {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+  transform: translateY(-100%);
+}
+
+.chronologyYearMinor {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.chronologyTodayLabel .chronologyYear,
+.chronologyTodayLabel .chronologyEra {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.chronologyGuide {
+  right: 0;
+  left: 0;
+  border-top: 1px dotted color-mix(in srgb, var(--green) 55%, var(--line));
+}
+
+.chronologyGuideMinor {
+  opacity: 0.45;
+}
+
+.chronologyGuideBoundary {
+  border-top-width: 2px;
+}
+
+.chronologyTodayGuide {
+  border-top: 2px solid var(--green);
 }
 
 .treeLegend {
@@ -1185,20 +1433,9 @@
   border-top: 2px dotted color-mix(in srgb, var(--green) 72%, var(--line));
 }
 
-.treeDiagram {
-  position: relative;
-  display: grid;
-  gap: 0;
-  padding: 16px 14px 20px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface);
-  box-shadow: 0 5px 18px rgba(35, 53, 43, 0.025);
-}
-
 .treeLinks {
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -1236,119 +1473,87 @@
   fill: var(--green);
 }
 
-.treeEraSection {
-  position: relative;
-  display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  gap: 20px;
-  padding-block: calc(16px * var(--tree-zoom, 1));
-}
-
-.treeEraSection + .treeEraSection {
-  border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent);
-}
-
-.treeEraRail {
-  position: relative;
-  padding: 4px 16px 4px 0;
-}
-
-.treeEraRail::before {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 2px;
-  background: color-mix(in srgb, var(--green) 24%, var(--line));
-  content: "";
-}
-
-.treeEraSection:first-of-type .treeEraRail::before {
-  top: 18px;
-}
-
-.treeEraSection:last-of-type .treeEraRail::before {
-  bottom: auto;
-  height: 18px;
-}
-
-.treeEraDot {
-  position: absolute;
-  z-index: 2;
-  top: 14px;
-  right: -5px;
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--surface);
-  border-radius: 50%;
-  background: var(--green);
-}
-
-.treeEraRailCard {
-  position: sticky;
-  top: 96px;
-  display: grid;
-  gap: 3px;
-}
-
-.treeEraSpan {
-  margin: 0;
-  color: var(--gold);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.treeEraTitle {
-  margin: 0;
-  color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.2;
-}
-
-.treeEraBody {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: calc(34px * var(--tree-zoom, 1));
-  align-content: start;
-}
-
-.treeGridRow {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: calc(14px * var(--tree-zoom, 1));
-  align-items: center;
-}
-
 .treeNodePill {
-  grid-column: var(--col-start, auto) / span 2;
   justify-self: center;
   position: relative;
   z-index: 1;
   display: inline-flex;
-  min-width: calc(116px * var(--tree-zoom, 1));
+  min-width: 116px;
   max-width: 100%;
-  min-height: calc(44px * var(--tree-zoom, 1));
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  padding: calc(9px * var(--tree-zoom, 1)) calc(18px * var(--tree-zoom, 1));
+  padding: 9px 18px;
   border: 2px solid color-mix(in srgb, var(--green) 48%, var(--line));
   border-radius: 999px;
   color: var(--ink);
   background: var(--paper);
   box-shadow: 0 3px 10px rgba(24, 42, 34, 0.05);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: calc(15px * var(--tree-zoom, 1));
+  font-size: 15px;
   font-weight: 400;
   line-height: 1.15;
   text-align: center;
   white-space: nowrap;
   cursor: pointer;
   transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+
+.chronologyCanvas .chronologyNode,
+.chronologyCanvas .chronologyCaption {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 0;
+  padding: 2px 6px;
+  font-size: 15px;
+}
+
+.chronologyCanvas .chronologyDurationNode {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.chronologyDuration {
+  position: absolute;
+  left: 0;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--green) 68%, var(--line));
+  border-block: 2px solid var(--green);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--green) 18%, var(--surface));
+}
+
+.chronologyCaption::before {
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 100%;
+  width: 8px;
+  border-top: 2px solid color-mix(in srgb, var(--green) 68%, var(--line));
+  content: "";
+}
+
+.chronologyDurationNode:is(:hover, :focus-visible) .chronologyCaption {
+  transform: none;
+  border-color: var(--green);
+  color: var(--green-deep);
+  background: var(--green-wash);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 14%, transparent);
+}
+
+.chronologyDurationNode:is(:hover, :focus-visible) .chronologyDuration {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 32%, var(--surface));
+}
+
+.chronologyNode small {
+  color: var(--ink-soft);
+  font: 600 10px/1 system-ui, sans-serif;
 }
 
 .treeNodePill:hover,
@@ -1358,25 +1563,6 @@
   color: var(--green-deep);
   background: var(--green-wash);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 14%, transparent);
-}
-
-.treeFamilyView {
-  display: grid;
-  gap: 18px;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface);
-  box-shadow: 0 8px 25px rgba(35, 53, 43, 0.04);
-  animation: rise-in 220ms ease both;
-}
-
-.treeFamilyTopbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
 }
 
 .treeBackButton,
@@ -1394,9 +1580,17 @@
 }
 
 .treeBackButton {
+  scroll-margin-top: 76px;
+  width: 40px;
+  justify-content: center;
+  padding: 0;
   border: 1px solid var(--line);
   color: var(--ink);
   background: var(--paper);
+}
+
+.treeBackButton svg {
+  transform: rotate(180deg);
 }
 
 .treeBackButton:hover {
@@ -1416,85 +1610,489 @@
   border-color: var(--green);
 }
 
-.treeFamilyHeader {
-  display: grid;
-  gap: 4px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-}
-
 .treeFamilyTitle {
   margin: 0;
   color: var(--ink);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(26px, 3.4vw, 34px);
+  font-size: clamp(18px, 2.5vw, 27px);
   font-weight: 400;
   line-height: 1.1;
 }
 
-.treeFamilyGrid {
+.familyTreeDiagram {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 44px;
+  min-width: 560px;
+  padding: 26px 38px 30px;
 }
 
-.treeFamilyCard {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 17px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--paper);
+.timelineBand {
+  z-index: 1;
+  display: grid;
+  min-width: 0;
 }
 
-.treeFamilyCard h4 {
+.familyTimelineEmpty {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-align: center;
+}
+
+.familyTreeLinks {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.familyTreeLinks > path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.familyTreeSpouseLink {
+  stroke: var(--gold);
+  stroke-width: 1.75;
+  stroke-dasharray: 5 4;
+  opacity: 0.85;
+}
+
+.familyTreeParents,
+.familyTreeCenter,
+.familyTreeBranches {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.familyTreeParents {
+  gap: 0;
+}
+
+.familyTreeBranch {
+  gap: 13px;
+}
+
+.familyTreeParents h4,
+.familyTreeBranch h4 {
   margin: 0;
   color: var(--green);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 400;
+  text-align: center;
 }
 
-.treeFamilyCard ul {
-  display: grid;
-  gap: 7px;
-  margin: 0;
-  padding-left: 16px;
-  color: var(--ink-soft);
-  font-size: 11px;
-  line-height: 1.65;
-}
-
-.treeFamilyCard li::marker {
-  color: var(--gold);
-}
-
-.treeFamilyLinks {
+.familyTreeNodeList {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 6px;
+  justify-content: center;
+  gap: 18px 22px;
+  width: 100%;
 }
 
-.treeRelationChip {
-  display: inline-flex;
-  min-height: 30px;
-  align-items: center;
-  gap: 5px;
-  padding: 0 11px;
-  border: 1px solid color-mix(in srgb, var(--green) 30%, var(--line));
+.familyTreeParentNodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px 28px;
+  width: 100%;
+}
+
+.familyTreePerson {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(100%, 290px);
+  min-width: 0;
+}
+
+.familyTreeCenter > .familyTreePerson {
+  width: min(100%, 340px);
+}
+
+.familyTreePersonNode {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-column: auto;
+  justify-items: center;
+  gap: 4px;
+  min-width: min(190px, 100%);
+  max-width: 100%;
+  min-height: 66px;
+  align-content: center;
+  padding: 10px 18px;
+  border-width: 2px;
   border-radius: 999px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 3px 10px rgba(24, 42, 34, 0.05);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.familyTreePersonNode:hover,
+.familyTreePersonNode:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  background: var(--green-wash);
+}
+
+.familyTreeProphetRelatedNode {
+  border-color: color-mix(in srgb, var(--green) 55%, var(--line));
+  background: var(--green-wash);
+}
+
+.familyTreePersonSelected {
+  border-color: var(--green);
+  background: var(--green-wash);
+}
+
+.familyTreeCenter .familyTreePersonNode {
+  min-width: min(260px, 100%);
+  min-height: 76px;
+  border-width: 2px;
+}
+
+.familyTreeCenter {
+  gap: 8px;
+}
+
+.familyTreePersonRole {
+  position: relative;
+  z-index: 2;
+  padding-inline: 4px;
+  border-radius: 4px;
   color: var(--green);
   background: var(--surface);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.familyTreePersonStatus {
+  color: var(--gold);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.familyTreePersonAliases {
+  display: inline;
+  color: var(--ink-soft);
+  font-size: 0.86em;
+  line-height: 1.3;
+}
+
+.familyTreePersonNode small {
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.familyTreePersonNode strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.familyTreeCenter .familyTreePersonNode strong {
+  font-size: 23px;
+}
+
+.familyTreeBranches {
+  grid-template-columns: max-content;
+  align-items: start;
+  gap: 22px;
+  padding-top: 10px;
+  width: max-content;
+  min-width: 100%;
+}
+
+.familyTreeBranchesSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.familyTreeBranch {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  align-content: start;
+  justify-items: center;
+}
+
+.familyTreeDetailNodes {
+  align-items: start;
+}
+
+.familyTreeSingleRow {
+  display: flex;
+  gap: 18px;
+  flex-wrap: nowrap;
+  align-items: start;
+  justify-content: center;
+  overflow: visible;
+  width: max-content;
+  min-width: 100%;
+  padding: 7px 4px 11px;
+}
+
+.familyTreeSingleRow > .familyTreePerson {
+  width: 160px;
+  flex: 0 0 auto;
+}
+
+.familyTreeParentNodes > .familyTreePerson {
+  width: 100%;
+}
+
+.familyTreeChildGroups,
+.familyTreeChildGroup {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.familyTreeChildGroups {
+  gap: 16px;
+}
+
+.familyTreeChildrenLabel {
+  color: var(--green);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.familyTreeNoteBubble {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 280px);
+  color: var(--ink-soft);
+  animation: family-tree-enter 280ms 45ms ease both;
+}
+
+.familyTreeNoteBubble > summary {
+  position: relative;
+  padding: 7px 11px;
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line));
+  border-radius: 12px;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--gold) 8%, var(--surface));
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.familyTreeNoteBubble > summary::-webkit-details-marker { display: none; }
+
+.familyTreeNoteBubble > summary::before {
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 5px);
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border-top: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line));
+  border-left: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line));
+  background: color-mix(in srgb, var(--gold) 8%, var(--surface));
+  content: "";
+}
+
+.familyTreeNoteBody {
+  margin-top: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 5px 16px rgba(24, 42, 34, 0.06);
+}
+
+.familyTreeNoteBody p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.familyTreeSources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.familyTreeSources button,
+.familyTreeSources span {
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--green);
+  background: var(--paper);
+  font-size: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.familyNotesDialog {
+  width: min(640px, 100%);
+}
+
+.familyNotesTitleLine {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.familyNotesDialog .dialogIdentity > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.familyNotesTitleLine .dialogTitle {
+  min-width: 0;
+}
+
+.familyNotesAlias {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.familyNotesMeta,
+.familyNotesSources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.familyNotesMeta {
+  margin-bottom: 17px;
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.familyNotesStatus,
+.familyNotesEvidence {
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--green) 25%, var(--line));
+  border-radius: 999px;
+  color: var(--green);
+  background: var(--green-wash);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.familyNotesMessages {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.familyNotesMessage {
+  position: relative;
+  width: min(100%, 510px);
+  padding: 13px 15px 11px;
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line));
+  border-radius: 15px 15px 15px 5px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--gold) 7%, var(--surface));
+  box-shadow: 0 5px 16px rgba(24, 42, 34, 0.045);
+  animation: family-tree-enter 240ms ease both;
+}
+
+.familyNotesMessage p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.familyNotesSources {
+  margin-top: 10px;
+}
+
+.familyNotesEvidence {
+  color: var(--gold);
+  border-color: color-mix(in srgb, var(--gold) 28%, var(--line));
+  background: color-mix(in srgb, var(--gold) 7%, var(--surface));
+}
+
+.familyNotesSources button,
+.familyNotesSources > span:not(.familyNotesEvidence) {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--green);
+  background: var(--paper);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.familyNotesSources button {
+  cursor: pointer;
+}
+
+.familyNotesSources button:hover,
+.familyNotesSources button:focus-visible {
+  border-color: var(--green);
+  background: var(--green-wash);
+}
+
+.familyNotesEmpty {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.familyNotesOpenTree {
+  margin-top: 18px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--green);
+  background: var(--paper);
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
-  transition: border-color 150ms ease, background 150ms ease;
 }
 
-.treeRelationChip:hover {
+.familyNotesOpenTree:hover,
+.familyNotesOpenTree:focus-visible {
   border-color: var(--green);
   background: var(--green-wash);
 }
@@ -1705,6 +2303,25 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: 15px;
   font-weight: 500;
+}
+
+.familyTableRelations {
+  display: grid;
+  gap: 4px;
+  min-width: 180px;
+}
+
+.familyTableRelation {
+  display: block;
+  max-width: 300px;
+  color: var(--ink-soft);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.familyTableRelation strong {
+  color: var(--green);
+  font-weight: 700;
 }
 
 .tableNumber {
@@ -2120,6 +2737,51 @@
   font-size: 16px;
 }
 
+.familyPersonList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.familyPersonLink {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--green) 25%, var(--line));
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--surface);
+  text-align: left;
+}
+
+button.familyPersonLink {
+  cursor: pointer;
+}
+
+button.familyPersonLink:hover {
+  border-color: var(--green);
+  background: var(--green-wash);
+}
+
+.familyPersonLink strong {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.familyPersonLink small {
+  color: var(--gold);
+  font-size: 8px;
+  text-transform: capitalize;
+}
+
+.familyEmpty {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
 .sectionHeading {
   display: flex;
   align-items: end;
@@ -2327,6 +2989,11 @@
   to { opacity: 1; }
 }
 
+@keyframes family-tree-enter {
+  from { opacity: 0; transform: translateY(9px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @media (max-width: 980px) {
   .container { width: min(100% - 40px, 780px); }
   .hero { grid-template-columns: minmax(0, 1.5fr) minmax(210px, 0.75fr); padding-inline: 38px; }
@@ -2398,17 +3065,11 @@
   .timelineContent { display: block; }
   .timelineMeta { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; margin-top: 13px; }
   .treeToolbar { padding: 12px; }
-  .treeToolbarRight { width: 100%; justify-content: space-between; }
-  .treeDiagram { padding: 12px 10px 16px; }
-  .treeEraSection { grid-template-columns: 1fr; gap: 10px; padding-block: 14px; }
-  .treeEraRail { padding: 0 0 2px; }
-  .treeEraRail::before, .treeEraDot { display: none; }
-  .treeEraRailCard { position: static; }
-  .treeEraBody { gap: calc(24px * var(--tree-zoom, 1)); }
-  .treeGridRow { gap: 8px; }
-  .treeNodePill { min-width: 82px; min-height: 36px; padding: 7px 10px; font-size: 13px; }
-  .treeFamilyView { padding: 15px; }
-  .treeFamilyGrid { grid-template-columns: 1fr; }
+  .familyTreeBranches { grid-template-columns: 1fr; gap: 24px; padding-top: 12px; }
+  .familyTreePerson { width: min(100%, 320px); }
+  .familyTreePersonNode { min-width: 0; }
+  .familyTreeCenter .familyTreePersonNode { min-width: min(230px, 100%); }
+  .familyTreeNoteBubble { width: min(100%, 300px); }
   .familyGrid { grid-template-columns: 1fr; }
   .dialogBackdrop { place-items: end center; padding: 0; }
   .dialog { width: 100%; max-height: 93dvh; border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom); animation: sheet-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
@@ -2476,7 +3137,10 @@
   .timeline { padding-left: 32px; }
   .timeline::before { left: 10px; }
   .timelineMarker { left: -32px; width: 25px; height: 25px; }
-  .timelineZoom { min-height: 36px; }
+  .timelineControls { gap: 6px; padding-inline: 7px; }
+  .timelineHelp { padding-inline: 7px; }
+  .timelineZoom { min-height: 36px; gap: 3px; padding-inline: 4px; }
+  .timelineFit { min-height: 36px; padding-inline: 7px; }
   .timelineChild { margin-left: 17px; }
   .timelineChild::before { left: -9px; width: 9px; }
   .treeNodePill { min-width: 72px; min-height: 33px; padding: 6px 8px; font-size: 12px; }

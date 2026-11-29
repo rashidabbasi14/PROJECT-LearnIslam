@@ -1,18 +1,17 @@
-import type { Prophet } from "@/types/prophet";
+import { peopleById } from "@/database";
 
 export type RelationKind = "parent-child" | "kin" | "lineage";
 
 export type ProphetRelation = {
-  from: number;
-  to: number;
+  fromId: string;
+  toId: string;
   kind: RelationKind;
   label: string;
 };
 
 export type TreeNodePlacement = {
-  num: number;
-  /** 1-based start column in a 6-column tree grid (each node spans 2 columns). */
-  colStart: 1 | 3 | 5;
+  id: string;
+  lane: 0 | 1 | 2 | 3;
 };
 
 export type TreeRowSpec = {
@@ -30,39 +29,64 @@ export const ERA_YEAR_RANGES: Record<string, readonly [number, number] | null> =
   FINAL_ERA: [-4, 632],
 };
 
+type HistoryMarker = {
+  year: number;
+  name: string;
+  milestone: string;
+  approximate?: boolean;
+  islamicHistory?: boolean;
+};
+
+// These milestones place overlapping periods on the ruler using a recognizable reference year.
+export const HISTORY_MARKERS: readonly HistoryMarker[] = [
+  { year: 500, name: "Middle Ages", approximate: true, milestone: "A common reference point for the early Middle Ages in Europe." },
+  { year: 632, name: "Early Caliphs", islamicHistory: true, milestone: "The period of the first caliphs begins after Muhammad's death." },
+  { year: 750, name: "Abbasid Era", islamicHistory: true, milestone: "The Abbasid caliphate begins. Baghdad later becomes a major center of learning." },
+  { year: 1258, name: "Ilkhanid Era", milestone: "The Ilkhanids take Baghdad, ending Abbasid rule in the city." },
+  { year: 1400, name: "Renaissance", approximate: true, milestone: "A reference point for the early Italian Renaissance." },
+  { year: 1455, name: "Print Era", approximate: true, milestone: "Gutenberg's Bible marks a turning point in European printing." },
+  { year: 1543, name: "Scientific Revolution", milestone: "Copernicus publishes his model of a Sun-centered solar system." },
+  { year: 1760, name: "Industrial Era", approximate: true, milestone: "Industrialization accelerates in Britain." },
+  { year: 1882, name: "Electric Era", milestone: "Pearl Street Station starts supplying electricity in New York City." },
+  { year: 1957, name: "Space Age", milestone: "Sputnik 1 becomes the first artificial satellite." },
+  { year: 1971, name: "Digital Era", milestone: "Intel releases the 4004 microprocessor." },
+  { year: 1989, name: "Web Era", milestone: "Tim Berners-Lee proposes the World Wide Web at CERN." },
+  { year: 2022, name: "AI Era", milestone: "The public launch of ChatGPT marks wider access to generative AI." },
+];
+
 export const PROPHET_RELATIONS: readonly ProphetRelation[] = [
-  { from: 1, to: 2, kind: "lineage", label: "Early prophetic line" },
-  { from: 2, to: 3, kind: "lineage", label: "Early prophetic line" },
-  { from: 3, to: 4, kind: "lineage", label: "Arabian branch after Nuh" },
-  { from: 3, to: 5, kind: "lineage", label: "Arabian branch after Nuh" },
-  { from: 3, to: 6, kind: "lineage", label: "Lineage via Sam" },
-  { from: 6, to: 7, kind: "kin", label: "Uncle & nephew" },
-  { from: 6, to: 8, kind: "parent-child", label: "Father → Son" },
-  { from: 6, to: 9, kind: "parent-child", label: "Father → Son" },
-  { from: 8, to: 25, kind: "lineage", label: "Northern Arab ancestral line" },
-  { from: 9, to: 10, kind: "parent-child", label: "Father → Son" },
-  { from: 10, to: 11, kind: "parent-child", label: "Father → Son" },
-  { from: 13, to: 14, kind: "kin", label: "Father-in-law" },
-  { from: 14, to: 15, kind: "kin", label: "Brothers" },
-  { from: 17, to: 18, kind: "parent-child", label: "Father → Son" },
-  { from: 19, to: 20, kind: "kin", label: "Mentor & successor" },
-  { from: 22, to: 23, kind: "parent-child", label: "Father → Son" },
-  { from: 23, to: 24, kind: "kin", label: "Cousins & contemporaries" },
+  { fromId: "adam", toId: "idris", kind: "lineage", label: "Early prophetic line" },
+  { fromId: "idris", toId: "nuh", kind: "lineage", label: "Early prophetic line" },
+  { fromId: "nuh", toId: "hud", kind: "lineage", label: "Arabian branch after Nuh" },
+  { fromId: "nuh", toId: "salih", kind: "lineage", label: "Arabian branch after Nuh" },
+  { fromId: "nuh", toId: "ibrahim", kind: "lineage", label: "Lineage via Sam" },
+  { fromId: "ibrahim", toId: "lut", kind: "kin", label: "Uncle & nephew" },
+  { fromId: "ibrahim", toId: "ismail", kind: "parent-child", label: "Father → Son" },
+  { fromId: "ibrahim", toId: "ishaq", kind: "parent-child", label: "Father → Son" },
+  { fromId: "ismail", toId: "muhammad", kind: "lineage", label: "Northern Arab ancestral line" },
+  { fromId: "ishaq", toId: "yaqub", kind: "parent-child", label: "Father → Son" },
+  { fromId: "yaqub", toId: "yusuf", kind: "parent-child", label: "Father → Son" },
+  { fromId: "shuayb", toId: "musa", kind: "kin", label: "Father-in-law" },
+  { fromId: "musa", toId: "harun", kind: "kin", label: "Brothers" },
+  { fromId: "dawud", toId: "sulayman", kind: "parent-child", label: "Father → Son" },
+  { fromId: "ilyas", toId: "al-yasa", kind: "kin", label: "Mentor & successor" },
+  { fromId: "zakariya", toId: "yahya", kind: "parent-child", label: "Father → Son" },
+  { fromId: "yahya", toId: "isa", kind: "kin", label: "Cousins & contemporaries" },
 ];
 
 export const ERA_TREE_ROWS: Record<string, readonly TreeRowSpec[]> = {
   PREHISTORY: [
-    { id: "pre-adam", year: null, nodes: [{ num: 1, colStart: 3 }] },
-    { id: "pre-idris", year: null, nodes: [{ num: 2, colStart: 3 }] },
-    { id: "pre-nuh", year: null, nodes: [{ num: 3, colStart: 3 }] },
+    { id: "pre-adam", year: null, nodes: [{ id: "adam", lane: 1 }] },
+    { id: "pre-idris", year: null, nodes: [{ id: "idris", lane: 1 }] },
+    { id: "pre-nuh", year: null, nodes: [{ id: "nuh", lane: 1 }] },
   ],
   ANCIENT_ARABIA: [
     {
       id: "arabia-early",
       year: -2200,
       nodes: [
-        { num: 4, colStart: 1 },
-        { num: 5, colStart: 5 },
+        { id: "hud", lane: 0 },
+        { id: "salih", lane: 2 },
       ],
     },
   ],
@@ -71,83 +95,78 @@ export const ERA_TREE_ROWS: Record<string, readonly TreeRowSpec[]> = {
       id: "patriarch-ibrahim",
       year: -1900,
       nodes: [
-        { num: 7, colStart: 1 },
-        { num: 6, colStart: 3 },
+        { id: "lut", lane: 0 },
+        { id: "ibrahim", lane: 1 },
       ],
     },
     {
       id: "patriarch-sons",
       year: -1820,
       nodes: [
-        { num: 8, colStart: 1 },
-        { num: 9, colStart: 5 },
+        { id: "ismail", lane: 0 },
+        { id: "ishaq", lane: 2 },
       ],
     },
-    { id: "patriarch-yaqub", year: -1725, nodes: [{ num: 10, colStart: 5 }] },
-    { id: "patriarch-yusuf", year: -1650, nodes: [{ num: 11, colStart: 5 }] },
+    { id: "patriarch-yaqub", year: -1725, nodes: [{ id: "yaqub", lane: 2 }] },
+    { id: "patriarch-yusuf", year: -1650, nodes: [{ id: "yusuf", lane: 2 }] },
+    { id: "patriarch-ayyub", year: -1550, nodes: [{ id: "ayyub", lane: 1 }] },
     {
       id: "patriarch-midian",
       year: -1450,
       nodes: [
-        { num: 12, colStart: 3 },
-        { num: 13, colStart: 5 },
+        { id: "shuayb", lane: 2 },
       ],
     },
     {
       id: "patriarch-exodus",
       year: -1250,
       nodes: [
-        { num: 14, colStart: 3 },
-        { num: 15, colStart: 5 },
+        { id: "musa", lane: 2 },
+        { id: "harun", lane: 3 },
       ],
     },
   ],
   ISRAELITE_KINGS: [
-    { id: "israel-dhulkifl", year: -1450, nodes: [{ num: 16, colStart: 3 }] },
-    { id: "israel-dawud", year: -1005, nodes: [{ num: 17, colStart: 3 }] },
-    {
-      id: "israel-sulayman-ilyas",
-      year: -920,
-      nodes: [
-        { num: 18, colStart: 3 },
-        { num: 19, colStart: 5 },
-      ],
-    },
+    { id: "israel-dhulkifl", year: -1500, nodes: [{ id: "dhul-kifl", lane: 3 }] },
+    { id: "israel-dawud", year: -1010, nodes: [{ id: "dawud", lane: 2 }] },
+    { id: "israel-sulayman", year: -945, nodes: [{ id: "sulayman", lane: 2 }] },
+    { id: "israel-ilyas", year: -870, nodes: [{ id: "ilyas", lane: 3 }] },
     {
       id: "israel-yunus-alyasa",
       year: -775,
       nodes: [
-        { num: 21, colStart: 3 },
-        { num: 20, colStart: 5 },
+        { id: "yunus", lane: 1 },
+        { id: "al-yasa", lane: 3 },
       ],
     },
-    { id: "israel-zakariya", year: -50, nodes: [{ num: 22, colStart: 5 }] },
+    { id: "israel-zakariya", year: -65, nodes: [{ id: "zakariya", lane: 2 }] },
   ],
   FINAL_ERA: [
     {
       id: "final-messiah",
       year: 15,
       nodes: [
-        { num: 24, colStart: 3 },
-        { num: 23, colStart: 5 },
+        { id: "yahya", lane: 2 },
+        { id: "isa", lane: 3 },
       ],
     },
-    { id: "final-muhammad", year: 601, nodes: [{ num: 25, colStart: 1 }] },
+    { id: "final-muhammad", year: 601, nodes: [{ id: "muhammad", lane: 0 }] },
   ],
 };
 
-export function getDirectParentProphets(num: number, allProphets: readonly Prophet[]): Prophet[] {
-  const byNum = new Map(allProphets.map((prophet) => [prophet.num, prophet]));
-  return PROPHET_RELATIONS
-    .filter((relation) => relation.kind === "parent-child" && relation.to === num)
-    .map((relation) => byNum.get(relation.from))
-    .filter((item): item is Prophet => Boolean(item));
+const positionedIds = Object.values(ERA_TREE_ROWS).flatMap((rows) => rows.flatMap((row) => row.nodes.map((node) => node.id)));
+const uniquePositionedIds = new Set(positionedIds);
+if (uniquePositionedIds.size !== positionedIds.length) throw new Error("A prophet appears more than once in the timeline tree layout.");
+for (const id of positionedIds) {
+  if (!peopleById.get(id)?.isProphet) throw new Error(`Timeline tree node ${id} does not resolve to a prophet person id.`);
 }
 
-export function getDirectChildProphets(num: number, allProphets: readonly Prophet[]): Prophet[] {
-  const byNum = new Map(allProphets.map((prophet) => [prophet.num, prophet]));
-  return PROPHET_RELATIONS
-    .filter((relation) => relation.kind === "parent-child" && relation.from === num)
-    .map((relation) => byNum.get(relation.to))
-    .filter((item): item is Prophet => Boolean(item));
+const timelineRelationKeys = new Set<string>();
+for (const relation of PROPHET_RELATIONS) {
+  if (!peopleById.get(relation.fromId)?.isProphet || !peopleById.get(relation.toId)?.isProphet) {
+    throw new Error(`Timeline relationship ${relation.fromId}->${relation.toId} does not resolve to prophet person ids.`);
+  }
+  const key = `${relation.fromId}->${relation.toId}`;
+  if (timelineRelationKeys.has(key)) throw new Error(`Duplicate timeline relationship ${key}.`);
+  timelineRelationKeys.add(key);
 }

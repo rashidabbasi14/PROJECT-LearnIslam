@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import type { KeyboardEvent } from "react";
 import type { Prophet } from "@/types/prophet";
+import { getDirectFamily } from "@/database";
+import type { Person } from "@/database";
 import { sourceTraditions } from "@/database/catalog";
 import Icon from "@/components/ui/Icon";
 import { sourceClassName } from "./presentation";
@@ -21,6 +23,44 @@ export default function ProphetDialog({ prophet, onClose, onNavigate, onOpenQura
   const currentIndex = allProphets.findIndex((item) => item.num === prophet.num);
   const previous = allProphets[currentIndex - 1];
   const next = allProphets[currentIndex + 1];
+  const directFamily = getDirectFamily(prophet.id);
+
+  function renderFamilyPeople(members: readonly Person[]) {
+    if (members.length === 0) return <p className={styles.familyEmpty}>No named relatives recorded here.</p>;
+    return (
+      <div className={styles.familyPersonList}>
+        {members.map((person) => {
+          const relatedProphet = person.isProphet ? allProphets.find((item) => item.id === person.id) : undefined;
+          const personStatus = person.isProphet
+            ? "Prophet"
+            : "evidenceStatus" in person
+              ? person.evidenceStatus.replaceAll("-", " ")
+              : "family member";
+          const content = (
+            <>
+              <strong>{person.name}</strong>
+              <small>{personStatus}</small>
+            </>
+          );
+
+          return relatedProphet ? (
+            <button
+              key={person.id}
+              type="button"
+              className={styles.familyPersonLink}
+              onClick={() => onNavigate(relatedProphet)}
+            >
+              {content}
+            </button>
+          ) : (
+            <div key={person.id} className={styles.familyPersonLink}>
+              {content}
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -89,7 +129,6 @@ export default function ProphetDialog({ prophet, onClose, onNavigate, onOpenQura
             <div><dt>Traditional age</dt><dd><QuranReferenceText onOpen={onOpenQuran}>{prophet.age}</QuranReferenceText></dd></div>
             <div><dt>Revealed scripture</dt><dd><QuranReferenceText onOpen={onOpenQuran}>{prophet.book}</QuranReferenceText></dd></div>
             <div><dt>Traditional locations</dt><dd><QuranReferenceText onOpen={onOpenQuran}>{prophet.location}</QuranReferenceText></dd></div>
-            <div><dt>Family</dt><dd><QuranReferenceText onOpen={onOpenQuran}>{prophet.familySummary}</QuranReferenceText></dd></div>
             <div className={styles.factWide}><dt>Additional references</dt><dd><QuranReferenceText onOpen={onOpenQuran}>{prophet.references}</QuranReferenceText></dd></div>
           </dl>
 
@@ -103,10 +142,10 @@ export default function ProphetDialog({ prophet, onClose, onNavigate, onOpenQura
               </div>
             </section>
 
-            <section className={styles.familyGrid} aria-label="Family details">
-              <div className={styles.familyCard}><h3>Parents</h3><ul>{prophet.parents.map((item) => <li key={item}><QuranReferenceText onOpen={onOpenQuran}>{item}</QuranReferenceText></li>)}</ul></div>
-              <div className={styles.familyCard}><h3>Wives &amp; spouses</h3><ul>{prophet.wives.map((item) => <li key={item}><QuranReferenceText onOpen={onOpenQuran}>{item}</QuranReferenceText></li>)}</ul></div>
-              <div className={styles.familyCard}><h3>Children</h3><ul>{prophet.children.map((item) => <li key={item}><QuranReferenceText onOpen={onOpenQuran}>{item}</QuranReferenceText></li>)}</ul></div>
+            <section className={styles.familyGrid} aria-label="Family connections">
+              <div className={styles.familyCard}><h3>Parents</h3>{renderFamilyPeople(directFamily.parents)}</div>
+              <div className={styles.familyCard}><h3>Wives &amp; spouses</h3>{renderFamilyPeople(directFamily.spouses)}</div>
+              <div className={styles.familyCard}><h3>Children</h3>{renderFamilyPeople(directFamily.children)}</div>
             </section>
 
             <section className={styles.profileSection}>
