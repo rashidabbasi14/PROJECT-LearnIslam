@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Prophet } from "@/types/prophet";
+import type { QuranReference } from "@/components/quran/QuranReferenceText";
+import QuranReferenceText from "@/components/quran/QuranReferenceText";
 import { sourceTraditions } from "@/database/catalog";
 import Icon from "@/components/ui/Icon";
 import { sourceClassName } from "./presentation";
@@ -9,6 +11,7 @@ type ProphetCardProps = {
   prophet: Prophet;
   index: number;
   onOpen: (prophet: Prophet) => void;
+  onOpenQuran: (reference: QuranReference) => void;
 };
 
 function openWithKeyboard(event: KeyboardEvent<HTMLElement>, action: () => void) {
@@ -18,7 +21,7 @@ function openWithKeyboard(event: KeyboardEvent<HTMLElement>, action: () => void)
   }
 }
 
-export function ProphetCard({ prophet, index, onOpen }: ProphetCardProps) {
+export function ProphetCard({ prophet, index, onOpen, onOpenQuran }: ProphetCardProps) {
   const [isScrollingSources, setIsScrollingSources] = useState(false);
   const sourceScrollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -82,16 +85,16 @@ export function ProphetCard({ prophet, index, onOpen }: ProphetCardProps) {
         </div>
       </div>
 
-      <p className={styles.cardSummary}>{prophet.characteristics[0]}</p>
+      <p className={styles.cardSummary}><QuranReferenceText onOpen={onOpenQuran}>{prophet.characteristics[0]}</QuranReferenceText></p>
 
       <div className={styles.cardDetails}>
         <span className={styles.cardDetailRow}>
           <Icon name="book" size={15} />
-          <span className={styles.cardDetailText}>{prophet.book}</span>
+          <span className={styles.cardDetailText}><QuranReferenceText onOpen={onOpenQuran}>{prophet.book}</QuranReferenceText></span>
         </span>
         <span className={styles.cardDetailRow}>
           <Icon name="pin" size={15} />
-          <span className={styles.cardDetailText}>{prophet.location}</span>
+          <span className={styles.cardDetailText}><QuranReferenceText onOpen={onOpenQuran}>{prophet.location}</QuranReferenceText></span>
         </span>
       </div>
 

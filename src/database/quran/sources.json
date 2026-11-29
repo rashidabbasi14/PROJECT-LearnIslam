@@ -1,0 +1,27 @@
+{
+  "snapshotDate": "2026-11-29",
+  "dataset": {
+    "name": "Quran JSON",
+    "url": "https://github.com/ousmaan/quran-dataset",
+    "staticFiles": "https://quran-json.risanb.com",
+    "license": "CC BY-SA 4.0 for the dataset packaging; individual text and translation licenses remain as described below."
+  },
+  "arabic": {
+    "publisher": "Tanzil Project",
+    "edition": "Uthmani, version 1.1",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://tanzil.net/docs/text_license",
+    "sourceUrl": "https://tanzil.net",
+    "notice": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. This text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Verbatim copies may be distributed; changing the text is not allowed. Indicate Tanzil as the source and link to tanzil.net."
+  },
+  "structure": {
+    "publisher": "Tanzil Project",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://tanzil.net",
+    "sourceFile": "quran-data.xml"
+  },
+  "translations": {
+    "catalogFile": "translations/catalog.json",
+    "terms": "Each edition's author, source, version, and license URL are listed in the catalogue. Translation verse text and footnotes are kept verbatim."
+  }
+}

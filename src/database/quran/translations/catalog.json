@@ -1,0 +1,142 @@
+[
+  {
+    "path": "/translations/en-saheeh/",
+    "edition": "english_saheeh",
+    "language": "english",
+    "code": "en",
+    "direction": "ltr",
+    "author": "English Translation - Noor International Center",
+    "source": "https://quranenc.com/en/browse/english_saheeh/",
+    "license": {
+      "status": "granted",
+      "text": "QuranEnc.com permits download and re-publication of translation contents on 7 conditions: no modification/addition/deletion; credit the publisher and QuranEnc.com; state the version number; keep the transcript information; report notes back; keep up to date with the latest version; no inappropriate advertising.",
+      "url": "https://quranenc.com/en/home/api"
+    },
+    "version": "1.1.2",
+    "chapters": 114,
+    "files": {
+      "quran": "/translations/en-saheeh/quran.json",
+      "chapters": "/translations/en-saheeh/chapters/{1-114}.json"
+    }
+  },
+  {
+    "path": "/translations/fr-rashid/",
+    "edition": "french_rashid",
+    "language": "french",
+    "code": "fr",
+    "direction": "ltr",
+    "author": "French Translation - Rachid Maach",
+    "source": "https://quranenc.com/en/browse/french_rashid/",
+    "license": {
+      "status": "granted",
+      "text": "QuranEnc.com permits download and re-publication of translation contents on 7 conditions: no modification/addition/deletion; credit the publisher and QuranEnc.com; state the version number; keep the transcript information; report notes back; keep up to date with the latest version; no inappropriate advertising.",
+      "url": "https://quranenc.com/en/home/api"
+    },
+    "version": "1.0.3",
+    "chapters": 114,
+    "files": {
+      "quran": "/translations/fr-rashid/quran.json",
+      "chapters": "/translations/fr-rashid/chapters/{1-114}.json"
+    }
+  },
+  {
+    "path": "/translations/es-garcia/",
+    "edition": "spanish_garcia",
+    "language": "spanish",
+    "code": "es",
+    "direction": "ltr",
+    "author": "Spanish Translation - Isa Garcia",
+    "source": "https://quranenc.com/en/browse/spanish_garcia/",
+    "license": {
+      "status": "granted",
+      "text": "QuranEnc.com permits download and re-publication of translation contents on 7 conditions: no modification/addition/deletion; credit the publisher and QuranEnc.com; state the version number; keep the transcript information; report notes back; keep up to date with the latest version; no inappropriate advertising.",
+      "url": "https://quranenc.com/en/home/api"
+    },
+    "version": "1.0.2",
+    "chapters": 114,
+    "files": {
+      "quran": "/translations/es-garcia/quran.json",
+      "chapters": "/translations/es-garcia/chapters/{1-114}.json"
+    }
+  },
+  {
+    "path": "/translations/tr-rwwad/",
+    "edition": "turkish_rwwad",
+    "language": "turkish",
+    "code": "tr",
+    "direction": "ltr",
+    "author": "Turkish Translation - Rowwad Translation Center",
+    "source": "https://quranenc.com/en/browse/turkish_rwwad/",
+    "license": {
+      "status": "granted",
+      "text": "QuranEnc.com permits download and re-publication of translation contents on 7 conditions: no modification/addition/deletion; credit the publisher and QuranEnc.com; state the version number; keep the transcript information; report notes back; keep up to date with the latest version; no inappropriate advertising.",
+      "url": "https://quranenc.com/en/home/api"
+    },
+    "version": "1.0.4",
+    "chapters": 114,
+    "files": {
+      "quran": "/translations/tr-rwwad/quran.json",
+      "chapters": "/translations/tr-rwwad/chapters/{1-114}.json"
+    }
+  },
+  {
+    "path": "/translations/id-sabiq/",
+    "edition": "indonesian_sabiq",
+    "language": "indonesian",
+    "code": "id",
+    "direction": "ltr",
+    "author": "Indonesian Translation - Sabiq Company",
+    "source": "https://quranenc.com/en/browse/indonesian_sabiq/",
+    "license": {
+      "status": "granted",
+      "text": "QuranEnc.com permits download and re-publication of translation contents on 7 conditions: no modification/addition/deletion; credit the publisher and QuranEnc.com; state the version number; keep the transcript information; report notes back; keep up to date with the latest version; no inappropriate advertising.",
+      "url": "https://quranenc.com/en/home/api"
+    },
+    "version": "1.1.3",
+    "chapters": 114,
+    "files": {
+      "quran": "/translations/id-sabiq/quran.json",
+      "chapters": "/translations/id-sabiq/chapters/{1-114}.json"
+    }
+  },
+  {
+    "path": "/translations/bn-zakaria/",
+    "edition": "bengali_zakaria",
+    "language": "bengali",
+    "code": "bn",
+    "direction": "ltr",
+    "author": "Bengali Translation - Abu Bakr Zakaria",
+    "source": "https://quranenc.com/en/browse/bengali_zakaria/",
+    "license": {
+      "status": "granted",
+      "text": "QuranEnc.com permits download and re-publication of translation contents on 7 conditions: no modification/addition/deletion; credit the publisher and QuranEnc.com; state the version number; keep the transcript information; report notes back; keep up to date with the latest version; no inappropriate advertising.",
+      "url": "https://quranenc.com/en/home/api"
+    },
+    "version": "1.1.1",
+    "chapters": 114,
+    "files": {
+      "quran": "/translations/bn-zakaria/quran.json",
+      "chapters": "/translations/bn-zakaria/chapters/{1-114}.json"
+    }
+  },
+  {
+    "path": "/translations/ur-kanzuliman/",
+    "edition": "urdu_kanzuliman",
+    "language": "urdu",
+    "code": "ur",
+    "direction": "rtl",
+    "author": "Ahmed Raza Khan, Kanzul Iman (1911)",
+    "source": "https://tanzil.net/trans/ur.kanzuliman",
+    "license": {
+      "status": "granted",
+      "text": "Public domain. Ahmed Raza Khan, Kanzul Iman, 1911. Translator died 1921 (https://en.wikipedia.org/wiki/Ahmed_Raza_Khan_Barelvi), so out of copyright in life+70 jurisdictions (since 1992) and in the US. The snapshot is Tanzil's copy of the text, `ur.kanzuliman`, last updated 2011-03-17.",
+      "url": "https://tanzil.net/trans/ur.kanzuliman"
+    },
+    "version": "n/a",
+    "chapters": 114,
+    "files": {
+      "quran": "/translations/ur-kanzuliman/quran.json",
+      "chapters": "/translations/ur-kanzuliman/chapters/{1-114}.json"
+    }
+  }
+]

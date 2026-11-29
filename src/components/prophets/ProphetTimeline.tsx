@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import type { Prophet } from "@/types/prophet";
 import { eras } from "@/database/catalog";
 import Icon from "@/components/ui/Icon";
+import GlossaryText from "@/components/ui/GlossaryText";
 import { giveFeedback } from "@/lib/feedback";
 import {
   ERA_TREE_ROWS,
@@ -408,9 +409,9 @@ export default function ProphetTimeline({ prophets, allProphets, onOpen }: Proph
             <div className={styles.treeEraRail}>
               <span className={styles.treeEraDot} aria-hidden="true" />
               <div className={styles.treeEraRailCard}>
-                <p className={styles.treeEraSpan}>{era.span}</p>
+                <p className={styles.treeEraSpan}><GlossaryText>{era.span}</GlossaryText></p>
                 <h3 id={`tree-era-${era.value}`} className={styles.treeEraTitle}>
-                  {era.title}
+                  <GlossaryText>{era.title}</GlossaryText>
                 </h3>
               </div>
             </div>

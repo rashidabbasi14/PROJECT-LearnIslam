@@ -30,6 +30,34 @@
   backdrop-filter: blur(18px);
 }
 
+.pageTitle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.pageTitleBar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: grid;
+  min-height: 62px;
+  place-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 84%, transparent);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(18px);
+}
+.pageTitleBar h1 { margin: 0; color: var(--green); font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 600; letter-spacing: .02em; }
+
 .headerInner,
 .brand,
 .headerNav,
@@ -74,7 +102,7 @@
 
 .sidebar {
   position: fixed;
-  z-index: 25;
+  z-index: 45;
   display: flex;
   flex-direction: column;
   top: 0;
@@ -90,15 +118,33 @@
 
 .sidebarExpanded { width: 208px; }
 .sidebar .menuButton { margin: 0; }
+.sidebarBrand { display: none; }
+.sidebarExpanded .sidebarBrand {
+  position: absolute;
+  top: 26px;
+  left: 65px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sidebarBrand strong,
+.sidebarBrand span { font-family: Georgia, "Times New Roman", serif; font-size: 16px; font-weight: 600; letter-spacing: -.035em; }
+.sidebarBrand span { color: var(--green); }
+.sidebarBrand:hover strong { color: var(--green); }
+.sidebarBrand:focus-visible { border-radius: 4px; outline: 2px solid var(--green); outline-offset: 4px; }
 
 .sidebarNav { display: grid; gap: 6px; padding: 76px 10px 17px; }
 .sidebarBottom { margin-top: auto; padding: 10px; }
+.sidebarBookmarkLink { width: 100%; gap: 18px; cursor: pointer; background: transparent; font-family: inherit; text-align: left; }
 .sidebarThemeButton {
   width: 100%;
   min-width: 0;
   min-height: 44px;
   justify-content: center;
-  gap: 14px;
+  gap: 18px;
   padding-inline: 0;
   border: 1px solid transparent;
   border-radius: 12px;
@@ -112,7 +158,7 @@
 .sidebarThemeButton span { display: none; }
 .sidebarThemeButton span { font-size: 11px; font-weight: 700; white-space: nowrap; }
 .sidebarExpanded .sidebarThemeButton { justify-content: flex-start; padding-inline: 11px; }
-.sidebarExpanded .sidebarThemeButton span { display: inline; }
+.sidebarExpanded .sidebarThemeButton span { display: inline; flex: 1; text-align: left; }
 
 .sidebarLink {
   display: flex;
@@ -136,10 +182,11 @@
 .sidebarExpanded .sidebarLink span { display: inline; }
 .sidebarLink:hover,
 .sidebarLink:focus-visible { border-color: color-mix(in srgb, var(--green) 22%, var(--line)); color: var(--ink); background: var(--green-wash); outline: none; }
+.sidebarLink[aria-current="page"] { color: var(--green); background: var(--green-wash); }
 
 .sidebarBackdrop {
   position: fixed;
-  z-index: 24;
+  z-index: 41;
   inset: 0;
   border: 0;
   background: rgba(0, 0, 0, 0.24);
@@ -482,7 +529,7 @@
 }
 
 .library {
-  padding-top: 88px;
+  padding-top: 22px;
   scroll-margin-top: 100px;
 }
 
@@ -511,11 +558,16 @@
 }
 
 .filterPanel {
+  position: relative;
   padding: 22px 23px 17px;
   border: 1px solid var(--line);
   border-radius: 19px;
   background: var(--surface);
   box-shadow: 0 8px 25px rgba(35, 53, 43, 0.035);
+}
+
+.filterPanel:has(button[aria-haspopup="listbox"][aria-expanded="true"]) {
+  z-index: 60;
 }
 
 .filterGrid {
@@ -544,8 +596,7 @@
   text-transform: uppercase;
 }
 
-.searchControl,
-.selectControl {
+.searchControl {
   position: relative;
   display: flex;
   min-height: 47px;
@@ -559,14 +610,12 @@
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.searchControl:focus-within,
-.selectControl:focus-within {
+.searchControl:focus-within {
   border-color: color-mix(in srgb, var(--green) 56%, var(--line));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 11%, transparent);
 }
 
-.searchControl input,
-.selectControl select {
+.searchControl input {
   width: 100%;
   min-width: 0;
   padding: 0;
@@ -599,18 +648,8 @@
   font-size: 10px;
 }
 
-.selectControl select {
-  appearance: none;
-  height: 43px;
-  padding-right: 15px;
-  cursor: pointer;
-}
-
-.selectControl > svg {
-  position: absolute;
-  right: 12px;
-  pointer-events: none;
-}
+.selectControl { min-height: 47px; }
+.selectControl > button { min-height: 47px; padding-inline: 13px; font-size: 11px; }
 
 .filterBottom,
 .filterSummary,
@@ -2311,11 +2350,13 @@
   .sidebarLink { justify-content: center; gap: 0; padding-inline: 0; }
   .sidebarExpanded .sidebarLink { justify-content: flex-start; gap: 14px; padding-inline: 11px; }
   .sidebarThemeButton { gap: 0; }
-  .sidebarExpanded .sidebarThemeButton { justify-content: flex-start; padding-inline: 11px; }
+  .sidebarExpanded .sidebarThemeButton { justify-content: flex-start; gap: 14px; padding-inline: 11px; }
   .sidebarExpanded .sidebarThemeButton span { display: inline; }
   .sidebarBackdrop { inset: 66px 0 0; }
   .headerNav { gap: 16px; padding-right: 4px; }
   .headerNav a { font-size: 10px; }
+  .pageTitle { font-size: 13px; }
+  .siteHeader .brand > span:last-child { display: none; }
   .themeButton { min-width: 42px; min-height: 42px; padding: 0 11px; }
   .hero { min-height: 0; grid-template-columns: 1fr; gap: 10px; margin-top: 17px; padding: 37px 25px 100px; border-radius: 22px; }
   .hero h1 { font-size: clamp(43px, 10vw, 60px); }
@@ -2327,7 +2368,7 @@
   .heroStats div + div { padding-left: 14px; }
   .heroStats strong { display: block; font-size: 20px; }
   .heroStats span { display: block; max-width: 120px; margin-top: 2px; font-size: 8px; }
-  .library { padding-top: 62px; }
+  .library { padding-top: 18px; }
   .sectionIntro { display: block; }
   .sectionIntro h2 { max-width: 460px; font-size: 35px; }
   .sectionIntro > p { margin-top: 10px; text-align: left; }
@@ -2335,16 +2376,14 @@
   .filterPanel { padding: 17px; }
   .filterGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .searchField { grid-column: 1 / -1; }
-  .searchControl, .selectControl { min-height: 46px; }
+  .searchControl { min-height: 46px; }
   .filterBottom { align-items: center; flex-direction: row; gap: 6px; }
   .filterSummary { flex: 0 0 auto; gap: 4px; white-space: nowrap; font-size: 8px; }
   .filterActions { width: auto; min-width: 0; flex: 1 1 auto; justify-content: flex-end; gap: 5px; }
   .viewSwitch { min-width: 0; flex: 0 1 auto; }
   .viewButton { min-width: 0; flex: 1 1 0; gap: 4px; padding-inline: 6px; font-size: 8px; }
   .fieldLabel { font-size: 7px; letter-spacing: 0.08em; }
-  .selectControl { padding-inline: 8px; }
-  .selectControl select { font-size: 9px; }
-  .selectControl > svg { right: 7px; }
+  .selectControl > button { min-height: 46px; padding-inline: 8px; font-size: 9px; }
   .filterContext { max-width: 40vw; }
   .sourceLegend { gap: 8px; }
   .cardGrid { gap: 11px; }
@@ -2400,6 +2439,7 @@
   .brand small { font-size: 8px; }
   .headerNav { gap: 11px; }
   .headerNav a { font-size: 9px; }
+  .pageTitle { font-size: 11px; }
   .themeButton { width: 42px; min-width: 42px; padding: 0; }
   .themeButton span { display: none; }
   .hero { margin-top: 12px; padding: 31px 19px 96px; }

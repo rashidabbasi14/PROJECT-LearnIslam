@@ -5,8 +5,16 @@ import type { ChangeEvent } from "react";
 import { prophets } from "@/database";
 import { eras, scriptures, sourceTraditions } from "@/database/catalog";
 import { scholarlyNotes } from "@/database/notes";
-import type { Prophet, ThemeMode, ViewMode } from "@/types/prophet";
+import type { Prophet, ViewMode } from "@/types/prophet";
+import type { QuranReference } from "@/components/quran/QuranReferenceText";
+import QuranReferenceText from "@/components/quran/QuranReferenceText";
+import QuranReader from "@/components/quran/QuranReader";
+import quranStyles from "@/components/quran/quran.module.css";
+import GlossaryText from "@/components/ui/GlossaryText";
 import Icon from "@/components/ui/Icon";
+import Dropdown from "@/components/ui/Dropdown";
+import AppSidebar from "@/components/layout/AppSidebar";
+import PageHeading from "@/components/layout/PageHeading";
 import { giveFeedback } from "@/lib/feedback";
 import { ProphetCard } from "./ProphetCard";
 import ProphetTable from "./ProphetTable";
@@ -27,46 +35,12 @@ export default function ProphetExplorer() {
   const [scripture, setScripture] = useState("ALL");
   const [source, setSource] = useState("ALL");
   const [view, setView] = useState<ViewMode>("cards");
-  const [sidebarExpanded, setSidebarExpanded] = useState(false);
-  const [theme, setTheme] = useState<ThemeMode>("light");
-  const [themeReady, setThemeReady] = useState(false);
   const [activeProphet, setActiveProphet] = useState<Prophet | null>(null);
+  const [quranReference, setQuranReference] = useState<QuranReference | null>(null);
   const [notice, setNotice] = useState("");
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    let initialTheme: ThemeMode = "light";
-    try {
-      const saved = window.localStorage.getItem("prophets-theme");
-      if (saved === "light" || saved === "dark") initialTheme = saved;
-      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) initialTheme = "dark";
-    } catch {
-      // The app remains usable when browser storage is unavailable.
-    }
-    setTheme(initialTheme);
-    document.documentElement.dataset.theme = initialTheme;
-    setThemeReady(true);
-  }, []);
-
-  useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSidebarExpanded(false);
-    };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, []);
-
-  useEffect(() => {
-    if (!themeReady) return;
-    document.documentElement.dataset.theme = theme;
-    try {
-      window.localStorage.setItem("prophets-theme", theme);
-    } catch {
-      // The selected theme still applies for the current visit.
-    }
-  }, [theme, themeReady]);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -125,6 +99,13 @@ export default function ProphetExplorer() {
     window.setTimeout(() => lastTrigger.current?.focus(), 0);
   }
 
+  function openQuranReference(reference: QuranReference) {
+    giveFeedback();
+    setQuranReference(reference);
+  }
+
+  const closeQuranReference = useCallback(() => setQuranReference(null), []);
+
   function resetFilters() {
     setSearch("");
     setEra("ALL");
@@ -139,64 +120,12 @@ export default function ProphetExplorer() {
     giveFeedback();
   }
 
-  function toggleTheme() {
-    setTheme((current) => current === "light" ? "dark" : "light");
-    giveFeedback();
-  }
-
-  function toggleSidebar() {
-    setSidebarExpanded((expanded) => !expanded);
-    giveFeedback();
-  }
-
   const handleSearch = (event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value);
 
   return (
     <div className={styles.appShell}>
-      <header className={styles.siteHeader}>
-        <div className={`${styles.container} ${styles.headerInner}`}>
-          <a className={styles.brand} href="#top" aria-label="Prophets of Islam home">
-            <span className={styles.brandMark}><Icon name="spark" size={20} /></span>
-            <span><strong>THE PROPHETIC</strong><small>REFERENCE</small></span>
-          </a>
-          <nav className={styles.headerNav} aria-label="Main navigation">
-            <a href="#library">Explore</a>
-            <a href="#notes">Scholarly notes</a>
-          </nav>
-        </div>
-      </header>
-
-      {sidebarExpanded && <button className={styles.sidebarBackdrop} type="button" aria-label="Close sidebar" onClick={() => setSidebarExpanded(false)} />}
-      <aside id="site-sidebar" className={`${styles.sidebar} ${sidebarExpanded ? styles.sidebarExpanded : ""}`} aria-label="Site sidebar">
-        <button
-          className={styles.menuButton}
-          type="button"
-          aria-label={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
-          aria-expanded={sidebarExpanded}
-          aria-controls="site-sidebar"
-          onClick={toggleSidebar}
-        >
-          <Icon name="menu" size={19} />
-        </button>
-        <nav className={styles.sidebarNav}>
-          <a className={styles.sidebarLink} href="#library" title={sidebarExpanded ? undefined : "Prophets History"} onClick={() => setSidebarExpanded(false)}>
-            <Icon name="book" size={19} />
-            <span>Prophets History</span>
-          </a>
-        </nav>
-        <div className={styles.sidebarBottom}>
-          <button
-            className={`${styles.themeButton} ${styles.sidebarThemeButton}`}
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-            title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-          >
-            <Icon name={theme === "light" ? "moon" : "sun"} size={18} />
-            <span>{theme === "light" ? "Night theme" : "Day theme"}</span>
-          </button>
-        </div>
-      </aside>
+      <AppSidebar active="prophets" />
+      <PageHeading title="Prophets History" />
 
       <main id="top" className={styles.container}>
         <section className={styles.hero} aria-labelledby="hero-title">
@@ -204,9 +133,9 @@ export default function ProphetExplorer() {
           <div className={styles.heroContent}>
             <p className={styles.eyebrow}><span /> A considered guide to the Quranic tradition</p>
             <h1 id="hero-title">Stories of faith,<br /><em>across the ages.</em></h1>
-            <p className={styles.heroDescription}>
+            <p className={styles.heroDescription}><GlossaryText>
               Meet the 25 prophets named in the Quran. Follow their chronology, explore their stories, and see the traditions that preserve their legacy.
-            </p>
+            </GlossaryText></p>
             <div className={styles.heroActions}>
               <a className={styles.primaryCta} href="#library" onClick={() => giveFeedback()}>
                 Begin exploring <Icon name="arrow" size={17} />
@@ -226,15 +155,7 @@ export default function ProphetExplorer() {
           </div>
         </section>
 
-        <section id="library" className={styles.library} aria-labelledby="library-title">
-          <div className={styles.sectionIntro}>
-            <div>
-              <p className={styles.sectionEyebrow}>Explore the collection</p>
-              <h2 id="library-title">A journey through the prophets</h2>
-            </div>
-            <p>Search every profile, source, place, and story.<br className={styles.desktopBreak} /> Select any name for a deeper look.</p>
-          </div>
-
+        <section id="library" className={styles.library} aria-label="Prophet profiles">
           <section className={styles.filterPanel} aria-label="Search and filter the prophets">
             <div className={styles.filterGrid}>
               <label className={`${styles.field} ${styles.searchField}`}>
@@ -254,33 +175,15 @@ export default function ProphetExplorer() {
               </label>
               <label className={styles.field}>
                 <span className={styles.fieldLabel}>Era</span>
-                <span className={styles.selectControl}>
-                  <select value={era} onChange={(event) => setEra(event.target.value)} aria-label="Filter by era">
-                    <option value="ALL">All eras</option>
-                    {eras.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
-                  </select>
-                  <Icon name="chevron" size={16} />
-                </span>
+                <Dropdown className={styles.selectControl} value={era} ariaLabel="Filter by era" options={[{ value: "ALL", label: "All eras" }, ...eras.map((item) => ({ value: item.value, label: item.label }))]} onChange={setEra} />
               </label>
               <label className={styles.field}>
                 <span className={styles.fieldLabel}>Scripture</span>
-                <span className={styles.selectControl}>
-                  <select value={scripture} onChange={(event) => setScripture(event.target.value)} aria-label="Filter by scripture">
-                    <option value="ALL">All scripture</option>
-                    {scriptures.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
-                  </select>
-                  <Icon name="chevron" size={16} />
-                </span>
+                <Dropdown className={styles.selectControl} value={scripture} ariaLabel="Filter by scripture" options={[{ value: "ALL", label: "All scripture" }, ...scriptures.map((item) => ({ value: item.value, label: item.label }))]} onChange={setScripture} />
               </label>
               <label className={styles.field}>
                 <span className={styles.fieldLabel}>Source tradition</span>
-                <span className={styles.selectControl}>
-                  <select value={source} onChange={(event) => setSource(event.target.value)} aria-label="Filter by source tradition">
-                    <option value="ALL">All sources</option>
-                    {sourceTraditions.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
-                  </select>
-                  <Icon name="chevron" size={16} />
-                </span>
+                <Dropdown className={styles.selectControl} value={source} ariaLabel="Filter by source tradition" options={[{ value: "ALL", label: "All sources" }, ...sourceTraditions.map((item) => ({ value: item.value, label: item.label }))]} onChange={setSource} />
               </label>
             </div>
 
@@ -328,12 +231,12 @@ export default function ProphetExplorer() {
             </div>
           ) : view === "cards" ? (
             <div className={styles.cardGrid} key={`cards-${search}-${era}-${scripture}-${source}`}>
-              {filteredProphets.map((prophet, index) => <ProphetCard key={prophet.num} prophet={prophet} index={index} onOpen={openProfile} />)}
+              {filteredProphets.map((prophet, index) => <ProphetCard key={prophet.num} prophet={prophet} index={index} onOpen={openProfile} onOpenQuran={openQuranReference} />)}
             </div>
           ) : view === "timeline" ? (
             <ProphetTimeline prophets={filteredProphets} allProphets={prophets} onOpen={openProfile} />
           ) : (
-            <ProphetTable prophets={filteredProphets} onOpen={openProfile} />
+            <ProphetTable prophets={filteredProphets} onOpen={openProfile} onOpenQuran={openQuranReference} />
           )}
         </section>
 
@@ -348,7 +251,7 @@ export default function ProphetExplorer() {
               <article key={note.title} className={`${styles.noteCard} ${noteClassName(note.tone)}`}>
                 <p className={styles.noteEyebrow}>{note.eyebrow}</p>
                 <h3>{note.title}</h3>
-                <p>{note.body}</p>
+                <p><QuranReferenceText onOpen={openQuranReference}>{note.body}</QuranReferenceText></p>
               </article>
             ))}
           </div>
@@ -356,14 +259,14 @@ export default function ProphetExplorer() {
 
         <aside className={styles.editorialNote}>
           <Icon name="mark" size={20} />
-          <p><strong>A note on sources.</strong> Dates, locations, and biographical details are often traditional estimates. The original sources differ, and some accounts are debated. Each profile identifies its source tradition.</p>
+          <p><strong>A note on sources.</strong> <GlossaryText>Dates, locations, and biographical details are often traditional estimates. The original sources differ, and some accounts are debated. Each profile identifies its source tradition.</GlossaryText></p>
         </aside>
       </main>
 
       <footer className={styles.siteFooter}>
         <div className={`${styles.container} ${styles.footerInner}`}>
-          <a className={styles.brand} href="#top"><span className={styles.brandMark}><Icon name="spark" size={18} /></span><span><strong>THE PROPHETIC</strong><small>REFERENCE</small></span></a>
-          <p>A quiet place to learn, reflect, and explore.</p>
+          <a className={styles.brand} href="#top"><span className={styles.brandMark}><Icon name="spark" size={18} /></span><span><strong>LEARN</strong><small>ISLAM</small></span></a>
+          <p><GlossaryText>A quiet place to learn, reflect, and explore.</GlossaryText></p>
           <a href="#top" className={styles.backToTop}>Back to top ↑</a>
         </div>
       </footer>
@@ -373,12 +276,15 @@ export default function ProphetExplorer() {
           prophet={activeProphet}
           allProphets={prophets}
           onClose={closeProfile}
+          onOpenQuran={openQuranReference}
           onNavigate={(nextProphet) => {
             giveFeedback();
             setActiveProphet(nextProphet);
           }}
         />
       )}
+
+      {quranReference && <div className={quranStyles.referenceOverlayBackdrop}><QuranReader embedded initialReference={quranReference} onClose={closeQuranReference} /></div>}
 
       <div className={`${styles.toast} ${notice ? styles.toastVisible : ""}`} role="status" aria-live="polite">
         <Icon name="mark" size={16} />{notice}

@@ -1,0 +1,25 @@
+.dropdown { position: relative; z-index: 1; width: 100%; min-width: 0; }
+.dropdown:has(.trigger[aria-expanded="true"]) { z-index: 30; }
+.trigger { display: flex; width: 100%; min-width: 0; min-height: 43px; align-items: center; justify-content: space-between; gap: 9px; padding: 0 11px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); background: var(--paper); cursor: pointer; font: inherit; font-size: 12px; text-align: left; transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+.trigger:hover,
+.trigger[aria-expanded="true"] { border-color: color-mix(in srgb, var(--green) 55%, var(--line)); }
+.trigger:focus-visible { outline: 2px solid color-mix(in srgb, var(--green) 50%, transparent); outline-offset: 2px; }
+.trigger > svg { flex: 0 0 auto; color: var(--ink-soft); transition: transform 150ms ease; }
+.trigger[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.value { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu { position: absolute; z-index: 40; top: calc(100% + 7px); left: 0; width: min(max(100%, 180px), calc(100vw - 16px)); max-height: min(340px, 55vh); overflow: auto; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 32px rgba(0, 0, 0, .18); overscroll-behavior: contain; animation: dropdownIn 130ms ease both; }
+.dropdown[data-menu-positioned="false"] .menu { visibility: hidden; }
+.dropdown[data-menu-placement="top"] .menu { top: auto; bottom: calc(100% + 7px); }
+.dropdown[data-menu-horizontal="right"] .menu { right: 0; left: auto; }
+.option { display: flex; width: 100%; min-height: 37px; align-items: center; gap: 8px; padding: 7px 9px; border: 0; border-radius: 8px; color: var(--ink); background: transparent; cursor: pointer; font: inherit; font-size: 11px; text-align: left; transition: color 130ms ease, background-color 130ms ease; }
+.option:hover,
+.option:focus-visible { outline: none; background: var(--green-wash); }
+.option[aria-selected="true"] { color: var(--green); background: var(--green-wash); font-weight: 700; }
+@keyframes dropdownIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .trigger > svg,
+  .option { transition: none; }
+  .menu { animation: none; }
+}

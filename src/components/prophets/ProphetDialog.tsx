@@ -5,15 +5,18 @@ import { sourceTraditions } from "@/database/catalog";
 import Icon from "@/components/ui/Icon";
 import { sourceClassName } from "./presentation";
 import styles from "./prophets.module.css";
+import QuranReferenceText, { type QuranReference } from "@/components/quran/QuranReferenceText";
+import quranStyles from "@/components/quran/quran.module.css";
 
 type ProphetDialogProps = {
   prophet: Prophet;
   onClose: () => void;
   onNavigate: (prophet: Prophet) => void;
+  onOpenQuran: (reference: QuranReference) => void;
   allProphets: readonly Prophet[];
 };
 
-export default function ProphetDialog({ prophet, onClose, onNavigate, allProphets }: ProphetDialogProps) {
+export default function ProphetDialog({ prophet, onClose, onNavigate, onOpenQuran, allProphets }: ProphetDialogProps) {
   const closeButton = useRef<HTMLButtonElement>(null);
   const currentIndex = allProphets.findIndex((item) => item.num === prophet.num);
   const previous = allProphets[currentIndex - 1];
@@ -80,30 +83,30 @@ export default function ProphetDialog({ prophet, onClose, onNavigate, allProphet
         </header>
 
         <div className={styles.dialogBody} key={prophet.num}>
-          <p className={styles.alignmentNote}>{prophet.alignmentNote}</p>
+          <p className={styles.alignmentNote}><QuranReferenceText onOpen={onOpenQuran}>{prophet.alignmentNote}</QuranReferenceText></p>
 
           <dl className={styles.profileFacts}>
-            <div><dt>Traditional age</dt><dd>{prophet.age}</dd></div>
-            <div><dt>Revealed scripture</dt><dd>{prophet.book}</dd></div>
-            <div><dt>Traditional locations</dt><dd>{prophet.location}</dd></div>
-            <div><dt>Family</dt><dd>{prophet.familySummary}</dd></div>
-            <div className={styles.factWide}><dt>Additional references</dt><dd>{prophet.references}</dd></div>
+            <div><dt>Traditional age</dt><dd><QuranReferenceText onOpen={onOpenQuran}>{prophet.age}</QuranReferenceText></dd></div>
+            <div><dt>Revealed scripture</dt><dd><QuranReferenceText onOpen={onOpenQuran}>{prophet.book}</QuranReferenceText></dd></div>
+            <div><dt>Traditional locations</dt><dd><QuranReferenceText onOpen={onOpenQuran}>{prophet.location}</QuranReferenceText></dd></div>
+            <div><dt>Family</dt><dd><QuranReferenceText onOpen={onOpenQuran}>{prophet.familySummary}</QuranReferenceText></dd></div>
+            <div className={styles.factWide}><dt>Additional references</dt><dd><QuranReferenceText onOpen={onOpenQuran}>{prophet.references}</QuranReferenceText></dd></div>
           </dl>
 
           <div className={styles.profileSections}>
             <section className={styles.profileSection}>
               <h3>Life &amp; legacy</h3>
               <div className={styles.bulletColumns}>
-                <div><h4>Characteristics</h4><ul>{prophet.characteristics.map((item) => <li key={item}>{item}</li>)}</ul></div>
-                <div><h4>Achievements</h4><ul>{prophet.achievements.map((item) => <li key={item}>{item}</li>)}</ul></div>
-                <div><h4>Key details</h4><ul>{prophet.keyDetails.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                <div><h4>Characteristics</h4><ul>{prophet.characteristics.map((item) => <li key={item}><QuranReferenceText onOpen={onOpenQuran}>{item}</QuranReferenceText></li>)}</ul></div>
+                <div><h4>Achievements</h4><ul>{prophet.achievements.map((item) => <li key={item}><QuranReferenceText onOpen={onOpenQuran}>{item}</QuranReferenceText></li>)}</ul></div>
+                <div><h4>Key details</h4><ul>{prophet.keyDetails.map((item) => <li key={item}><QuranReferenceText onOpen={onOpenQuran}>{item}</QuranReferenceText></li>)}</ul></div>
               </div>
             </section>
 
             <section className={styles.familyGrid} aria-label="Family details">
-              <div className={styles.familyCard}><h3>Parents</h3><ul>{prophet.parents.map((item) => <li key={item}>{item}</li>)}</ul></div>
-              <div className={styles.familyCard}><h3>Wives &amp; spouses</h3><ul>{prophet.wives.map((item) => <li key={item}>{item}</li>)}</ul></div>
-              <div className={styles.familyCard}><h3>Children</h3><ul>{prophet.children.map((item) => <li key={item}>{item}</li>)}</ul></div>
+              <div className={styles.familyCard}><h3>Parents</h3><ul>{prophet.parents.map((item) => <li key={item}><QuranReferenceText onOpen={onOpenQuran}>{item}</QuranReferenceText></li>)}</ul></div>
+              <div className={styles.familyCard}><h3>Wives &amp; spouses</h3><ul>{prophet.wives.map((item) => <li key={item}><QuranReferenceText onOpen={onOpenQuran}>{item}</QuranReferenceText></li>)}</ul></div>
+              <div className={styles.familyCard}><h3>Children</h3><ul>{prophet.children.map((item) => <li key={item}><QuranReferenceText onOpen={onOpenQuran}>{item}</QuranReferenceText></li>)}</ul></div>
             </section>
 
             <section className={styles.profileSection}>
@@ -119,10 +122,10 @@ export default function ProphetDialog({ prophet, onClose, onNavigate, allProphet
                     <article key={`${story.source}-${story.title}`} className={styles.storyCard}>
                       <div className={styles.storyMeta}>
                         <span className={`${styles.sourceTag} ${traditionClass}`}>{tradition?.label ?? story.category}</span>
-                        <span>{story.source}</span>
+                        <span><QuranReferenceText className={quranStyles.quranCitationLink} quranContext={/quran/i.test(story.category)} onOpen={onOpenQuran}>{story.source}</QuranReferenceText></span>
                       </div>
-                      <h4>{story.title}</h4>
-                      <p>{story.text}</p>
+                      <h4><QuranReferenceText quranContext={/quran/i.test(story.category)} onOpen={onOpenQuran}>{story.title}</QuranReferenceText></h4>
+                      <p><QuranReferenceText quranContext={/quran/i.test(story.category)} onOpen={onOpenQuran}>{story.text}</QuranReferenceText></p>
                     </article>
                   );
                 })}
@@ -131,7 +134,7 @@ export default function ProphetDialog({ prophet, onClose, onNavigate, allProphet
 
             <aside className={styles.sourceCaution}>
               <Icon name="mark" size={17} />
-              <p>Dates, locations, family details, and some later narratives come from traditional or cross-scriptural sources. They can vary and are not all equally established.</p>
+              <p><QuranReferenceText onOpen={onOpenQuran}>Dates, locations, family details, and some later narratives come from traditional or cross-scriptural sources. They can vary and are not all equally established.</QuranReferenceText></p>
             </aside>
           </div>
         </div>
