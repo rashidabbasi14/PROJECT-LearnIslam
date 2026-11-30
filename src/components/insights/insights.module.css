@@ -8,6 +8,7 @@
 .filters input, .filters select { width: 100%; min-width: 0; min-height: 46px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--surface); }
 .layout { margin-top: 24px; }
 .indexCard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 24px); padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.indexExpand { grid-column: 1 / -1; justify-self: start; min-height: 40px; margin: 0 9px; padding: 4px 0; border: 0; background: transparent; color: var(--green); font-size: .84rem; font-weight: 650; cursor: pointer; }
 .count { margin: 25px 0 14px; color: var(--ink-soft); font-size: .88rem; }
 .chapter { margin: 25px 0 10px; color: var(--green-deep); font: 500 22px Georgia, serif; }
 .chapter span { color: var(--ink-soft); font: 14px system-ui, sans-serif; }

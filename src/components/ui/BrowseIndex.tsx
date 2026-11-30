@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import styles from "./browse-index.module.css";
 
-export default function BrowseIndex({ title, options, value, onChange, children, embedded = false, initialLimit }: {
+export default function BrowseIndex({ title, options, value, onChange, children, embedded = false, initialLimit, expanded: controlledExpanded }: {
   title: string;
   options: { value: string; label: string; count?: number }[];
   value: string;
@@ -9,8 +9,10 @@ export default function BrowseIndex({ title, options, value, onChange, children,
   children?: ReactNode;
   embedded?: boolean;
   initialLimit?: number;
+  expanded?: boolean;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const [localExpanded, setLocalExpanded] = useState(false);
+  const expanded = controlledExpanded ?? localExpanded;
   const optionsId = useId();
   const isLimited = initialLimit !== undefined && options.length > initialLimit;
   let visibleOptions = isLimited && !expanded ? options.slice(0, initialLimit) : options;
@@ -26,7 +28,7 @@ export default function BrowseIndex({ title, options, value, onChange, children,
         <span>{option.label}</span>{option.count !== undefined && <span className={styles.count} aria-hidden="true">{option.count}</span>}
       </button>)}
     </div>
-    {isLimited && <button className={styles.showMore} type="button" aria-expanded={expanded} aria-controls={optionsId} onClick={() => setExpanded((current) => !current)}>
+    {isLimited && controlledExpanded === undefined && <button className={styles.showMore} type="button" aria-expanded={expanded} aria-controls={optionsId} onClick={() => setLocalExpanded((current) => !current)}>
       {expanded ? "Show less" : "Show more"}
     </button>}
   </aside>;
