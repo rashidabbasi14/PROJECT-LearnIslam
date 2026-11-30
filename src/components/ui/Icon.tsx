@@ -7,6 +7,7 @@ export type IconName =
   | "moon"
   | "book"
   | "quran"
+  | "prayer"
   | "pin"
   | "clock"
   | "grid"
@@ -39,6 +40,7 @@ const drawings: Record<IconName, ReactNode> = {
   moon: <path d="M20.8 14.2A8.5 8.5 0 0 1 9.8 3.2 8.7 8.7 0 1 0 20.8 14.2Z" />,
   book: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" /><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8" /></>,
   quran: <><path d="M12 3 4.5 6v12L12 21l7.5-3V6L12 3Z" /><path d="M12 3v18M7.5 8.3 10 9.4m4 5.2 2.5 1.1M16.5 8.3 14 9.4m-4 5.2-2.5 1.1" /></>,
+  prayer: <><path d="M3 21h18M5 21V10l3-2m11 13V10l-3-2M8 21v-8a4 4 0 0 1 8 0v8M8 8c0-3 4-5 4-5s4 2 4 5M12 1v2" /></>,
   pin: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
   clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></>,
   grid: <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></>,

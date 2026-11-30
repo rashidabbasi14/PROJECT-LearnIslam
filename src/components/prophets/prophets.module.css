@@ -1662,6 +1662,44 @@
   opacity: 0.85;
 }
 
+.familyRelationshipLegend {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.familyRelationshipLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.familyRelationshipLegend i {
+  width: 20px;
+  border-top: 2px solid var(--green);
+}
+
+.familyRelationshipLegend .familyLegendSpouse { border-top: 2px dashed var(--gold); }
+.familyRelationshipLegend .familyLegendDivorced { border-top: 2px dashed #bf6262; }
+.familyRelationshipLegend .familyLegendAdopted { border-top: 2px dashed #8d75c7; }
+.familyRelationshipLegend .familyLegendGuardian { border-top: 2px dotted #508cc3; }
+.familyRelationshipLegend .familyLegendUncertain { border-top: 2px dotted #b38c46; }
+
+.familyTreeLinks > .familyLinkDivorced { stroke: #bf6262; stroke-width: 2.5; stroke-dasharray: 7 4; }
+.familyTreeLinks > .familyLinkAdopted { stroke: #8d75c7; stroke-width: 2.5; stroke-dasharray: 7 4; }
+.familyTreeLinks > .familyLinkGuardian { stroke: #508cc3; stroke-width: 2.5; stroke-dasharray: 2 4; }
+.familyTreeLinks > .familyLinkUncertain { stroke: #b38c46; stroke-width: 2.5; stroke-dasharray: 2 4; }
+
+.familyTreePersonNode.familyNodeDivorced { border-color: #bf6262; border-style: dashed; }
+.familyTreePersonNode.familyNodeAdopted { border-color: #8d75c7; border-style: dashed; }
+.familyTreePersonNode.familyNodeGuardian { border-color: #508cc3; border-style: dotted; }
+.familyTreePersonNode.familyNodeUncertain { border-color: #b38c46; border-style: dotted; }
+.familyTreePersonNode .familyRelationshipBadge { font: 700 9px/1.2 system-ui, sans-serif; color: var(--ink-soft); }
+
 .familyTreeParents,
 .familyTreeCenter,
 .familyTreeBranches {

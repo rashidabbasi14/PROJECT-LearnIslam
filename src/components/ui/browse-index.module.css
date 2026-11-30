@@ -1,0 +1,16 @@
+.card { position: sticky; top: calc(var(--page-title-bar-height, 62px) + 18px); max-height: calc(100dvh - var(--page-title-bar-height, 62px) - 36px); padding: 14px; overflow: auto; scrollbar-width: thin; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.card h2, .embedded h2 { margin: 4px 9px 10px; color: var(--ink-soft); font-size: .84rem; font-weight: 650; }
+.embedded { min-width: 0; }
+.options { display: grid; gap: 3px; }
+.options button { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 7px 9px; border: 1px solid transparent; border-radius: 8px; background: transparent; text-align: start; font-size: .86rem; cursor: pointer; }
+.options button:hover, .options button[aria-pressed="true"] { border-color: var(--line); color: var(--green-deep); background: var(--green-wash); }
+.options button[aria-pressed="true"] { font-weight: 650; }
+.count { color: var(--ink-soft); font-size: .77rem; font-variant-numeric: tabular-nums; }
+.showMore { min-height: 40px; margin: 3px 9px 0; padding: 4px 0; border: 0; background: transparent; color: var(--green); font-size: .84rem; font-weight: 650; cursor: pointer; }
+@media (max-width: 700px) {
+  .card { position: static; max-height: none; margin-bottom: 18px; }
+  .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .embedded .options { grid-template-columns: minmax(0, 1fr); }
+  .options button { min-height: 44px; }
+}
+@media (max-width: 400px) { .card { padding: 9px; } }

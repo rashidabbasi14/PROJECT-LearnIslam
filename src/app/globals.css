@@ -66,6 +66,10 @@ body {
   transition: background-color 240ms ease, color 240ms ease;
 }
 
+@media (max-width: 700px) {
+  body { padding-right: 20px; }
+}
+
 button,
 input,
 select {

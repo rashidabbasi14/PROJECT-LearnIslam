@@ -87,6 +87,9 @@ for (const relation of familyRelationships) {
   if (!personIds.has(relation.fromId) || !personIds.has(relation.toId)) {
     throw new Error(`Family relationship ${relation.id} points to an unknown person id.`);
   }
+  if (relation.marriageStatus && relation.kind !== "spouse") {
+    throw new Error(`Family relationship ${relation.id} has a marriage status on a non-spouse relationship.`);
+  }
   for (const noteId of relation.noteIds) {
     if (!noteIds.has(noteId)) throw new Error(`Family relationship ${relation.id} points to an unknown note id.`);
   }

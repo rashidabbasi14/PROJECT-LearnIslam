@@ -27,8 +27,9 @@ export type FamilyRelationship = {
   id: string;
   fromId: string;
   toId: string;
-  kind: "parent-child" | "spouse";
+  kind: "parent-child" | "spouse" | "adoptive-parent" | "guardian";
   role?: "father" | "mother";
+  marriageStatus?: "divorced";
   evidenceStatus: EvidenceStatus;
   noteIds: readonly string[];
 };

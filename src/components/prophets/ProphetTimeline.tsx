@@ -24,6 +24,8 @@ type ComputedFamilyConnector = {
   key: string;
   d: string;
   kind: FamilyRelationship["kind"];
+  marriageStatus?: FamilyRelationship["marriageStatus"];
+  evidenceStatus: EvidenceStatus;
 };
 
 type FamilyDisplayPerson = {
@@ -83,6 +85,7 @@ function FamilyPersonNode({
   selected,
   side,
   date,
+  marker,
   onSelect,
   onOpenNotes,
 }: {
@@ -91,27 +94,35 @@ function FamilyPersonNode({
   selected?: boolean;
   side?: "left" | "right";
   date?: string;
+  marker?: "divorced" | "adoptive-parent" | "adopted-child" | "guardian" | "ward" | "uncertain";
   onSelect: (person: FamilyDisplayPerson, role: string, trigger: HTMLButtonElement) => void;
   onOpenNotes: (person: FamilyDisplayPerson, role: string, trigger: HTMLButtonElement) => void;
 }) {
   const displayName = displayPersonName(person);
   const action = selected ? (person.isProphet ? "Open profile." : "Open notes.") : "Explore family.";
+  const markerLabel = marker === "divorced" ? "Divorced"
+    : marker === "adoptive-parent" ? "Adoptive parent"
+    : marker === "adopted-child" ? "Adopted child"
+    : marker === "guardian" ? "Guardian"
+    : marker === "ward" ? "In their care"
+    : marker === "uncertain" ? "Uncertain" : null;
   return (
     <div className={styles.familyTreePerson} style={side ? { gridColumn: side === "right" ? 2 : 1 } : undefined}>
       <span className={styles.familyTreePersonRole}>{role}</span>
       <TimelineActionButton
-        className={`${styles.treeNodePill} ${styles.familyTreePersonNode} ${person.isProphet ? styles.familyTreeProphetRelatedNode : ""} ${selected ? styles.familyTreePersonSelected : ""}`}
+        className={`${styles.treeNodePill} ${styles.familyTreePersonNode} ${person.isProphet ? styles.familyTreeProphetRelatedNode : ""} ${selected ? styles.familyTreePersonSelected : ""} ${marker === "divorced" ? styles.familyNodeDivorced : marker === "adoptive-parent" || marker === "adopted-child" ? styles.familyNodeAdopted : marker === "guardian" || marker === "ward" ? styles.familyNodeGuardian : marker === "uncertain" ? styles.familyNodeUncertain : ""}`}
         onSelect={(trigger) => onSelect(person, role, trigger)}
         onLongPress={(trigger) => onOpenNotes(person, role, trigger)}
         familyPersonId={person.id}
         selected={selected}
-        ariaLabel={`${role}: ${displayName}. ${action} Shift+Enter opens notes.`}
+        ariaLabel={`${role}: ${displayName}. ${markerLabel ? `${markerLabel}. ` : ""}${action} Shift+Enter opens notes.`}
       >
         <strong>
           {displayName}
           {person.aliases?.length ? <> <span className={styles.familyTreePersonAliases}>({person.aliases.join(" · ")})</span></> : null}
         </strong>
         {date ? <small>{date}</small> : null}
+        {markerLabel && <small className={styles.familyRelationshipBadge}>{markerLabel}</small>}
       </TimelineActionButton>
     </div>
   );
@@ -263,14 +274,16 @@ export default function ProphetTimeline({ prophets, allProphets, onOpen, onOpenQ
   const selectedFamily = useMemo(() => {
     if (!selectedPerson || !selectedId) return null;
     const parents = familyRelationships.filter((relation) => relation.kind === "parent-child" && relation.toId === selectedId);
+    const careParents = familyRelationships.filter((relation) => (relation.kind === "adoptive-parent" || relation.kind === "guardian") && relation.toId === selectedId);
     const spouses = familyRelationships.filter((relation) => relation.kind === "spouse" && (relation.fromId === selectedId || relation.toId === selectedId));
     const children = familyRelationships.filter((relation) => relation.kind === "parent-child" && relation.fromId === selectedId);
+    const careChildren = familyRelationships.filter((relation) => (relation.kind === "adoptive-parent" || relation.kind === "guardian") && relation.fromId === selectedId);
     const childIds = new Set(children.map((relation) => relation.toId));
     const spouseIds = new Set(spouses.map((relation) => relation.fromId === selectedId ? relation.toId : relation.fromId));
     const spouseChildRelations = familyRelationships.filter((relation) =>
       relation.kind === "parent-child" && spouseIds.has(relation.fromId) && childIds.has(relation.toId),
     );
-    const directRelations = [...parents, ...spouses, ...children, ...spouseChildRelations];
+    const directRelations = [...parents, ...careParents, ...spouses, ...children, ...careChildren, ...spouseChildRelations];
 
     const asPerson = (id: string): FamilyDisplayPerson | null => {
       const person = peopleById.get(id);
@@ -291,6 +304,7 @@ export default function ProphetTimeline({ prophets, allProphets, onOpen, onOpenQ
     const spousePeople = uniquePeople([...spouseIds]).map((person) => ({
       person,
       role: spouses.some((relation) => relation.fromId === person.id) ? "Husband" : "Wife",
+      relation: spouses.find((relation) => relation.fromId === person.id || relation.toId === person.id)!,
     }));
     const childOrder = new Map<string, number>();
     for (const [index, { person }] of spousePeople.entries()) {
@@ -302,9 +316,11 @@ export default function ProphetTimeline({ prophets, allProphets, onOpen, onOpenQ
       (a, b) => (childOrder.get(a.id) ?? spousePeople.length) - (childOrder.get(b.id) ?? spousePeople.length),
     );
     return {
-      parents: parents.map((relation) => ({ person: asPerson(relation.fromId)!, role: relation.role })),
+      parents: parents.map((relation) => ({ person: asPerson(relation.fromId)!, role: relation.role, relation })),
+      careParents: careParents.map((relation) => ({ person: asPerson(relation.fromId)!, relation })),
       spouses: spousePeople,
       children: childPeople,
+      careChildren: careChildren.map((relation) => ({ person: asPerson(relation.toId)!, relation })),
       relations: directRelations,
     };
   }, [selectedPerson, selectedId]);
@@ -351,18 +367,18 @@ export default function ProphetTimeline({ prophets, allProphets, onOpen, onOpenQ
 
       const direction = from.cy < to.cy ? 1 : -1;
       const startY = Math.round(direction > 0 ? from.bottom : from.top);
-      const endY = Math.round(direction > 0 ? to.top : to.bottom) - (relation.kind === "parent-child" ? direction * 4 : 0);
+      const endY = Math.round(direction > 0 ? to.top : to.bottom) - (relation.kind !== "spouse" ? direction * 4 : 0);
       const startX = Math.round(from.cx);
       const endX = Math.round(to.cx);
       const midY = (startY + endY) / 2;
-      const skipsSpouses = selectedFamily.spouses.length > 0 && relation.kind === "parent-child" && relation.fromId === selectedId;
+      const skipsSpouses = selectedFamily.spouses.length > 0 && relation.kind !== "spouse" && relation.fromId === selectedId;
       const d = skipsSpouses
         ? `M ${startX} ${startY} V ${startY + 12} H 22 V ${endY - 14} H ${endX} V ${endY}`
         : `M ${startX} ${startY} V ${midY} H ${endX} V ${endY}`;
-      nextConnectors.push({ key: relation.id, d, kind: relation.kind });
+      nextConnectors.push({ key: relation.id, d, kind: relation.kind, marriageStatus: relation.marriageStatus, evidenceStatus: relation.evidenceStatus });
     }
 
-    const signature = `${diagram.offsetWidth}:${diagram.offsetHeight}:${nextConnectors.map((item) => `${item.key}:${item.d}`).join("|")}`;
+    const signature = `${diagram.offsetWidth}:${diagram.offsetHeight}:${nextConnectors.map((item) => `${item.key}:${item.kind}:${item.marriageStatus}:${item.evidenceStatus}:${item.d}`).join("|")}`;
     if (signature !== familyLinkSignatureRef.current) {
       familyLinkSignatureRef.current = signature;
       setFamilyConnectors(nextConnectors);
@@ -477,13 +493,19 @@ export default function ProphetTimeline({ prophets, allProphets, onOpen, onOpenQ
       evidenceStatus: "evidenceStatus" in selectedPerson ? selectedPerson.evidenceStatus : undefined,
       aliases: "aliases" in selectedPerson ? selectedPerson.aliases : undefined,
     };
-    const renderFamilyPerson = (person: FamilyDisplayPerson, role: string, side?: "left" | "right") => (
+    const renderFamilyPerson = (
+      person: FamilyDisplayPerson,
+      role: string,
+      side?: "left" | "right",
+      marker?: "divorced" | "adoptive-parent" | "adopted-child" | "guardian" | "ward" | "uncertain",
+    ) => (
       <FamilyPersonNode
         key={person.id}
         person={person}
         role={role}
         date={referenceById.get(person.id)?.dateEra}
         side={side}
+        marker={marker}
         selected={person.id === selectedPerson.id}
         onSelect={selectFamilyPerson}
         onOpenNotes={openFamilyNotes}
@@ -493,6 +515,10 @@ export default function ProphetTimeline({ prophets, allProphets, onOpen, onOpenQ
     const previousId = focusPath.at(-2)?.id;
     const previousPerson = previousId ? peopleById.get(previousId) : undefined;
     const previousName = previousPerson ? displayPersonName(previousPerson) : null;
+    const hasDivorce = family.relations.some((relation) => relation.marriageStatus === "divorced");
+    const hasAdoption = family.relations.some((relation) => relation.kind === "adoptive-parent");
+    const hasGuardian = family.relations.some((relation) => relation.kind === "guardian");
+    const hasUncertainty = family.relations.some((relation) => relation.evidenceStatus === "uncertain");
 
     return (
       <section className={styles.timelineExplorer} aria-label={`${name} family tree`}>
@@ -519,6 +545,14 @@ export default function ProphetTimeline({ prophets, allProphets, onOpen, onOpenQ
                     Full profile <Icon name="arrow" size={14} />
                   </button>
                 )}
+                <div className={styles.familyRelationshipLegend} aria-label="Family relationship legend">
+                  {family.relations.some((relation) => relation.kind === "parent-child") && <span><i className={styles.familyLegendParent} aria-hidden="true" />Parent and child</span>}
+                  {family.relations.some((relation) => relation.kind === "spouse" && !relation.marriageStatus) && <span><i className={styles.familyLegendSpouse} aria-hidden="true" />Spouse</span>}
+                  {hasDivorce && <span><i className={styles.familyLegendDivorced} aria-hidden="true" />Divorced</span>}
+                  {hasAdoption && <span><i className={styles.familyLegendAdopted} aria-hidden="true" />Adopted</span>}
+                  {hasGuardian && <span><i className={styles.familyLegendGuardian} aria-hidden="true" />Guardian</span>}
+                  {hasUncertainty && <span><i className={styles.familyLegendUncertain} aria-hidden="true" />Uncertain</span>}
+                </div>
               </div>
             )}
             helperText="Family order · Hold a name for notes"
@@ -532,24 +566,55 @@ export default function ProphetTimeline({ prophets, allProphets, onOpen, onOpenQ
                 <marker id="family-tree-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                   <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" className={styles.markerParent} />
                 </marker>
+                <marker id="family-adopted-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8d75c7" />
+                </marker>
+                <marker id="family-guardian-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#508cc3" />
+                </marker>
+                <marker id="family-uncertain-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b38c46" />
+                </marker>
               </defs>
               {familyConnectors.map((connector) => (
                 <path
                   key={connector.key}
                   d={connector.d}
-                  markerEnd={connector.kind === "parent-child" ? "url(#family-tree-arrow)" : undefined}
-                  className={connector.kind === "parent-child" ? styles.treeLinkParent : styles.familyTreeSpouseLink}
-                />
+                  markerEnd={connector.kind === "spouse" ? undefined : `url(#${connector.kind === "adoptive-parent" ? "family-adopted-arrow" : connector.kind === "guardian" ? "family-guardian-arrow" : connector.evidenceStatus === "uncertain" ? "family-uncertain-arrow" : "family-tree-arrow"})`}
+                  className={[
+                    connector.kind === "spouse" ? styles.familyTreeSpouseLink : styles.treeLinkParent,
+                    connector.marriageStatus === "divorced" ? styles.familyLinkDivorced
+                      : connector.kind === "adoptive-parent" ? styles.familyLinkAdopted
+                      : connector.kind === "guardian" ? styles.familyLinkGuardian
+                      : connector.evidenceStatus === "uncertain" ? styles.familyLinkUncertain : "",
+                  ].join(" ")}
+                >
+                  <title>{connector.marriageStatus === "divorced" ? "Divorced" : connector.kind === "adoptive-parent" ? "Adoptive parent" : connector.kind === "guardian" ? "Guardian" : connector.kind === "spouse" ? "Spouse" : "Parent and child"}{connector.evidenceStatus === "uncertain" ? " (uncertain)" : ""}</title>
+                </path>
               ))}
             </svg>
 
             {family.parents.length > 0 && (
               <TimelineBand>
                 <div className={styles.familyTreeParentNodes}>
-                  {family.parents.map(({ person, role }, index) => renderFamilyPerson(
+                  {family.parents.map(({ person, role, relation }, index) => renderFamilyPerson(
                     person,
                     role === "father" ? "Father" : role === "mother" ? "Mother" : "Parent",
                     role === "mother" || (!role && index === 1) ? "right" : "left",
+                    relation.evidenceStatus === "uncertain" ? "uncertain" : undefined,
+                  ))}
+                </div>
+              </TimelineBand>
+            )}
+
+            {family.careParents.length > 0 && (
+              <TimelineBand>
+                <div className={styles.familyTreeSingleRow}>
+                  {family.careParents.map(({ person, relation }) => renderFamilyPerson(
+                    person,
+                    relation.kind === "guardian" ? "Guardian" : relation.role === "mother" ? "Adoptive mother" : relation.role === "father" ? "Adoptive father" : "Adoptive parent",
+                    undefined,
+                    relation.kind === "guardian" ? "guardian" : "adoptive-parent",
                   ))}
                 </div>
               </TimelineBand>
@@ -562,7 +627,18 @@ export default function ProphetTimeline({ prophets, allProphets, onOpen, onOpenQ
             {family.spouses.length > 0 && (
               <TimelineBand>
                 <div className={styles.familyTreeSingleRow}>
-                  {family.spouses.map(({ person, role }) => renderFamilyPerson(person, role))}
+                  {family.spouses.map(({ person, role, relation }) => renderFamilyPerson(person, role, undefined,
+                    relation.marriageStatus === "divorced" ? "divorced" : relation.evidenceStatus === "uncertain" ? "uncertain" : undefined))}
+                </div>
+              </TimelineBand>
+            )}
+            {family.careChildren.length > 0 && (
+              <TimelineBand>
+                <div className={styles.familyTreeSingleRow}>
+                  {family.careChildren.map(({ person, relation }) => renderFamilyPerson(
+                    person, relation.kind === "guardian" ? "In care" : "Adopted child", undefined,
+                    relation.kind === "guardian" ? "ward" : "adopted-child",
+                  ))}
                 </div>
               </TimelineBand>
             )}

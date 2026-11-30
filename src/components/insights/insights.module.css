@@ -1,0 +1,30 @@
+.main { width: min(1080px, calc(100% - 108px)); margin-inline: max(84px, calc((100% - 1080px) / 2)) auto; padding: 40px 0 64px; }
+.intro { padding: clamp(22px, 4vw, 42px); border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(120deg, var(--green-wash), var(--surface)); }
+.intro h2 { margin: 0 0 12px; color: var(--green-deep); font: 500 clamp(28px, 4vw, 46px)/1.1 Georgia, serif; letter-spacing: -.03em; }
+.intro p, .notice p, .credit p { max-width: 75ch; margin: 0; color: var(--ink-soft); line-height: 1.6; }
+.notice { margin: 18px 0; padding: 14px 18px; border-left: 3px solid var(--gold); background: var(--surface-soft); font-size: .9rem; }
+.filters { display: grid; gap: 12px; align-items: end; }
+.filters label { display: grid; gap: 7px; color: var(--ink-soft); font-size: .82rem; font-weight: 650; }
+.filters input, .filters select { width: 100%; min-width: 0; min-height: 46px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--surface); }
+.layout { margin-top: 24px; }
+.indexCard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 24px); padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.count { margin: 25px 0 14px; color: var(--ink-soft); font-size: .88rem; }
+.chapter { margin: 25px 0 10px; color: var(--green-deep); font: 500 22px Georgia, serif; }
+.chapter span { color: var(--ink-soft); font: 14px system-ui, sans-serif; }
+.card { margin: 10px 0; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.cardHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--green-deep); }
+.cardHead button, .loadMore button { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--green-wash); color: var(--green-deep); cursor: pointer; }
+.verse { margin: 12px 0; color: var(--ink); line-height: 1.75; }
+.context { margin: 12px 0; padding: 12px; border-radius: 9px; background: var(--surface-soft); color: var(--ink-soft); font-size: .88rem; line-height: 1.6; }
+.context p { margin: 0 0 8px; }
+.context button, .context a { display: inline-block; margin: 3px 12px 3px 0; padding: 0; border: 0; background: transparent; color: var(--green); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.footnotes { margin: 10px 0; color: var(--ink-soft); font-size: .85rem; line-height: 1.6; }
+.footnotes summary { cursor: pointer; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { padding: 4px 8px; border-radius: 6px; background: var(--surface-soft); color: var(--ink-soft); font-size: .75rem; }
+.tags .curated { background: var(--green-wash); color: var(--green-deep); }
+.loadMore { display: flex; justify-content: center; margin: 25px 0; }
+.empty { padding: 20px; color: var(--ink-soft); }
+.credit { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .85rem; }
+.credit a { display: inline-block; margin-top: 8px; color: var(--green); }
+@media (max-width: 700px) { .main { width: calc(100% - 24px); margin-inline: auto; padding-top: 24px; } .indexCard { padding: 9px; } .card { padding: 15px; } }
